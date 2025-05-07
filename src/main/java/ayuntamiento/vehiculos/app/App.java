@@ -1,5 +1,6 @@
 package ayuntamiento.vehiculos.app;
 
+import ayuntamiento.vehiculos.dao.SQLiteDataBase;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -17,17 +18,28 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("/ayuntamiento/vehiculos/view/primary"), 640, 480);
-        stage.setScene(scene);
-        stage.show();
+        System.out.println("Working dir: " + System.getProperty("user.dir"));
+
+        try {
+            scene = new Scene(loadFXML("/ayuntamiento/vehiculos/view/primary"), 640, 480);
+            stage.setScene(scene);
+            stage.show();
+
+            /*Base de datos*/
+            SQLiteDataBase.initialize();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML("/ayuntamiento/vehiculos/view/" + fxml));
+
     }
 
     private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(App.class
+                .getResource(fxml + ".fxml"));
         return fxmlLoader.load();
     }
 

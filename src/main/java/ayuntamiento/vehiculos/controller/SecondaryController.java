@@ -1,4 +1,4 @@
-package ayuntamiento.vehiculos.modelview;
+package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.app.App;
 import java.io.IOException;

@@ -6,10 +6,10 @@ set APP_NAME=AyuntamientoVehiculos
 set INPUT_DIR=launcher
 set MAIN_JAR=VehiculosAyuntamiento-0.1.jar
 set MAIN_CLASS=ayuntamiento.vehiculos.app.App
-set MODULE_PATH=launcher\javafx
+set MODULE_PATH=launcher/javafx
 set MODULES=javafx.controls,javafx.fxml
 set OUTPUT_DIR=dist
-set ICON_WIN=launcher\Almonte.ico
+set ICON_WIN=launcher/Almonte.ico
 
 :: Generar instalador para Windows (.exe)
 echo Generando instalador para Windows...
@@ -22,16 +22,17 @@ jpackage ^
     --module-path "%MODULE_PATH%" ^
     --add-modules "%MODULES%" ^
     --dest "%OUTPUT_DIR%" ^
-    --win-shortcut ^
-    --win-menu ^
-    --win-menu-group "Ayuntamiento" ^
     --app-version "0.1" ^
     --vendor "Ayuntamiento de Almonte" ^
     --icon "%ICON_WIN%" ^
     --copyright "© 2025 Ayuntamiento de Almonte - Informatica Alcaldia. Todos los derechos reservados." ^
     --description "Proyecto Vehiculos" ^
+    --win-shortcut ^
+    --win-menu ^
+    --win-menu-group "Ayuntamiento" ^
     --win-dir-chooser ^
     --win-upgrade-uuid "bb1dd4c7-4186-41ad-9398-694496c3efb1"
+
 
 :: Generar instalador para macOS (.dmg)
 echo Generando instalador para macOS...

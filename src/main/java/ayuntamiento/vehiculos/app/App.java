@@ -26,6 +26,7 @@ public class App extends Application {
             stage.show();
 
             /*Base de datos*/
+            SQLiteDataBase.getConnection();
             SQLiteDataBase.initialize();
         } catch (Exception e) {
             e.printStackTrace();

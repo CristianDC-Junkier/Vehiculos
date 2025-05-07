@@ -18,6 +18,7 @@ public class SQLiteDataBase {
     public static boolean online = false;
     
     public static Connection getConnection() throws SQLException {
+        online = true;
         return DriverManager.getConnection(URL); 
     }
     

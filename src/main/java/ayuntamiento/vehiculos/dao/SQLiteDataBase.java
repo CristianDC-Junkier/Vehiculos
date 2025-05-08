@@ -18,7 +18,6 @@ public class SQLiteDataBase {
     public static boolean online = false;
     
     public static Connection getConnection() throws SQLException {
-        online = true;
         return DriverManager.getConnection(URL); 
     }
     
@@ -36,6 +35,15 @@ public class SQLiteDataBase {
             stmt.execute(sql);
 
             // Aquí puedes añadir más sentencias para otras tablas si las necesitas
+            sql = """
+                CREATE TABLE IF NOT EXISTS usuarios (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    tipo INTEGER NOT NULL,
+                    usuario TEXT NOT NULL,
+                    contrasena TEXT NOT NULL
+                );
+            """;
+            stmt.execute(sql);
             
             online = true;
             

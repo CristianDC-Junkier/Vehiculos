@@ -43,7 +43,7 @@ public class UserDAO implements IDao<User> {
     @Override
     public List<User> findAll() {
         List<User> lista = new ArrayList<>();
-        String sql = "SELECT * FROM users";
+        String sql = "SELECT * FROM usuarios";
 
         try (Connection conn = SQLiteDataBase.getConnection(); Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
 

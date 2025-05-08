@@ -9,6 +9,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Line?>
@@ -16,53 +17,53 @@
 
 <StackPane prefHeight="800.0" prefWidth="1000.0" styleClass="mainFxmlClass" stylesheets="@../styles/login.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ayuntamiento.vehiculos.controller.LoginController">
     <children>
-        <VBox fx:id="loginCard" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="500.0" prefWidth="375.0" spacing="20" styleClass="login">
+        <VBox fx:id="loginCard" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="500.0" minWidth="200.0" prefHeight="500.0" prefWidth="375.0" spacing="20" styleClass="login" StackPane.alignment="CENTER">
             <children>
                 <ImageView fitHeight="200.0" fitWidth="350.0" preserveRatio="true">
-               <image>
-                  <Image url="@../icons/logo-ayunt.png" />
-               </image>
+                    <image>
+                        <Image url="@../icons/logo-ayunt.png" />
+                    </image>
                 </ImageView>
-                <TextField fx:id="userField" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="10.0" prefWidth="250.0" promptText="Usuario" styleClass="login-field">
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
-            </TextField>
-                <PasswordField fx:id="passField" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="10.0" prefWidth="250.0" promptText="Contraseña" styleClass="login-field" />
+                <TextField fx:id="userField" maxHeight="-Infinity" maxWidth="-Infinity" onKeyPressed="#userPressed" prefHeight="10.0" prefWidth="250.0" promptText="Usuario" styleClass="login-field">
+                    <VBox.margin>
+                        <Insets />
+                    </VBox.margin>
+                </TextField>
+                <PasswordField fx:id="passField" maxHeight="-Infinity" maxWidth="-Infinity" onKeyPressed="#passPressed" prefHeight="10.0" prefWidth="250.0" promptText="Contraseña" styleClass="login-field" />
                 <Button maxHeight="-Infinity" maxWidth="-Infinity" onAction="#login" prefHeight="30.0" prefWidth="250.0" styleClass="login-button" text="Iniciar Sesión">
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
-            </Button>
-            <CheckBox maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" prefHeight="18.0" prefWidth="230.0" styleClass="login-checkbox" text="Recuérdame" textOverrun="CLIP">
-               <VBox.margin>
-                  <Insets bottom="20.0" />
-               </VBox.margin>
-            </CheckBox>
-            <Line endX="184.09291076660156" endY="-0.48912641406059265" fill="RED" startX="-100.0" stroke="#ef0101" />
-            <Label alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" onMouseClicked="#privacidad" prefHeight="10.0" prefWidth="250.0" text="Términos de Privacidad" textAlignment="CENTER">
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor>
-            </Label>
+                    <VBox.margin>
+                        <Insets />
+                    </VBox.margin>
+                </Button>
+                <CheckBox maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" prefHeight="18.0" prefWidth="230.0" styleClass="login-checkbox" text="Recuérdame" textOverrun="CLIP">
+                    <VBox.margin>
+                        <Insets bottom="20.0" />
+                    </VBox.margin>
+                </CheckBox>
+                <Line endX="184.09291076660156" endY="-0.48912641406059265" fill="RED" startX="-100.0" stroke="#ef0101" />
+                <Label alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" onMouseClicked="#privacidad" prefHeight="10.0" prefWidth="250.0" text="Términos de Privacidad" textAlignment="CENTER">
+                    <VBox.margin>
+                        <Insets />
+                    </VBox.margin>
+                    <font>
+                        <Font name="System Bold" size="12.0" />
+                    </font>
+                    <cursor>
+                        <Cursor fx:constant="HAND" />
+                    </cursor>
+                </Label>
             </children>
             <padding>
                 <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
             </padding>
-         <StackPane.margin>
-            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-         </StackPane.margin>
+            <StackPane.margin>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </StackPane.margin>
         </VBox>
-      <Label fx:id="errorlabel" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="20.0" prefWidth="800.0" style="-fx-font-size: 14;" text="Error" textAlignment="CENTER" textFill="RED" visible="false" StackPane.alignment="BOTTOM_CENTER">
-         <StackPane.margin>
-            <Insets bottom="30.0" />
-         </StackPane.margin>
-      </Label>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0">
+         <children>
+              <Label fx:id="errorlabel" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="10.0" minWidth="200.0" prefHeight="20.0" prefWidth="800.0" style="-fx-font-size: 14;" text="z" textAlignment="CENTER" textFill="RED" />
+         </children>
+      </AnchorPane>
     </children>
 </StackPane>

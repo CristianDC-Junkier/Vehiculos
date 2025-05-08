@@ -52,7 +52,7 @@ public class User {
         this.usuario = usuario;
     }
 
-    public String getContraseña() {
+    public String getContrasena() {
         return contrasena;
     }
 

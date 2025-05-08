@@ -1,10 +1,14 @@
 package ayuntamiento.vehiculos.controller;
 
+import ayuntamiento.vehiculos.exception.LoginException;
+import ayuntamiento.vehiculos.model.User;
+import ayuntamiento.vehiculos.service.UserService;
 import java.net.URL;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
@@ -15,17 +19,45 @@ import javafx.scene.control.TextField;
  */
 public class LoginController implements Initializable {
 
+    UserService usuarioS = new UserService();
+    ;
+
     @FXML
     private TextField userField;
     @FXML
     private PasswordField passField;
+    @FXML
+    private Label errorlabel;
 
     @FXML
     public void login() {
-        
+        try {
+            Optional<User> userlog = usuarioS.findBycredentials(userField.getText(), passField.getText());
+        } catch (LoginException ex) {
+            if (ex.getErrorCode() == 1000) {
+                userField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+            }else if (ex.getErrorCode() == 2000){
+                passField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+            }
+            userField.setText("");
+            passField.setText("");
+            errorlabel.setText(ex.getMessage());
+        }
     }
+
+    @FXML
+    public void userPressed() {
+        userField.setStyle("");
+    }
+
+    @FXML
+    public void passPressed() {
+        passField.setStyle("");
+    }
+
     @FXML
     public void privacidad() {
+        //SIN HACER
         System.out.println("Términos de privacidad clickeados");
     }
 

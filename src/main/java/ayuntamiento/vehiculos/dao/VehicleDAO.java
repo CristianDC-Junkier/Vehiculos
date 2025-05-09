@@ -1,7 +1,6 @@
 
 package ayuntamiento.vehiculos.dao;
 
-import ayuntamiento.vehiculos.model.User;
 import ayuntamiento.vehiculos.model.Vehicle;
 
 import java.sql.Connection;
@@ -15,8 +14,12 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- *
- * @author Cristian
+ *Clase que se encarga de hacer la conexión con la base de datos para el manejo
+ * de los datos de los vehiculos
+ * 
+ * @author Ramon
+ * @version 1.0
+ * @since 2025-05-09
  */
 public class VehicleDAO implements IDao<Vehicle>{
       
@@ -29,7 +32,20 @@ public class VehicleDAO implements IDao<Vehicle>{
             stmt.setString(1, vehiculo.getMatricula());
             stmt.setString(2, vehiculo.getMarca());
             stmt.setString(3, vehiculo.getModelo());
-            stmt.executeUpdate();
+            int affectedRows = stmt.executeUpdate();
+
+            if (affectedRows == 0) {
+                throw new SQLException("No se pudo insertar el usuario, ninguna fila afectada.");
+            }
+
+            try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
+                // Asigna el ID generado al objeto vehiculo
+                if (generatedKeys.next()) {
+                    vehiculo.setId(generatedKeys.getLong(1));
+                } else {
+                    throw new SQLException("No se pudo obtener el ID del usuario insertado.");
+                }
+            }
         }catch(SQLException s){
             System.out.println("Las excepciones deben ser manejadas tambien a nivel superior");
         }
@@ -37,19 +53,62 @@ public class VehicleDAO implements IDao<Vehicle>{
     }
 
     @Override
-    public Vehicle modify(Vehicle entity) {
-        //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-        String sql = "UPDATE vehiculos SET";
+    public Vehicle modify(Vehicle vehiculo) {
+        String sql = "UPDATE vehiculos SET matricula = ?, marca = ?, modelo = ? WHERE id = ?";
+        try( Connection conn = SQLiteDataBase.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)){
+            
+            stmt.setString(1, vehiculo.getMatricula());
+            stmt.setString(2, vehiculo.getMarca());
+            stmt.setString(3, vehiculo.getModelo());
+            stmt.setLong(4, vehiculo.getId());
+            
+            int affectedRows = stmt.executeUpdate();
+            if(affectedRows == 0){
+                throw new SQLException("No se pudo actualizar el usuario, ninguna fila afectada.");
+            }
+        }catch (SQLException e) {
+            System.err.println("Las excepciones deben ser manejadas tambien a nivel superior");
+        }
+        return vehiculo;
     }
 
     @Override
     public boolean delete(Long id) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        String sql = "DELETE FROM vehiculos WHERE id = ?";
+        try(Connection conn = SQLiteDataBase.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)){
+            
+            stmt.setLong(1, id);
+            int affectedRows = stmt.executeUpdate();
+            
+            return affectedRows > 0;
+            
+        }catch (SQLException e) {
+            System.err.println("Las excepciones deben ser manejadas tambien a nivel superior");
+        }
+        return false;
     }
 
     @Override
     public Optional<Vehicle> findById(Long id) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        String sql = "SELECT * FROM vehiculos WHERE id = ? LIMIT 1";
+        try(Connection conn = SQLiteDataBase.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)){
+            
+            stmt.setLong(1, id);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                Vehicle v = new Vehicle(rs.getString("matricula"),
+                                        rs.getString("marca"),
+                                        rs.getString("modelo"));
+                v.setId(rs.getLong("id"));
+                return Optional.of(v);
+            }
+        }catch(SQLException e) {
+            System.err.println("Las excepciones deben ser manejadas tambien a nivel superior");
+        }
+        return Optional.empty();
     }
 
     @Override

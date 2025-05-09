@@ -7,8 +7,11 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- *
+ * Lo unico realizado de esta clase es save y findbycredentials
+ * 
  * @author Cristian
+ * @version 1.0
+ * @since 2025-05-09
  */
 public class UserService {
 
@@ -18,7 +21,8 @@ public class UserService {
 
     // Bloque de inicialización estático para cargar los usuarios solo una vez
     static {
-        usuariosList = new UserDAO().findAll();  // Carga los usuarios al iniciar
+        usuariosList = new UserDAO().findAll();
+        System.out.println("Lo hace");// Carga los usuarios al iniciar
     }
 
     public User save(User entity) {
@@ -47,22 +51,22 @@ public class UserService {
         return deleted;
     }
 
-    public Optional<User> findBycredentials(String usuario, String contrasena) throws LoginException {
+    //REALIZADO
+    public User findBycredentials(String usuario, String contrasena) throws LoginException {
         User credential = usuariosList.stream()
                 .filter(user -> user.getUsuario().equals(usuario))
                 .findFirst()
                 .orElse(null);
-        if(credential == null){
-            throw new LoginException("El Nombre de Usuario no ha sido encontrado",1000);
-        }else{
-            if(credential.getContrasena().equals(usuario)){
+        if (credential == null) {
+            throw new LoginException("El Nombre de Usuario no ha sido encontrado", 1000);
+        } else {
+            if (!credential.getContrasena().equals(contrasena)) {
                 throw new LoginException("La Contraseña no es valida", 2000);
-            }
-            else{
+            } else {
                 usuarioLog = credential;
             }
         }
-        return null;
+        return usuarioLog;
     }
 
     public Optional<User> findByType(int type) {

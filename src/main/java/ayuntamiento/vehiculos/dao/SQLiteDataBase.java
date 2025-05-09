@@ -2,6 +2,7 @@
 package ayuntamiento.vehiculos.dao;
 
 
+import ayuntamiento.vehiculos.common.PropertiesUtil;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -12,13 +13,12 @@ import java.sql.Statement;
  * @author Cristian
  */
 public class SQLiteDataBase {
-    private static final String DB_NAME = "database/data.db";
-    private static final String URL = "jdbc:sqlite:" + DB_NAME;
+    private static final String DB_URL = PropertiesUtil.getProperty("DB_URL");
     
     public static boolean online = false;
     
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(URL); 
+        return DriverManager.getConnection(DB_URL); 
     }
     
     public static void initialize() {

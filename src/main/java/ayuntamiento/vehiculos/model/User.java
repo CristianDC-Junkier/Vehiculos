@@ -6,7 +6,7 @@ package ayuntamiento.vehiculos.model;
  */
 public class User {
 
-    private int id;
+    private long id;
     private TipoUsuario tipo;
     private String usuario;
     private String contrasena;
@@ -28,11 +28,11 @@ public class User {
     }
 
     // Getters y setters
-    public int getId() {
+    public long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(long id) {
         this.id = id;
     }
 

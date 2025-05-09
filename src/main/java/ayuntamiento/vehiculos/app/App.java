@@ -1,7 +1,7 @@
 package ayuntamiento.vehiculos.app;
 
+import ayuntamiento.vehiculos.common.PropertiesUtil;
 import ayuntamiento.vehiculos.dao.SQLiteDataBase;
-import ayuntamiento.vehiculos.service.UserService;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -46,6 +46,11 @@ public class App extends Application {
     }
 
     public static void main(String[] args) {
+        
+        // Cargar las propiedades al inicio
+        PropertiesUtil PU = new PropertiesUtil();
+        
+        // Inicio de la App JavaFX
         launch();
     }
 

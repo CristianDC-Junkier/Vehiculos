@@ -1,5 +1,6 @@
 package ayuntamiento.vehiculos.controller;
 
+import ayuntamiento.vehiculos.common.LoggerUtil;
 import ayuntamiento.vehiculos.exception.LoginException;
 import ayuntamiento.vehiculos.model.User;
 import ayuntamiento.vehiculos.service.UserService;
@@ -11,6 +12,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+
 /**
  * FXML Controller class
  *
@@ -30,17 +32,28 @@ public class LoginController implements Initializable {
 
     @FXML
     public void login() {
-        try {
-            Optional<User> userlog = usuarioS.findBycredentials(userField.getText(), passField.getText());
-        } catch (LoginException ex) {
-            if (ex.getErrorCode() == 1000) {
-                userField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-            } else if (ex.getErrorCode() == 2000) {
-                passField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+
+        if (userField.getText().isBlank()) {
+            errorlabel.setText("Introduce un usuario valido");
+            userField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        } else if (passField.getText().isBlank()) {
+            errorlabel.setText("Introduce una contraseña valida");
+            passField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        } else {
+            try {
+                User userlog = usuarioS.findBycredentials(userField.getText(), passField.getText());
+                LoggerUtil.iniLog(userlog);
+                errorlabel.setText("Conectado");
+            } catch (LoginException ex) {
+                if (ex.getErrorCode() == 1000) {
+                    userField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+                } else if (ex.getErrorCode() == 2000) {
+                    passField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+                }
+                userField.setText("");
+                passField.setText("");
+                errorlabel.setText(ex.getMessage());
             }
-            userField.setText("");
-            passField.setText("");
-            errorlabel.setText(ex.getMessage());
         }
     }
 
@@ -62,7 +75,6 @@ public class LoginController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        
     }
 
 }

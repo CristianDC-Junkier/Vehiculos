@@ -11,7 +11,6 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-
 /**
  * FXML Controller class
  *
@@ -36,7 +35,7 @@ public class LoginController implements Initializable {
         } catch (LoginException ex) {
             if (ex.getErrorCode() == 1000) {
                 userField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-            }else if (ex.getErrorCode() == 2000){
+            } else if (ex.getErrorCode() == 2000) {
                 passField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
             }
             userField.setText("");
@@ -63,7 +62,7 @@ public class LoginController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        
     }
 
 }

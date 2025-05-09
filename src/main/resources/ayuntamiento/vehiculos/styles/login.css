@@ -31,6 +31,11 @@
 .login-button:hover {
     -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #b31217, #7b0b0e); 
 }
+.login-button:pressed {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #7b0b0e, #5a0a0a);
+    -fx-translate-y: 1;
+    -fx-effect: innershadow(gaussian, rgba(0, 0, 0, 0.3), 4, 0.5, 0, 1);
+}
 .login-checkbox {
     -fx-text-fill: #e52d27;  
 }

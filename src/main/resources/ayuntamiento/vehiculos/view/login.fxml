@@ -9,8 +9,13 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.shape.Ellipse?>
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
@@ -20,14 +25,66 @@
             <children>
                 <VBox fx:id="loginCard" alignment="CENTER" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="375.0" spacing="20" styleClass="login">
                     <children>
-                        <ImageView fitHeight="200.0" fitWidth="275.0" preserveRatio="true">
-                            <image>
-                                <Image url="@../icons/logo-ayunt.png" />
-                            </image>
+                  <StackPane prefHeight="150.0" prefWidth="200.0">
+                     <children>
+                        <Ellipse radiusX="160.0" radiusY="100.0" stroke="TRANSPARENT" strokeType="INSIDE">
+                           <fill>
+                              <LinearGradient endX="0.07954551053769654" endY="0.9810605970295992" startX="1.0">
+                                 <stops>
+                                    <Stop>
+                                       <color>
+                                          <Color red="1.0" green="0.2629629671573639" blue="0.2629629671573639" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="0.006729475100942127">
+                                       <color>
+                                          <Color red="0.949999988079071" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="1.0">
+                                       <color>
+                                          <Color red="1.0" green="1.0" blue="1.0" />
+                                       </color>
+                                    </Stop>
+                                 </stops>
+                              </LinearGradient>
+                           </fill>
+                        </Ellipse>
+                              <ImageView fitHeight="200.0" fitWidth="275.0" preserveRatio="true">
+                                  <image>
+                                      <Image url="@../icons/logo-ayunt.png" />
+                                  </image>
+                              </ImageView>
+                     </children>
+                  </StackPane>
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <ImageView fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../icons/user.png" />
+                           </image>
                         </ImageView>
-
-                        <TextField fx:id="userField" onKeyPressed="#userPressed" prefHeight="10.0" prefWidth="250.0" promptText="Usuario" styleClass="login-field" />
-                        <PasswordField fx:id="passField" onKeyPressed="#passPressed" prefHeight="10.0" prefWidth="250.0" promptText="Contraseña" styleClass="login-field" />
+                              <TextField fx:id="userField" onKeyPressed="#userPressed" prefHeight="10.0" prefWidth="270.0" promptText="Usuario" styleClass="login-field">
+                           <HBox.margin>
+                              <Insets left="5.0" />
+                           </HBox.margin>
+                        </TextField>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <ImageView fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../icons/lock.png" />
+                           </image>
+                        </ImageView>
+                              <PasswordField fx:id="passField" onKeyPressed="#passPressed" prefHeight="10.0" prefWidth="270.0" promptText="Contraseña" styleClass="login-field">
+                           <HBox.margin>
+                              <Insets left="5.0" />
+                           </HBox.margin>
+                        </PasswordField>
+                     </children>
+                  </HBox>
                         <Button onAction="#login" prefHeight="30.0" prefWidth="250.0" styleClass="login-button" text="Iniciar Sesión" />
                         <CheckBox mnemonicParsing="false" prefHeight="18.0" prefWidth="230.0" styleClass="login-checkbox" text="Recuérdame" />
                         <Line endX="184.0" startX="-100.0" stroke="#ef0101" />

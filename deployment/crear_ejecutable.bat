@@ -7,9 +7,9 @@ set INPUT_DIR=launcher
 set MAIN_JAR=VehiculosAyuntamiento-0.1.jar
 set MAIN_CLASS=ayuntamiento.vehiculos.app.App
 set MODULE_PATH=launcher/javafx
-set MODULES=javafx.controls,javafx.fxml
+set MODULES=javafx.controls,javafx.fxml,java.sql
 set OUTPUT_DIR=dist
-set ICON_WIN=launcher/Almonte.ico
+set ICON_WIN=launcher\Almonte.ico
 
 :: Generar instalador para Windows (.exe)
 echo Generando instalador para Windows...

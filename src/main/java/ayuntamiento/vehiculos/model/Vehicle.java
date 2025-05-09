@@ -2,7 +2,7 @@
 package ayuntamiento.vehiculos.model;
 
 public class Vehicle {
-    private int id;
+    private long id;
     private String matricula;
     private String marca;
     private String modelo;
@@ -17,7 +17,7 @@ public class Vehicle {
     }
 
     // Getters y setters
-    public int getId() { return id; }
+    public long getId() { return id; }
     public void setId(int id) { this.id = id; }
 
     public String getMatricula() { return matricula; }

@@ -1,17 +1,18 @@
 package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.common.LoggerUtil;
+import ayuntamiento.vehiculos.common.PreferencesUtil;
 import ayuntamiento.vehiculos.exception.LoginException;
 import ayuntamiento.vehiculos.model.User;
 import ayuntamiento.vehiculos.service.UserService;
 import java.net.URL;
-import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.control.CheckBox;
 
 /**
  * FXML Controller class
@@ -29,6 +30,8 @@ public class LoginController implements Initializable {
     private PasswordField passField;
     @FXML
     private Label errorlabel;
+    @FXML
+    private CheckBox rememberCheck;
 
     @FXML
     public void login() {
@@ -43,6 +46,15 @@ public class LoginController implements Initializable {
             try {
                 User userlog = usuarioS.findBycredentials(userField.getText(), passField.getText());
                 LoggerUtil.iniLog(userlog);
+                
+                //GUARDAR EL USUARIO O NO
+                if (rememberCheck.isSelected()) {
+                   PreferencesUtil.setRemember(userlog.getUsuario());
+                }else{
+                    PreferencesUtil.setRemember("");
+                }
+                
+                //De mientras
                 errorlabel.setText("Conectado");
             } catch (LoginException ex) {
                 if (ex.getErrorCode() == 1000) {
@@ -72,9 +84,13 @@ public class LoginController implements Initializable {
         //SIN HACER
         System.out.println("Términos de privacidad clickeados");
     }
-
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        if (!PreferencesUtil.getRemember().equalsIgnoreCase("")) {
+            rememberCheck.setSelected(true);
+        }
+        userField.setText(PreferencesUtil.getRemember());
     }
 
 }

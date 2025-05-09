@@ -22,25 +22,26 @@ import java.util.List;
  * @since 2025-05-09
  */
 public class LoggerUtil {
-
-    private static final String LOG_PATH = System.getenv("APPDATA") + PropertiesUtil.getProperty("LOG_PATH");
+    private static final String LOG_PATH = PropertiesUtil.getProperty("LOG_PATH");
     private static final String DATE_FORMAT = PropertiesUtil.getProperty("DATE_FORMAT");
     private static final String TIME_FORMAT = PropertiesUtil.getProperty("TIME_FORMAT");
 
-    private static final int MAX_LOGS = 10;
-    private static String LOGFILEPATH;
+    private static final int MAX_LOGS = Integer.parseInt(PropertiesUtil.getProperty("MAX_LOGS"));
+    private static String FULLPATH;
     private static int CONNECTIONCOUNT = 1;
 
     static {
         try {
-            // Crear directorio de logger si no existe
-            Files.createDirectories(Paths.get(LOG_PATH));
+            // Ruta completa para crear el directorio de logs
+            String path = new File(".").getCanonicalPath() + LOG_PATH;
+            Files.createDirectories(Paths.get(path));  // Crear directorio si no existe
 
             // Obtener fecha actual
             String fechaHoy = new SimpleDateFormat(DATE_FORMAT).format(new Date());
-            LOGFILEPATH = LOG_PATH + "/log_" + fechaHoy + ".txt";
+            FULLPATH = path + File.separator + "log_" + fechaHoy + ".txt";  // Archivo de log con fecha
 
-            clearLog();
+            // Limpiar logs antiguos
+            clearOldLogs();
 
         } catch (IOException e) {
             System.err.println("Error al inicializar el log: " + e.getMessage());
@@ -50,11 +51,11 @@ public class LoggerUtil {
     /**
      * Inicializa o carga el log de hoy
      *
-     * @param user usuario que invoca al log
+     * @param user Usuario que invoca al log
      */
     public static void iniLog(User user) {
         try {
-            File logFile = new File(LOGFILEPATH);
+            File logFile = new File(FULLPATH);
             if (!logFile.exists()) {
                 // Si el log no existe, crearlo y agregar "Conexión 1"
                 try (BufferedWriter writer = new BufferedWriter(new FileWriter(logFile, true))) {
@@ -83,36 +84,37 @@ public class LoggerUtil {
     }
 
     /**
-     * Elimina los últimos log
+     * Elimina los logs más antiguos si exceden el número máximo permitido
      */
-    private static void clearLog() {
+    private static void clearOldLogs() {
         try {
-            File logDir = new File(LOG_PATH);
+            String path = new File(".").getCanonicalPath() + LOG_PATH;
+            File logDir = new File(path);
             File[] archivos = logDir.listFiles((dir, name) -> name.startsWith("log_") && name.endsWith(".txt"));
 
             if (archivos != null && archivos.length > MAX_LOGS) {
                 // Ordenar archivos por fecha (más antiguos primero)
                 Arrays.sort(archivos, Comparator.comparingLong(File::lastModified));
 
-                // Eliminar el más antiguo
+                // Eliminar el archivo más antiguo
                 if (archivos[0].delete()) {
                     System.out.println("Log antiguo eliminado: " + archivos[0].getName());
                 } else {
                     System.err.println("No se pudo eliminar el log antiguo: " + archivos[0].getName());
                 }
             }
-        } catch (Exception e) {
+        } catch (IOException e) {
             System.err.println("Error al limpiar logs antiguos: " + e.getMessage());
         }
     }
 
     /**
-     * Para escribir un mensaje en el log
+     * Escribe un mensaje en el archivo de log
      *
      * @param mensaje mensaje que se escribe en el log
      */
     public static void log(String mensaje) {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(LOGFILEPATH, true))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(FULLPATH, true))) {
             String timestamp = new SimpleDateFormat(TIME_FORMAT).format(new Date());
             writer.write(timestamp + " - " + mensaje + "\n");
         } catch (IOException e) {
@@ -120,3 +122,4 @@ public class LoggerUtil {
         }
     }
 }
+

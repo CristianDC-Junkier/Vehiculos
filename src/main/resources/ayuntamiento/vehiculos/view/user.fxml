@@ -57,13 +57,13 @@
                   <Image url="@../icons/logo-ayunt.png" />
                </image>
             </ImageView>
-            <Pane prefHeight="50.0" prefWidth="654.0" />
-            <ImageView fitHeight="40.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" styleClass="home-glow">
+            <Pane HBox.hgrow="ALWAYS" />
+            <ImageView fitHeight="30.0" fitWidth="160.0" onMouseClicked="#backpanel" pickOnBounds="true" preserveRatio="true" styleClass="home-glow">
                <image>
                   <Image url="@../icons/return.png" />
                </image>
                <HBox.margin>
-                  <Insets />
+                  <Insets right="30.0" top="30.0" />
                </HBox.margin>
                <cursor>
                   <Cursor fx:constant="HAND" />

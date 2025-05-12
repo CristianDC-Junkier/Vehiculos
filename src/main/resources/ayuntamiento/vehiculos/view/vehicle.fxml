@@ -15,7 +15,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
 <BorderPane prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ayuntamiento.vehiculos.controller.VehicleController">
    <top>
       <HBox>
@@ -24,6 +23,18 @@
                <image>
                   <Image url="@../icons/logo-ayunt.png" />
                </image>
+            </ImageView>
+            <Pane HBox.hgrow="ALWAYS" />
+            <ImageView fitHeight="30.0" fitWidth="160.0" onMouseClicked="#backpanel" pickOnBounds="true" preserveRatio="true" styleClass="home-glow">
+               <image>
+                  <Image url="@../icons/return.png" />
+               </image>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <HBox.margin>
+                  <Insets right="30.0" top="30.0" />
+               </HBox.margin>
             </ImageView>
          </children>
          <padding>

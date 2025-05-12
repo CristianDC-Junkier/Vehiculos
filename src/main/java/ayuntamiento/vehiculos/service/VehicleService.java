@@ -3,7 +3,6 @@ package ayuntamiento.vehiculos.service;
 import ayuntamiento.vehiculos.dao.VehicleDAO;
 import ayuntamiento.vehiculos.model.Vehicle;
 
-import java.sql.SQLException;
 import java.util.List;
 
 public class VehicleService {

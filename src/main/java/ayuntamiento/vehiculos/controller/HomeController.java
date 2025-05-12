@@ -37,7 +37,7 @@ public class HomeController implements Initializable {
     }
     @FXML
     private void vehiclespanel() throws IOException {
-        App.setRoot("user");
+        App.setRoot("vehicle");
     }
     @FXML
     private void notificationspanel() throws IOException {

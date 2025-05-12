@@ -1,10 +1,12 @@
 package ayuntamiento.vehiculos.controller;
 
+import ayuntamiento.vehiculos.app.App;
 import ayuntamiento.vehiculos.common.LoggerUtil;
 import ayuntamiento.vehiculos.common.PreferencesUtil;
 import ayuntamiento.vehiculos.exception.LoginException;
 import ayuntamiento.vehiculos.model.User;
 import ayuntamiento.vehiculos.service.UserService;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
@@ -56,6 +58,7 @@ public class LoginController implements Initializable {
                 
                 //De mientras
                 errorlabel.setText("Conectado");
+                App.setRoot("user");
             } catch (LoginException ex) {
                 if (ex.getErrorCode() == 1000) {
                     userField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
@@ -65,7 +68,7 @@ public class LoginController implements Initializable {
                 userField.setText("");
                 passField.setText("");
                 errorlabel.setText(ex.getMessage());
-            }
+            }catch (IOException ex){ System.out.println("Fallo entrada a tabla usuario");}
         }
     }
 

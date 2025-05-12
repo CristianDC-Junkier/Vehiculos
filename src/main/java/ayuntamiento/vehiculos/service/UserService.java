@@ -25,6 +25,14 @@ public class UserService {
         System.out.println("Lo hace");// Carga los usuarios al iniciar
     }
 
+    public static User getUsuarioLog() {
+        return usuarioLog;
+    }
+
+    public static void setUsuarioLog(User usuarioLog) {
+        UserService.usuarioLog = usuarioLog;
+    }
+    
     public User save(User entity) {
         // Verifica si el usuario ya está en la lista antes de guardarlo
         boolean userExists = usuariosList.stream()

@@ -24,7 +24,6 @@ import javafx.scene.control.CheckBox;
 public class LoginController implements Initializable {
 
     UserService usuarioS = new UserService();
-    ;
 
     @FXML
     private TextField userField;
@@ -38,37 +37,17 @@ public class LoginController implements Initializable {
     @FXML
     public void login() {
 
-        if (userField.getText().isBlank()) {
-            errorlabel.setText("Introduce un usuario valido");
-            userField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-        } else if (passField.getText().isBlank()) {
-            errorlabel.setText("Introduce una contraseña valida");
-            passField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-        } else {
+        if (!blankAlert()) {
             try {
                 User userlog = usuarioS.findBycredentials(userField.getText(), passField.getText());
                 LoggerUtil.iniLog(userlog);
-                
-                //GUARDAR EL USUARIO O NO
-                if (rememberCheck.isSelected()) {
-                   PreferencesUtil.setRemember(userlog.getUsuario());
-                }else{
-                    PreferencesUtil.setRemember("");
-                }
-                
-                //De mientras
-                errorlabel.setText("Conectado");
-                App.setRoot("user");
+                rememberUser(userlog);
+                App.setRoot("home");
             } catch (LoginException ex) {
-                if (ex.getErrorCode() == 1000) {
-                    userField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-                } else if (ex.getErrorCode() == 2000) {
-                    passField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-                }
-                userField.setText("");
-                passField.setText("");
-                errorlabel.setText(ex.getMessage());
-            }catch (IOException ex){ System.out.println("Fallo entrada a tabla usuario");}
+                wrongUser(ex.getErrorCode(), ex.getMessage());
+            } catch (IOException ex) {
+                System.out.println("Fallo al entrar en home " + ex.getMessage());
+            }
         }
     }
 
@@ -83,17 +62,50 @@ public class LoginController implements Initializable {
     }
 
     @FXML
-    public void privacidad() {
+    public void privacity() {
         //SIN HACER
         System.out.println("Términos de privacidad clickeados");
     }
-    
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         if (!PreferencesUtil.getRemember().equalsIgnoreCase("")) {
             rememberCheck.setSelected(true);
         }
         userField.setText(PreferencesUtil.getRemember());
+    }
+
+    public void wrongUser(int error, String msg) {
+        if (error == 1000) {
+            userField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        } else if (error == 2000) {
+            passField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        }
+        userField.setText("");
+        passField.setText("");
+        errorlabel.setText(msg);
+    }
+
+    public boolean blankAlert() {
+        boolean alert = false;
+        if (userField.getText().isBlank()) {
+            errorlabel.setText("Introduce un usuario valido");
+            userField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+            alert = true;
+        } else if (passField.getText().isBlank()) {
+            errorlabel.setText("Introduce una contraseña valida");
+            passField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+            alert = true;
+        }
+        return alert;
+    }
+
+    public void rememberUser(User userlog) {
+        if (rememberCheck.isSelected()) {
+            PreferencesUtil.setRemember(userlog.getUsuario());
+        } else {
+            PreferencesUtil.setRemember("");
+        }
     }
 
 }

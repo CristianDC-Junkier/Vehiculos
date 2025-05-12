@@ -34,7 +34,7 @@ public class PreferencesUtil {
     }
 
     public static void setRemember(String user) {
-        preferences.setRemember(user);;
+        preferences.setRemember(user);
         savePreferences();
     }
 

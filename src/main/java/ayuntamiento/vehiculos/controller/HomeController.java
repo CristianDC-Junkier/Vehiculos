@@ -45,7 +45,7 @@ public class HomeController implements Initializable {
     }
     @FXML
     private void stadisticspanel() throws IOException {
-        App.setRoot("user");
+        App.setRoot("stadistics");
     }
     @FXML
     private void pdfspanel() throws IOException {

@@ -6,10 +6,11 @@ import javafx.fxml.Initializable;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 import ayuntamiento.vehiculos.service.UserService;
 import ayuntamiento.vehiculos.model.User;
-import javafx.scene.control.cell.PropertyValueFactory;
+
 
 /**
  * FXML Controller class
@@ -19,7 +20,6 @@ import javafx.scene.control.cell.PropertyValueFactory;
 public class UserController implements Initializable {
 
     UserService usuarios = new UserService();
-    ;
     
     @FXML
     private TableView userTable;
@@ -38,7 +38,7 @@ public class UserController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        
         idColumn.setCellValueFactory(new PropertyValueFactory<User, Long>("id"));
         typeColumn.setCellValueFactory(new PropertyValueFactory<User, User.TipoUsuario>("tipo"));
         userColumn.setCellValueFactory(new PropertyValueFactory<User, String>("usuario"));

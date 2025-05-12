@@ -1,7 +1,10 @@
 package ayuntamiento.vehiculos.controller;
 
+import ayuntamiento.vehiculos.app.App;
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.io.IOException;
+
 import javafx.fxml.Initializable;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableView;
@@ -32,6 +35,10 @@ public class UserController implements Initializable {
     @FXML
     private TableColumn passwordColumn;
     
+    @FXML
+    private void backpanel() throws IOException {
+        App.setRoot("home");
+    }
     
     /**
      * Initializes the controller class.

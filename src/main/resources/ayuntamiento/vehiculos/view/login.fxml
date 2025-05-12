@@ -29,21 +29,31 @@
                      <children>
                         <Ellipse radiusX="160.0" radiusY="100.0" stroke="TRANSPARENT" strokeType="INSIDE">
                            <fill>
-                              <LinearGradient endX="0.07954551053769654" endY="0.9810605970295992" startX="1.0">
+                              <LinearGradient endX="1.0" endY="0.9810605970295992">
                                  <stops>
                                     <Stop>
                                        <color>
-                                          <Color red="1.0" green="0.2629629671573639" blue="0.2629629671573639" />
+                                          <Color red="0.7019608020782471" green="0.07058823853731155" blue="0.09019608050584793" />
                                        </color>
                                     </Stop>
-                                    <Stop offset="0.006729475100942127">
+                                    <Stop offset="0.2570659488559892">
                                        <color>
-                                          <Color red="0.949999988079071" />
+                                          <Color red="0.7019608020782471" green="0.07058823853731155" blue="0.09019608050584793" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="0.5074057052818172">
+                                       <color>
+                                          <Color red="1.0" />
+                                       </color>
+                                    </Stop>
+                                    <Stop offset="0.7846567967698521">
+                                       <color>
+                                          <Color red="0.7019608020782471" green="0.07058823853731155" blue="0.09019608050584793" />
                                        </color>
                                     </Stop>
                                     <Stop offset="1.0">
                                        <color>
-                                          <Color red="1.0" green="1.0" blue="1.0" />
+                                          <Color red="0.7019608020782471" green="0.07058823853731155" blue="0.09019608050584793" />
                                        </color>
                                     </Stop>
                                  </stops>
@@ -71,7 +81,7 @@
                         </TextField>
                      </children>
                   </HBox>
-                  <HBox prefHeight="100.0" prefWidth="200.0">
+                  <HBox prefHeight="100.0" prefWidth="200.0" stylesheets="@../styles/global.css">
                      <children>
                         <ImageView fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -88,7 +98,7 @@
                         <Button onAction="#login" prefHeight="30.0" prefWidth="250.0" styleClass="login-button" text="Iniciar Sesión" />
                         <CheckBox fx:id="rememberCheck" mnemonicParsing="false" prefHeight="18.0" prefWidth="230.0" styleClass="login-checkbox" text="Recuérdame" />
                         <Line endX="184.0" startX="-100.0" stroke="#ef0101" />
-                        <Label alignment="CENTER" onMouseClicked="#privacidad" prefHeight="10.0" prefWidth="250.0" text="Términos de Privacidad" textAlignment="CENTER">
+                        <Label alignment="CENTER" onMouseClicked="#privacidad" prefHeight="10.0" prefWidth="250.0" style="-fx-cursor: hand;" styleClass="privacity" text="Términos de Privacidad" textAlignment="CENTER">
                             <font>
                                 <Font name="System Bold" size="12.0" />
                             </font>

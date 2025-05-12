@@ -1,0 +1,7 @@
+.privacity{
+    -fx-underline: false; 
+    -fx-transition: all 0.3s ease-in-out; 
+}
+.privacity:hover{
+    -fx-underline: true;
+}

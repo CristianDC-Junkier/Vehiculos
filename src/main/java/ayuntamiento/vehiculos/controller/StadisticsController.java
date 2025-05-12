@@ -1,5 +1,8 @@
 package ayuntamiento.vehiculos.controller;
 
+import ayuntamiento.vehiculos.app.App;
+import ayuntamiento.vehiculos.service.UserService;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
@@ -29,7 +32,26 @@ public class StadisticsController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-
+        stackedBarChartConf();
+        barChartChartConf();
+        piechartConf();
+    }
+    
+    @FXML
+    private void userspanel() throws IOException {
+        App.setRoot("user");
+    }
+    
+    @FXML
+    public void privacity() {
+        //SIN HACER
+        System.out.println("Términos de privacidad clickeados");
+    }
+    
+    @FXML
+    private void exit() throws IOException {
+        UserService.setUsuarioLog(null);
+        App.setRoot("login");
     }
 
     private void stackedBarChartConf() {

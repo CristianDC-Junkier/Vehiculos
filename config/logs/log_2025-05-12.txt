@@ -15,3 +15,9 @@ Conexión 5 - NAME:admin ID:1 TYPE:ADMINISTRADOR
 
 Conexión 6 - NAME:admin ID:1 TYPE:ADMINISTRADOR
 --------------------------
+
+Conexión 7 - NAME:admin ID:1 TYPE:ADMINISTRADOR
+--------------------------
+
+Conexión 14 - NAME:admin ID:1 TYPE:ADMINISTRADOR
+--------------------------

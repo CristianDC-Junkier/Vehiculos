@@ -1,5 +1,6 @@
 package ayuntamiento.vehiculos.app;
 
+import ayuntamiento.vehiculos.common.LoggerUtil;
 import ayuntamiento.vehiculos.common.PropertiesUtil;
 import ayuntamiento.vehiculos.dao.SQLiteDataBase;
 import javafx.application.Application;
@@ -21,14 +22,18 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
 
         try {
-            scene = new Scene(loadFXML("/ayuntamiento/vehiculos/view/login"), 900, 700);
-            stage.setScene(scene);
-            stage.show();
-
+            /*Log*/
+            LoggerUtil.iniLog();
+            
             /*Base de datos*/
+            SQLiteDataBase.create();
             SQLiteDataBase.getConnection();
             SQLiteDataBase.initialize();
             
+
+            scene = new Scene(loadFXML("/ayuntamiento/vehiculos/view/login"), 900, 700);
+            stage.setScene(scene);
+            stage.show();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -46,10 +51,10 @@ public class App extends Application {
     }
 
     public static void main(String[] args) {
-        
+
         // Cargar las propiedades al inicio
         PropertiesUtil PU = new PropertiesUtil();
-        
+
         // Inicio de la App JavaFX
         launch();
     }

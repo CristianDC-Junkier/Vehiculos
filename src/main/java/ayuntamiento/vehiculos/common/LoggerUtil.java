@@ -22,7 +22,8 @@ import java.util.List;
  * @since 2025-05-09
  */
 public class LoggerUtil {
-    private static final String LOG_PATH = PropertiesUtil.getProperty("LOG_PATH");
+
+    private static final String LOG_PATH = System.getenv("APPDATA") + File.separator + PropertiesUtil.getProperty("LOG_PATH");
     private static final String DATE_FORMAT = PropertiesUtil.getProperty("DATE_FORMAT");
     private static final String TIME_FORMAT = PropertiesUtil.getProperty("TIME_FORMAT");
 
@@ -32,13 +33,12 @@ public class LoggerUtil {
 
     static {
         try {
-            // Ruta completa para crear el directorio de logs
-            String path = new File(".").getCanonicalPath() + LOG_PATH;
-            Files.createDirectories(Paths.get(path));  // Crear directorio si no existe
+            Files.createDirectories(Paths.get(LOG_PATH));  // Crear directorio si no existe
 
             // Obtener fecha actual
             String fechaHoy = new SimpleDateFormat(DATE_FORMAT).format(new Date());
-            FULLPATH = path + File.separator + "log_" + fechaHoy + ".txt";  // Archivo de log con fecha
+            // Archivo de log con fecha
+            FULLPATH = LOG_PATH + File.separator + "log_" + fechaHoy + ".txt";
 
             // Limpiar logs antiguos
             clearOldLogs();
@@ -51,30 +51,31 @@ public class LoggerUtil {
     /**
      * Inicializa o carga el log de hoy
      *
-     * @param user Usuario que invoca al log
      */
-    public static void iniLog(User user) {
+    public static void iniLog() {
         try {
             File logFile = new File(FULLPATH);
+            String fechaActual = new SimpleDateFormat(DATE_FORMAT).format(new Date());
+            String horaActual = new SimpleDateFormat(TIME_FORMAT).format(new Date());
+            
             if (!logFile.exists()) {
                 // Si el log no existe, crearlo y agregar "Conexión 1"
                 try (BufferedWriter writer = new BufferedWriter(new FileWriter(logFile, true))) {
-                    writer.write("Conexión 1 - NAME:" + user.getUsuario() + " ID:" + user.getId() + " TYPE:"
-                            + user.getTipo().name() + "\n");
+
+                    writer.write("Log (" + CONNECTIONCOUNT + ") - Fecha: " + fechaActual + " Hora: " + horaActual + "\n");
                     writer.write("--------------------------\n");
                 }
             } else {
                 // Si el log ya existe, contar conexiones previas
                 List<String> lineas = Files.readAllLines(logFile.toPath());
                 for (String linea : lineas) {
-                    if (linea.startsWith("Conexión")) {
+                    if (linea.startsWith("Log (" + CONNECTIONCOUNT + ")")) {
                         CONNECTIONCOUNT++;
                     }
                 }
                 // Agregar nueva conexión
                 try (BufferedWriter writer = new BufferedWriter(new FileWriter(logFile, true))) {
-                    writer.write("\nConexión " + CONNECTIONCOUNT + " - NAME:" + user.getUsuario() + " ID:" + user.getId() + " TYPE:"
-                            + user.getTipo().name() + "\n");
+                    writer.write("Log (" + CONNECTIONCOUNT + ") - Fecha: " + fechaActual + " Hora: " + horaActual + "\n");
                     writer.write("--------------------------\n");
                 }
             }
@@ -87,39 +88,41 @@ public class LoggerUtil {
      * Elimina los logs más antiguos si exceden el número máximo permitido
      */
     private static void clearOldLogs() {
-        try {
-            String path = new File(".").getCanonicalPath() + LOG_PATH;
-            File logDir = new File(path);
-            File[] archivos = logDir.listFiles((dir, name) -> name.startsWith("log_") && name.endsWith(".txt"));
-
-            if (archivos != null && archivos.length > MAX_LOGS) {
-                // Ordenar archivos por fecha (más antiguos primero)
-                Arrays.sort(archivos, Comparator.comparingLong(File::lastModified));
-
-                // Eliminar el archivo más antiguo
-                if (archivos[0].delete()) {
-                    System.out.println("Log antiguo eliminado: " + archivos[0].getName());
-                } else {
-                    System.err.println("No se pudo eliminar el log antiguo: " + archivos[0].getName());
-                }
-            }
-        } catch (IOException e) {
-            System.err.println("Error al limpiar logs antiguos: " + e.getMessage());
+        File logDir = new File(LOG_PATH);
+        File[] archivos = logDir.listFiles((dir, name) -> name.startsWith("log_") && name.endsWith(".txt"));
+        if (archivos != null && archivos.length > MAX_LOGS) {
+            // Ordenar archivos por fecha (más antiguos primero)
+            Arrays.sort(archivos, Comparator.comparingLong(File::lastModified));
+            archivos[0].delete();
         }
     }
 
     /**
-     * Escribe un mensaje en el archivo de log
+     * Escribe un mensaje en el archivo de log cuando
+     * aun no se inicio sesión
      *
-     * @param mensaje mensaje que se escribe en el log
+     * @param mensaje mensaje que se escribe en el log 
      */
     public static void log(String mensaje) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(FULLPATH, true))) {
             String timestamp = new SimpleDateFormat(TIME_FORMAT).format(new Date());
-            writer.write(timestamp + " - " + mensaje + "\n");
+            writer.write("Not Login - " + timestamp + " - " + mensaje + "\n");
+        } catch (IOException e) {
+            System.err.println("Error al escribir en el log: " + e.getMessage());
+        }
+    }
+    /**
+     * Escribe un mensaje en el archivo de log cuando
+     * aun no se inicio sesión
+     *
+     * @param mensaje mensaje que se escribe en el log 
+     */
+    public static void log(String mensaje, User user) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(FULLPATH, true))) {
+            String timestamp = new SimpleDateFormat(TIME_FORMAT).format(new Date());
+            writer.write("User: " + user.getUsuario() + "with Type: " + user.getTipo().name() + " - "  + timestamp + " - " + mensaje + "\n");
         } catch (IOException e) {
             System.err.println("Error al escribir en el log: " + e.getMessage());
         }
     }
 }
-

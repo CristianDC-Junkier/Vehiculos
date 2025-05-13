@@ -1,7 +1,6 @@
 package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.app.App;
-import ayuntamiento.vehiculos.common.LoggerUtil;
 import ayuntamiento.vehiculos.common.PreferencesUtil;
 import ayuntamiento.vehiculos.exception.LoginException;
 import ayuntamiento.vehiculos.model.User;
@@ -23,7 +22,7 @@ import javafx.scene.control.CheckBox;
  */
 public class LoginController implements Initializable {
 
-    UserService usuarioS = new UserService();
+    UserService usuarioS;
 
     @FXML
     private TextField userField;
@@ -40,7 +39,6 @@ public class LoginController implements Initializable {
         if (!blankAlert()) {
             try {
                 User userlog = usuarioS.findBycredentials(userField.getText(), passField.getText());
-                LoggerUtil.iniLog(userlog);
                 rememberUser(userlog);
                 App.setRoot("home");
             } catch (LoginException ex) {
@@ -69,6 +67,8 @@ public class LoginController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        usuarioS = new UserService();
+
         if (!PreferencesUtil.getRemember().equalsIgnoreCase("")) {
             rememberCheck.setSelected(true);
         }

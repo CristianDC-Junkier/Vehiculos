@@ -1,5 +1,8 @@
 package ayuntamiento.vehiculos.service;
 
+import ayuntamiento.vehiculos.common.BackupUtil;
+import ayuntamiento.vehiculos.common.LoggerUtil;
+import ayuntamiento.vehiculos.common.SecurityUtil;
 import ayuntamiento.vehiculos.dao.UserDAO;
 import ayuntamiento.vehiculos.exception.LoginException;
 import ayuntamiento.vehiculos.model.User;
@@ -8,7 +11,7 @@ import java.util.Optional;
 
 /**
  * Lo unico realizado de esta clase es save y findbycredentials
- * 
+ *
  * @author Cristian
  * @version 1.0
  * @since 2025-05-09
@@ -16,44 +19,41 @@ import java.util.Optional;
 public class UserService {
 
     private final UserDAO usarioDAO = new UserDAO();
-    private final static List<User> usuariosList;
-    private static User usuarioLog;
+    private static List<User> usuariosList;
+    private static User userLog;
 
-    // Bloque de inicialización estático para cargar los usuarios solo una vez
-    static {
+    public UserService() {
         usuariosList = new UserDAO().findAll();
-        System.out.println("Lo hace");// Carga los usuarios al iniciar
     }
 
     public static User getUsuarioLog() {
-        return usuarioLog;
+        return userLog;
     }
 
     public static void setUsuarioLog(User usuarioLog) {
-        UserService.usuarioLog = usuarioLog;
+        UserService.userLog = usuarioLog;
     }
-    
+
     public User save(User entity) {
-        // Verifica si el usuario ya está en la lista antes de guardarlo
         boolean userExists = usuariosList.stream()
-                .anyMatch(user -> user.getId() == entity.getId());  // Comparación con "=="
+                .anyMatch(user -> user.getId() == entity.getId());
         if (userExists) {
-            // El usuario ya existe en la lista, puedes decidir qué hacer aquí (por ejemplo, devolver un mensaje o actualizar el usuario)
-            return null; // O puedes lanzar una excepción si prefieres que sea un error
+            return null;
         }
-        // Si no existe, lo agrega a la lista y luego guarda en la base de datos
+        //Hash de contraseña
+        entity.setContraseña(SecurityUtil.hashPassword(entity.getContrasena()));
         usuariosList.add(entity);
-        usarioDAO.save(entity);  // Guarda el usuario en la base de datos
+        usarioDAO.save(entity);
         return entity;
     }
 
     public User modify(User entity) {
-        usarioDAO.modify(entity);  // Modifica el usuario en la base de datos
+        usarioDAO.modify(entity);
         return entity;
     }
 
     public boolean delete(Long id) {
-        boolean deleted = usarioDAO.delete(id);  // Elimina el usuario
+        boolean deleted = usarioDAO.delete(id);
         if (deleted) {
         }
         return deleted;
@@ -68,13 +68,18 @@ public class UserService {
         if (credential == null) {
             throw new LoginException("El Nombre de Usuario no ha sido encontrado", 1000);
         } else {
-            if (!credential.getContrasena().equals(contrasena)) {
+            if (!SecurityUtil.verifyPassword(contrasena, credential.getContrasena())) {
                 throw new LoginException("La Contraseña no es valida", 2000);
             } else {
-                usuarioLog = credential;
+                userLog = credential;
+                if(userLog.getTipo().ordinal() == 0){
+                    usuariosList = null;
+                }
+                LoggerUtil.log("Conectado", userLog);
+                BackupUtil.createBackup();
             }
         }
-        return usuarioLog;
+        return userLog;
     }
 
     public Optional<User> findByType(int type) {

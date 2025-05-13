@@ -13,16 +13,18 @@ import java.nio.file.Paths;
  */
 public class PreferencesUtil {
 
-    private static final String PREF_PATH = PropertiesUtil.getProperty("PREF_PATH");
+    private static final String PREF_PATH = System.getenv("APPDATA") + File.separator + PropertiesUtil.getProperty("PREF_PATH");
     private static final String PREFERENCES_FILE = "preferences.json";
 
+    private static String FULLPATH;
+    
     private static Preferences preferences;
 
     static {
         try {
-            String path = new File(".").getCanonicalPath() + PREF_PATH;
-            Files.createDirectories(Paths.get(path));
-
+            Files.createDirectories(Paths.get(PREF_PATH));
+            FULLPATH = PREF_PATH + File.separator + PREFERENCES_FILE;
+            
             loadPreferences();
         } catch (IOException e) {
             System.err.println("Error al inicializar las preferencias: " + e.getMessage());
@@ -42,8 +44,7 @@ public class PreferencesUtil {
 
         ObjectMapper mapper = new ObjectMapper();
         try {
-            String fullPath = new File(".").getCanonicalPath() + PREF_PATH + File.separator + PREFERENCES_FILE;
-            File file = new File(fullPath);
+            File file = new File(FULLPATH);
 
             if (file.exists()) {
                 preferences = mapper.readValue(file, Preferences.class);
@@ -60,8 +61,7 @@ public class PreferencesUtil {
     private static void savePreferences() {
         ObjectMapper mapper = new ObjectMapper();
         try {
-            String fullPath = new File(".").getCanonicalPath() + PREF_PATH + File.separator + PREFERENCES_FILE;
-            mapper.writerWithDefaultPrettyPrinter().writeValue(new File(fullPath), preferences);
+            mapper.writerWithDefaultPrettyPrinter().writeValue(new File(FULLPATH), preferences);
         } catch (IOException e) {
             System.err.println("No se pudo guardar las preferencias: " + e.getMessage());
         }

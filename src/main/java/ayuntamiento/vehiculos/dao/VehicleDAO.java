@@ -101,7 +101,8 @@ public class VehicleDAO implements IDao<Vehicle>{
             if (rs.next()) {
                 Vehicle v = new Vehicle(rs.getString("matricula"),
                                         rs.getString("marca"),
-                                        rs.getString("modelo"));
+                                        rs.getString("modelo"),
+                                        rs.getString("itv"));
                 v.setId(rs.getLong("id"));
                 return Optional.of(v);
             }
@@ -131,6 +132,7 @@ public class VehicleDAO implements IDao<Vehicle>{
                 v.setMatricula(rs.getString("matricula"));
                 v.setMarca(rs.getString("marca"));
                 v.setModelo(rs.getString("modelo"));
+                v.setItv(rs.getString("itv"));
                 lista.add(v);
             }
         }catch(SQLException s){

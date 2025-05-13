@@ -13,6 +13,12 @@ public class VehicleService {
     // Bloque de inicialización estático para cargar los vehiculos solo una vez
     static {
         listavehiculos = new VehicleDAO().findAll();  // Carga los vehiculos al iniciar
+        
+        /*listavehiculos.add(new Vehicle("1234ABC", "Peugeot", "306", "2025-08-13"));
+        listavehiculos.add(new Vehicle("4567ABC", "Peugeot", "307", "2024-08-13"));
+        listavehiculos.add(new Vehicle("7899ABC", "Peugeot", "308", "2025-07-13"));
+        listavehiculos.add(new Vehicle("9999ABC", "Citroen", "C5", "2025-06-13"));
+        listavehiculos.add(new Vehicle("0000ABC", "Seat", "Pandilla", "2025-11-13"));*/
     }
 
     public Vehicle registrarVehiculo(Vehicle vehiculo) {

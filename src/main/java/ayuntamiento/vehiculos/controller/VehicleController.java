@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
+
 package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.app.App;
@@ -18,14 +15,13 @@ import javafx.scene.control.Label;
 
 import ayuntamiento.vehiculos.service.VehicleService;
 import ayuntamiento.vehiculos.model.Vehicle;
-import java.io.IOException;
 
 /**
  * FXML Controller class
  *
  * @author Ramón Iglesias
  */
-public class VehicleController implements Initializable {
+public class VehicleController extends BaseController implements Initializable {
 
     VehicleService vehiculos = new VehicleService();
     
@@ -40,10 +36,6 @@ public class VehicleController implements Initializable {
     @FXML
     private TableColumn modelColumn;
     
-    @FXML
-    private void backpanel() throws IOException {
-        App.setRoot("home");
-    }
     
     /**
      * Initializes the controller class.

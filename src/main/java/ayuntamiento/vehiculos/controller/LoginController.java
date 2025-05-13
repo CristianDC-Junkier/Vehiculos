@@ -20,7 +20,7 @@ import javafx.scene.control.CheckBox;
  *
  * @author Cristian
  */
-public class LoginController implements Initializable {
+public class LoginController extends BaseController implements Initializable {
 
     UserService usuarioS;
 
@@ -40,7 +40,7 @@ public class LoginController implements Initializable {
             try {
                 User userlog = usuarioS.findBycredentials(userField.getText(), passField.getText());
                 rememberUser(userlog);
-                App.setRoot("home");
+                App.setRoot("home","Inicio");
             } catch (LoginException ex) {
                 wrongUser(ex.getErrorCode(), ex.getMessage());
             } catch (IOException ex) {
@@ -57,12 +57,6 @@ public class LoginController implements Initializable {
     @FXML
     public void passPressed() {
         passField.setStyle("");
-    }
-
-    @FXML
-    public void privacity() {
-        //SIN HACER
-        System.out.println("Términos de privacidad clickeados");
     }
 
     @Override

@@ -15,7 +15,7 @@ import javafx.scene.control.Label;
  *
  * @author Cristian
  */
-public class HomeController implements Initializable {
+public class HomeController extends BaseController implements Initializable {
 
     @FXML
     private Label users;
@@ -33,34 +33,24 @@ public class HomeController implements Initializable {
     
     @FXML
     private void userspanel() throws IOException {
-        App.setRoot("user");
+        App.setRoot("user","Usuarios");
     }
     @FXML
     private void vehiclespanel() throws IOException {
-        App.setRoot("vehicle");
+        App.setRoot("vehicle","Vehículos");
     }
     @FXML
     private void notificationspanel() throws IOException {
-        App.setRoot("user");
+        App.setRoot("user","Usuarios");
     }
     @FXML
     private void stadisticspanel() throws IOException {
-        App.setRoot("stadistics");
+        App.setRoot("stadistics","Estadísticas");
     }
     @FXML
     private void pdfspanel() throws IOException {
-        App.setRoot("user");
+        App.setRoot("user","Usuarios");
     }
-    @FXML
-    private void privacity() throws IOException {
-        App.setRoot("user");
-    }
-    @FXML
-    private void exit() throws IOException {
-        UserService.setUsuarioLog(null);
-        App.setRoot("login");
-    }
-    
     
     
 }

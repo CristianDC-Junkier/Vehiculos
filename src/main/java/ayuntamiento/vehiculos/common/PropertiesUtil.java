@@ -12,9 +12,11 @@ public class PropertiesUtil {
 
     private static final Properties properties = new Properties();
 
-    public PropertiesUtil() {
+    static {
         // Para cargar el archivo desde los recursos del JAR empaquetado
-        try (InputStream input = getClass().getClassLoader().getResourceAsStream("ayuntamiento/vehiculos/config/app.properties")) {
+        try  {
+            InputStream input = 
+                    PropertiesUtil.class.getClassLoader().getResourceAsStream("ayuntamiento/vehiculos/config/app.properties");
             if (input == null) {
                 System.err.println("Archivo de propiedades no encontrado.");
             } else {

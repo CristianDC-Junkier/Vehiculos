@@ -21,7 +21,7 @@ import javafx.scene.chart.XYChart;
  *
  * @author Cristian
  */
-public class StadisticsController implements Initializable {
+public class StadisticsController extends BaseController implements Initializable {
 
     @FXML
     private PieChart pieChart;
@@ -37,28 +37,6 @@ public class StadisticsController implements Initializable {
         piechartConf();
     }
     
-    @FXML
-    private void userspanel() throws IOException {
-        App.setRoot("user");
-    }
-    
-    @FXML
-    private void backpanel() throws IOException {
-        App.setRoot("home");
-    }
-    
-    @FXML
-    public void privacity() {
-        //SIN HACER
-        System.out.println("Términos de privacidad clickeados");
-    }
-    
-    @FXML
-    private void exit() throws IOException {
-        UserService.setUsuarioLog(null);
-        App.setRoot("login");
-    }
-
     private void stackedBarChartConf() {
          // StackedBarChart de ejemplo
         CategoryAxis xAxis = new CategoryAxis();

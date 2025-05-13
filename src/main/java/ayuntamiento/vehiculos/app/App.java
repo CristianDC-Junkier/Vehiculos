@@ -1,7 +1,6 @@
 package ayuntamiento.vehiculos.app;
 
 import ayuntamiento.vehiculos.common.LoggerUtil;
-import ayuntamiento.vehiculos.common.PropertiesUtil;
 import ayuntamiento.vehiculos.dao.SQLiteDataBase;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -10,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import javafx.scene.image.Image;
 
 /**
  * JavaFX App
@@ -24,14 +24,15 @@ public class App extends Application {
         try {
             /*Log*/
             LoggerUtil.iniLog();
-            
+
             /*Base de datos*/
             SQLiteDataBase.create();
             SQLiteDataBase.getConnection();
             SQLiteDataBase.initialize();
-            
 
             scene = new Scene(loadFXML("/ayuntamiento/vehiculos/view/login"), 900, 700);
+            stage.getIcons().add(new Image(getClass().getResourceAsStream("/ayuntamiento/vehiculos/icons/icon-ayunt.png")));
+            stage.setTitle(" Vehiculos - Login");
             stage.setScene(scene);
             stage.show();
         } catch (Exception e) {
@@ -39,9 +40,26 @@ public class App extends Application {
         }
     }
 
-    public static void setRoot(String fxml) throws IOException {
+    public static void setRoot(String fxml, String title) throws IOException {
         scene.setRoot(loadFXML("/ayuntamiento/vehiculos/view/" + fxml));
+        
+        // Obtener la ventana actual y actualizar el título
+        Stage stage = (Stage) scene.getWindow();
+        stage.setTitle(" Vehiculos - " + title);
 
+    }
+    
+    /**
+     * Introduce las nuevas dimensiones de la escena
+     *
+     * @param width el ancho de la ventana
+     * @param height la altura de la ventana
+     * @throws IOException Si hay un error al cargar la vista
+     */
+    public static void setDim(int width, int height) throws IOException {
+        Stage stage = (Stage) scene.getWindow();
+        stage.setWidth(width);
+        stage.setHeight(height);
     }
 
     private static Parent loadFXML(String fxml) throws IOException {
@@ -51,9 +69,6 @@ public class App extends Application {
     }
 
     public static void main(String[] args) {
-
-        // Cargar las propiedades al inicio
-        PropertiesUtil PU = new PropertiesUtil();
 
         // Inicio de la App JavaFX
         launch();

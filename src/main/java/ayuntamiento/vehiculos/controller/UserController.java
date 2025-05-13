@@ -20,7 +20,7 @@ import ayuntamiento.vehiculos.model.User;
  *
  * @author Ramón Iglesias
  */
-public class UserController implements Initializable {
+public class UserController extends BaseController implements Initializable {
 
     UserService usuarios = new UserService();
     
@@ -34,11 +34,6 @@ public class UserController implements Initializable {
     private TableColumn userColumn;
     @FXML
     private TableColumn passwordColumn;
-    
-    @FXML
-    private void backpanel() throws IOException {
-        App.setRoot("home");
-    }
     
     /**
      * Initializes the controller class.

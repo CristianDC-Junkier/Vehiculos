@@ -37,10 +37,7 @@ public class LoginController extends BaseController implements Initializable {
     public void login() {
 
         if (!blankAlert()) {
-            try {
-                // Obtén el Stage de la ventana actual (por ejemplo, la ventana principal)
-                error("Error");
-                
+            try {            
                 User userlog = usuarioS.findBycredentials(userField.getText(), passField.getText());
                 rememberUser(userlog);
                 App.setRoot("home", "Inicio");

@@ -1,9 +1,9 @@
 package ayuntamiento.vehiculos.controller;
 
-import ayuntamiento.vehiculos.app.App;
-import ayuntamiento.vehiculos.service.UserService;
-import java.io.IOException;
+import ayuntamiento.vehiculos.model.Vehicle;
+import ayuntamiento.vehiculos.service.VehicleService;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -11,10 +11,12 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.CategoryAxis;
+import javafx.scene.chart.Chart;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.PieChart;
 import javafx.scene.chart.StackedBarChart;
 import javafx.scene.chart.XYChart;
+import javafx.scene.paint.Color;
 
 /**
  * FXML Controller class
@@ -29,21 +31,27 @@ public class StadisticsController extends BaseController implements Initializabl
     private StackedBarChart<String, Number> stackedBarChart;
     @FXML
     private BarChart<String, Number> barChart;
+    
+    private VehicleService vehicleS;
+    private List<Vehicle> listavehiculos;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         stackedBarChartConf();
         barChartChartConf();
         piechartConf();
+        
+        listavehiculos = vehicleS.findAll();
+        
     }
-    
+
     private void stackedBarChartConf() {
-         // StackedBarChart de ejemplo
+        // StackedBarChart de ejemplo
         CategoryAxis xAxis = new CategoryAxis();
         xAxis.getCategories().addAll("> 2 años", "1-2 años", "1 año", "6 meses", "< 6 meses");
 
         NumberAxis yAxis = new NumberAxis();
-        
+
         // Crear las series para cada tipo de vehículo
         XYChart.Series<String, Number> rentedSeries = new XYChart.Series<>();
         rentedSeries.setName("Alquilados");
@@ -74,27 +82,39 @@ public class StadisticsController extends BaseController implements Initializabl
     }
 
     private void barChartChartConf() {
-        // Ejemplo de BarChart para la ocupación de vehículos
+        // Ejemplo de BarChart para el seguro de los vehículos
         CategoryAxis xAxis = new CategoryAxis();
         xAxis.getCategories().addAll("Alquilados", "Prestados", "Comprados");
 
         NumberAxis yAxis = new NumberAxis();
 
-        // Crear las series para los vehículos ocupados y libres
-        XYChart.Series<String, Number> occupiedSeries = new XYChart.Series<>();
-        occupiedSeries.setName("Ocupados");
-        occupiedSeries.getData().add(new XYChart.Data<>("Alquilados", 20));  // Ejemplo: 20 ocupados
-        occupiedSeries.getData().add(new XYChart.Data<>("Prestados", 10));  // Ejemplo: 10 ocupados
-        occupiedSeries.getData().add(new XYChart.Data<>("Comprados", 5));   // Ejemplo: 5 ocupados
+        // Crear las series para cada tipo de vehículo
+        XYChart.Series<String, Number> rentedSeries = new XYChart.Series<>();
+        rentedSeries.setName("Alquilados");
+        rentedSeries.getData().add(new XYChart.Data<>("> 2 años", 15));
+        rentedSeries.getData().add(new XYChart.Data<>("1-2 años", 10));
+        rentedSeries.getData().add(new XYChart.Data<>("1 año", 5));
+        rentedSeries.getData().add(new XYChart.Data<>("6 meses", 2));
+        rentedSeries.getData().add(new XYChart.Data<>("< 6 meses", 3));
 
-        XYChart.Series<String, Number> freeSeries = new XYChart.Series<>();
-        freeSeries.setName("Libres");
-        freeSeries.getData().add(new XYChart.Data<>("Alquilados", 15));  // Ejemplo: 15 libres
-        freeSeries.getData().add(new XYChart.Data<>("Prestados", 5));   // Ejemplo: 5 libres
-        freeSeries.getData().add(new XYChart.Data<>("Comprados", 10));  // Ejemplo: 10 libres
+        XYChart.Series<String, Number> loanedSeries = new XYChart.Series<>();
+        loanedSeries.setName("Prestados");
+        loanedSeries.getData().add(new XYChart.Data<>("> 2 años", 8));
+        loanedSeries.getData().add(new XYChart.Data<>("1-2 años", 5));
+        loanedSeries.getData().add(new XYChart.Data<>("1 año", 7));
+        loanedSeries.getData().add(new XYChart.Data<>("6 meses", 4));
+        loanedSeries.getData().add(new XYChart.Data<>("< 6 meses", 3));
+
+        XYChart.Series<String, Number> boughtSeries = new XYChart.Series<>();
+        boughtSeries.setName("Comprados");
+        boughtSeries.getData().add(new XYChart.Data<>("> 2 años", 20));
+        boughtSeries.getData().add(new XYChart.Data<>("1-2 años", 12));
+        boughtSeries.getData().add(new XYChart.Data<>("1 año", 8));
+        boughtSeries.getData().add(new XYChart.Data<>("6 meses", 6));
+        boughtSeries.getData().add(new XYChart.Data<>("< 6 meses", 4));
 
         // Asignar las series al gráfico
-        barChart.getData().addAll(occupiedSeries, freeSeries);
+        barChart.getData().addAll(rentedSeries, loanedSeries, boughtSeries);
     }
 
     private void piechartConf() {
@@ -106,5 +126,6 @@ public class StadisticsController extends BaseController implements Initializabl
         );
         pieChart.setData(pieChartData);
     }
+
 
 }

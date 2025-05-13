@@ -63,7 +63,7 @@ public class ErrorController {
             errorController.getDialogStage().initOwner(parentStage); 
 
             // Establecer la escena y mostrar el diálogo
-            Scene scene = new Scene(page);
+            Scene scene = new Scene(page, 350, 250);
             errorController.getDialogStage().setScene(scene);
             errorController.getDialogStage().showAndWait(); 
 

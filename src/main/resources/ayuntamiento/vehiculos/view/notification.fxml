@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<BorderPane fx:id="father" prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ayuntamiento.vehiculos.controller.NotificationController">
+   <top>
+      <HBox>
+         <children>
+            <ImageView fitHeight="100.0" fitWidth="178.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../icons/logo-ayunt.png" />
+               </image>
+            </ImageView>
+            <Pane HBox.hgrow="ALWAYS" />
+            <ImageView fitHeight="30.0" fitWidth="160.0" onMouseClicked="#backpanel" pickOnBounds="true" preserveRatio="true" styleClass="home-glow">
+               <image>
+                  <Image url="@../icons/return.png" />
+               </image>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <HBox.margin>
+                  <Insets right="30.0" top="30.0" />
+               </HBox.margin>
+            </ImageView>
+         </children>
+         <padding>
+            <Insets left="50.0" top="10.0" />
+         </padding>
+      </HBox>
+   </top>
+   <bottom>
+      <HBox alignment="BOTTOM_CENTER" spacing="10.0">
+         <children>
+            <Label text="© 2025 Ayuntamiento de Almonte" HBox.hgrow="ALWAYS">
+               <font>
+                  <Font name="Trebuchet MS Bold" size="12.0" />
+               </font>
+               <HBox.margin>
+                  <Insets bottom="3.0" />
+               </HBox.margin>
+            </Label>
+            <Pane HBox.hgrow="ALWAYS" />
+            <Label style="-fx-cursor: hand;" styleClass="privacity" stylesheets="@../styles/global.css" text="Terminos de Privacidad">
+               <font>
+                  <Font name="Trebuchet MS Bold" size="12.0" />
+               </font>
+               <HBox.margin>
+                  <Insets bottom="3.0" right="25.0" />
+               </HBox.margin>
+            </Label>
+            <ImageView fitHeight="20.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" styleClass="home-glow">
+               <image>
+                  <Image url="@../icons/unlog.png" />
+               </image>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </ImageView>
+         </children>
+         <padding>
+            <Insets bottom="30.0" left="50.0" right="50.0" top="10.0" />
+         </padding>
+      </HBox>
+   </bottom>
+   <center>
+      <VBox spacing="10.0" BorderPane.alignment="CENTER">
+         <children>
+            <TableView fx:id="notifiacationTable" prefHeight="564.0" prefWidth="980.0">
+               <columns>
+                  <TableColumn fx:id="typeColumn" prefWidth="275.0" text="Tipo" />
+                  <TableColumn fx:id="monthsColumn" prefWidth="160.0" text="Meses" />
+                  <TableColumn fx:id="numplateColumn" prefWidth="542.0" text="Matricula" />
+               </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+            </TableView>
+            <HBox alignment="CENTER" maxHeight="75.0" prefHeight="60.0" spacing="20.0">
+               <children>
+                  <Button fx:id="addButton" mnemonicParsing="false" text="Añadir" />
+                  <Button fx:id="deleteButoon" mnemonicParsing="false" text="Eliminar" />
+                  <Button fx:id="searchButton" mnemonicParsing="false" text="Buscar" />
+               </children>
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+            </HBox>
+         </children>
+         <BorderPane.margin>
+            <Insets left="10.0" right="10.0" />
+         </BorderPane.margin>
+      </VBox>
+   </center>
+</BorderPane>

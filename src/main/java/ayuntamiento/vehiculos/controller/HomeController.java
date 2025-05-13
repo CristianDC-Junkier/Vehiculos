@@ -41,7 +41,7 @@ public class HomeController extends BaseController implements Initializable {
     }
     @FXML
     private void notificationspanel() throws IOException {
-        App.setRoot("user","Usuarios");
+        App.setRoot("notification","Notificaciones");
     }
     @FXML
     private void stadisticspanel() throws IOException {

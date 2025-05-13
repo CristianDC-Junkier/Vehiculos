@@ -43,6 +43,11 @@ public class StadisticsController implements Initializable {
     }
     
     @FXML
+    private void backpanel() throws IOException {
+        App.setRoot("home");
+    }
+    
+    @FXML
     public void privacity() {
         //SIN HACER
         System.out.println("Términos de privacidad clickeados");

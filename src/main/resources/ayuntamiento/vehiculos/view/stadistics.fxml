@@ -28,6 +28,18 @@
                         <Image url="@../icons/logo-ayunt.png" />
                     </image>
                 </ImageView>
+            <Pane HBox.hgrow="ALWAYS" />
+            <ImageView fitHeight="30.0" fitWidth="160.0" onMouseClicked="#backpanel" pickOnBounds="true" preserveRatio="true" styleClass="home-glow">
+               <image>
+                  <Image url="@../icons/return.png" />
+               </image>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <HBox.margin>
+                  <Insets right="30.0" top="30.0" />
+               </HBox.margin>
+            </ImageView>
             </children>
             <padding>
                 <Insets left="50.0" top="10.0" />

@@ -4,12 +4,22 @@ import ayuntamiento.vehiculos.app.App;
 import ayuntamiento.vehiculos.service.UserService;
 import java.io.IOException;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
+import javafx.stage.Stage;
 
 /**
  *
  * @author Cristian
  */
 public abstract class BaseController {
+
+    @FXML
+    private Node father;
+
+    public void error(String error) {
+        Stage parentStage = (Stage) father.getScene().getWindow();
+        ErrorController.showErrorDialog(parentStage, error);
+    }
 
     @FXML
     public void privacity() {

@@ -36,7 +36,7 @@ public class UserService {
 
     public User save(User entity) {
         boolean userExists = usuariosList.stream()
-                .anyMatch(user -> user.getId() == entity.getId());
+                .anyMatch(user -> user.getUsuario() == entity.getUsuario());
         if (userExists) {
             return null;
         }

@@ -26,7 +26,7 @@ public class VehicleController extends BaseController implements Initializable {
     VehicleService vehiculos = new VehicleService();
     
     @FXML
-    private TableView vehicleTable;
+    private TableView<Vehicle> vehicleTable;
     @FXML
     private TableColumn idColumn;
     @FXML
@@ -36,6 +36,10 @@ public class VehicleController extends BaseController implements Initializable {
     @FXML
     private TableColumn modelColumn;
     
+    /*public void selected(){
+        Vehicle v = vehicleTable.getSelectionModel().getSelectedItem();
+        System.out.println(v.getMatricula());
+    }*/
     
     /**
      * Initializes the controller class.
@@ -53,6 +57,8 @@ public class VehicleController extends BaseController implements Initializable {
         }
         
         vehicleTable.setPlaceholder(new Label("Lista vacia"));
+        
+        
     }    
     
 }

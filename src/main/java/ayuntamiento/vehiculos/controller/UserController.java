@@ -10,9 +10,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.TextField;
+import javafx.scene.control.CheckBox;
 
 import ayuntamiento.vehiculos.service.UserService;
 import ayuntamiento.vehiculos.model.User;
+
 
 
 /**
@@ -25,7 +28,7 @@ public class UserController extends BaseController implements Initializable {
     UserService usuarios = new UserService();
     
     @FXML
-    private TableView userTable;
+    private TableView<User> userTable;
     @FXML
     private TableColumn idColumn;
     @FXML
@@ -34,6 +37,21 @@ public class UserController extends BaseController implements Initializable {
     private TableColumn userColumn;
     @FXML
     private TableColumn passwordColumn;
+    @FXML
+    private TextField addUserNameTF;
+    @FXML
+    private TextField addUserPassTF;
+    @FXML 
+    private CheckBox addUserAdminCheck;
+    
+    public void anadir(){
+        User u = new User();
+        u.setUsuario(addUserNameTF.getText());
+        u.setContraseña(addUserPassTF.getText());
+        if(addUserAdminCheck.isSelected()) u.setTipo(1); else u.setTipo(0);
+        
+        usuarios.save(u);
+    }
     
     /**
      * Initializes the controller class.

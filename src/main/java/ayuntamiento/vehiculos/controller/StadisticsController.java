@@ -1,5 +1,6 @@
 package ayuntamiento.vehiculos.controller;
 
+import ayuntamiento.vehiculos.common.PropertiesUtil;
 import ayuntamiento.vehiculos.model.Vehicle;
 import ayuntamiento.vehiculos.service.VehicleService;
 import java.net.URL;
@@ -53,11 +54,9 @@ public class StadisticsController extends BaseController implements Initializabl
     private List<Vehicle> listavehicles;
     private String selectedType = null;
 
-    private final List<String> categories = List.of("> 2 años", "2 años - 1 año", "1 año - 6 meses", "< 6 meses");
-    private final List<String> types = List.of("Alquilado", "Prestado", "Propio");
-
-    private final Color[] colors = {Color.RED, Color.TOMATO, Color.CORAL, Color.DARKSALMON, Color.DARKRED, Color.CRIMSON};
-    private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+    private static final List<String> CATEGORIES =  List.of("> 2 años", "2 años - 1 año", "1 año - 6 meses", "< 6 meses");
+    private static final List<String> TYPES = List.of("Alquilado", "Prestado", "Propio");
+    private static final Color[] COLORS = {Color.RED, Color.DARKRED, Color.CRIMSON, Color.DARKSALMON};
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -65,12 +64,12 @@ public class StadisticsController extends BaseController implements Initializabl
 
         listavehicles = vehicleS.findAll();
 
-        listavehicles.add(new Vehicle("1234ABC", "Peugeot", "Prestado", "2025-08-13"));
-        listavehicles.add(new Vehicle("4567ABC", "Peugeot", "Propio", "2027-08-13"));
-        listavehicles.add(new Vehicle("7899ABC", "Peugeot", "Propio", "2025-07-13"));
-        listavehicles.add(new Vehicle("9999ABC", "Citroen", "Prestado", "2025-06-13"));
-        listavehicles.add(new Vehicle("0000ABC", "Seat", "Alquilado", "2026-11-13"));
-
+        listavehicles.add(new Vehicle("1234ABC", "Peugeot", "Alquilado", "09-2040"));
+        listavehicles.add(new Vehicle("4567ABC", "Peugeot", "Prestado", "10-2025"));
+        listavehicles.add(new Vehicle("7899ABC", "Peugeot", "Propio", "08-2026"));
+        listavehicles.add(new Vehicle("9999ABC", "Citroen", "Propio", "10-2027"));
+        listavehicles.add(new Vehicle("0000ABC", "Seat", "Alquilado", "03-2026"));
+        
         pieChartConf(listavehicles);
         barChartConfig(listavehicles);
         stackedBarChartConf(listavehicles);
@@ -87,17 +86,17 @@ public class StadisticsController extends BaseController implements Initializabl
         List<XYChart.Series<String, Number>> seriesList = new ArrayList<>();
 
         CategoryAxis xAxis = new CategoryAxis();
-        xAxis.getCategories().addAll(categories);
+        xAxis.getCategories().addAll(CATEGORIES);
 
         Map<String, Map<String, Integer>> dataMap = new HashMap<>();
 
         for (Vehicle v : list) {
             String type = v.getModelo();
-            if (!types.contains(type)) {
+            if (!TYPES.contains(type)) {
                 continue;
             }
 
-            String cat = getCategoryByDate(LocalDate.parse(v.getItv(), formatter));
+            String cat = getCategoryByDate(v.getItvDate());
 
             dataMap
                     .computeIfAbsent(type, k -> new HashMap<>())
@@ -105,14 +104,14 @@ public class StadisticsController extends BaseController implements Initializabl
         }
 
         // Agregar las series a la gráfica
-        for (String type : types) {
+        for (String type : TYPES) {
             Map<String, Integer> counts = dataMap.getOrDefault(type, Collections.emptyMap());
 
             if (counts.values().stream().anyMatch(count -> count > 0)) {
                 XYChart.Series<String, Number> series = new XYChart.Series<>();
                 series.setName(type);
 
-                for (String cat : categories) {
+                for (String cat : CATEGORIES) {
                     int value = counts.getOrDefault(cat, 0);
                     series.getData().add(new XYChart.Data<>(cat, value));
                 }
@@ -134,7 +133,7 @@ public class StadisticsController extends BaseController implements Initializabl
         Platform.runLater(() -> {
             int index = 0;
             for (XYChart.Series<String, Number> series : barChart.getData()) {
-                Color color = colors[index % colors.length];
+                Color color = COLORS[index % COLORS.length];
                 String rgb = toRgbString(color);
                 String seriesStyle = "-fx-bar-fill: " + rgb + ";";
 
@@ -177,19 +176,19 @@ public class StadisticsController extends BaseController implements Initializabl
         List<XYChart.Series<String, Number>> seriesList = new ArrayList<>();
 
         CategoryAxis xAxis = new CategoryAxis();
-        xAxis.getCategories().addAll(categories);
+        xAxis.getCategories().addAll(CATEGORIES);
 
         Map<String, Map<String, Integer>> dataMap = new HashMap<>();
 
         // Contabilizar los datos según el criterio ITV
         for (Vehicle v : list) {
             String type = v.getModelo();
-            if (!types.contains(type)) {
+            if (!TYPES.contains(type)) {
                 continue;
             }
 
             // Agrupar por fecha de ITV
-            String cat = getCategoryByDate(LocalDate.parse(v.getItv(), formatter));
+            String cat = getCategoryByDate(v.getItvDate());
 
             dataMap
                     .computeIfAbsent(type, k -> new HashMap<>())
@@ -197,14 +196,14 @@ public class StadisticsController extends BaseController implements Initializabl
         }
 
         // Agregar las series a la gráfica
-        for (String type : types) {
+        for (String type : TYPES) {
             Map<String, Integer> counts = dataMap.getOrDefault(type, Collections.emptyMap());
 
             if (counts.values().stream().anyMatch(count -> count > 0)) {
                 XYChart.Series<String, Number> series = new XYChart.Series<>();
                 series.setName(type);
 
-                for (String cat : categories) {
+                for (String cat : CATEGORIES) {
                     int value = counts.getOrDefault(cat, 0);
                     series.getData().add(new XYChart.Data<>(cat, value));
                 }
@@ -226,7 +225,7 @@ public class StadisticsController extends BaseController implements Initializabl
         Platform.runLater(() -> {
             int index = 0;
             for (XYChart.Series<String, Number> series : stackedBarChart.getData()) {
-                Color color = colors[index % colors.length];
+                Color color = COLORS[index % COLORS.length];
                 String rgb = toRgbString(color);
                 String seriesStyle = "-fx-bar-fill: " + rgb + ";";
 
@@ -297,7 +296,7 @@ public class StadisticsController extends BaseController implements Initializabl
         pieChart.setData(pieChartData);
         pieChart.setLegendVisible(true);
 
-        colorPieChartSlices(colors);
+        colorPieChartSlices(COLORS);
     }
 
     private void colorPieChartSlices(Color[] colors) {
@@ -363,13 +362,13 @@ public class StadisticsController extends BaseController implements Initializabl
             }
 
             if (selectedType == null || v.getModelo().equals(selectedType)) {
-                LocalDate itvDate = LocalDate.parse(v.getItv(), formatter);
+                LocalDate itvDate = v.getItvDate();
                 String itvCategory = getCategoryByDate(itvDate);
                 if (itvCategory.equals("1 año - 6 meses") || itvCategory.equals("< 6 meses")) {
                     itvYearCount++;
                 }
 
-                LocalDate insuranceDate = LocalDate.parse(v.getItv(), formatter);
+                LocalDate insuranceDate = v.getItvDate();
                 String insuranceCategory = getCategoryByDate(insuranceDate);
                 if (insuranceCategory.equals("1 año - 6 meses") || insuranceCategory.equals("< 6 meses")) {
                     insuranceYearCount++;
@@ -427,7 +426,7 @@ public class StadisticsController extends BaseController implements Initializabl
         int years = period.getYears();
         int months = period.getMonths();
         int days = period.getDays();
-
+        
         if (years > 2 || (years == 2 && (months > 0 || days > 0))) {
             return "> 2 años";
         } else if (years == 2 || (years == 1 && (months > 0 || days > 0))) {

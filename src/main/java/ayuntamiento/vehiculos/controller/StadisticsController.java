@@ -20,7 +20,6 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.CategoryAxis;
-import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.PieChart;
 import javafx.scene.chart.StackedBarChart;
 import javafx.scene.chart.XYChart;
@@ -41,9 +40,21 @@ public class StadisticsController extends BaseController implements Initializabl
     @FXML
     private BarChart<String, Number> barChart;
 
+    @FXML
+    private Label totalVehicles;
+    @FXML
+    private Label typeVehicles;
+    @FXML
+    private Label itvVehicles;
+    @FXML
+    private Label insuranceVehicle;
+
     private VehicleService vehicleS;
     private List<Vehicle> listavehicles;
     private String selectedType = null;
+
+    private final List<String> categories = List.of("> 2 años", "2 años - 1 año", "1 año - 6 meses", "< 6 meses");
+    private final List<String> types = List.of("Alquilado", "Prestado", "Propio");
 
     private final Color[] colors = {Color.RED, Color.TOMATO, Color.CORAL, Color.DARKSALMON, Color.DARKRED, Color.CRIMSON};
     private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
@@ -55,14 +66,15 @@ public class StadisticsController extends BaseController implements Initializabl
         listavehicles = vehicleS.findAll();
 
         listavehicles.add(new Vehicle("1234ABC", "Peugeot", "Prestado", "2025-08-13"));
-        listavehicles.add(new Vehicle("4567ABC", "Peugeot", "Propio", "2024-08-13"));
+        listavehicles.add(new Vehicle("4567ABC", "Peugeot", "Propio", "2027-08-13"));
         listavehicles.add(new Vehicle("7899ABC", "Peugeot", "Propio", "2025-07-13"));
         listavehicles.add(new Vehicle("9999ABC", "Citroen", "Prestado", "2025-06-13"));
-        listavehicles.add(new Vehicle("0000ABC", "Seat", "Alquilado", "2025-11-13"));
+        listavehicles.add(new Vehicle("0000ABC", "Seat", "Alquilado", "2026-11-13"));
 
         pieChartConf(listavehicles);
         barChartConfig(listavehicles);
         stackedBarChartConf(listavehicles);
+        rechargeLabels();
     }
 
     //************//
@@ -74,13 +86,8 @@ public class StadisticsController extends BaseController implements Initializabl
 
         List<XYChart.Series<String, Number>> seriesList = new ArrayList<>();
 
-        List<String> categories = List.of("> 2 años", "1-2 años", "1 año", "6 meses", "< 6 meses");
-        List<String> types = List.of("Alquilado", "Prestado", "Propio");
-
         CategoryAxis xAxis = new CategoryAxis();
         xAxis.getCategories().addAll(categories);
-        NumberAxis yAxis = new NumberAxis();
-        barChart.setTitle("Seguro por Tipo");
 
         Map<String, Map<String, Integer>> dataMap = new HashMap<>();
 
@@ -164,19 +171,13 @@ public class StadisticsController extends BaseController implements Initializabl
     //**STAKEDBARCHART**//
     //******************//
     private void stackedBarChartConf(List<Vehicle> list) {
-        
-        stackedBarChart.setAnimated(false);
-        
-        List<XYChart.Series<String, Number>> seriesList = new ArrayList<>();
 
-        // Categorías de agrupación para ITV
-        List<String> categories = List.of("> 2 años", "1-2 años", "1 año", "6 meses", "< 6 meses");
-        List<String> types = List.of("Alquilado", "Prestado", "Propio");
+        stackedBarChart.setAnimated(false);
+
+        List<XYChart.Series<String, Number>> seriesList = new ArrayList<>();
 
         CategoryAxis xAxis = new CategoryAxis();
         xAxis.getCategories().addAll(categories);
-        NumberAxis yAxis = new NumberAxis();
-        stackedBarChart.setTitle("ITV/Alquiler por Tipo");
 
         Map<String, Map<String, Integer>> dataMap = new HashMap<>();
 
@@ -216,7 +217,7 @@ public class StadisticsController extends BaseController implements Initializabl
         stackedBarChart.getData().setAll(seriesList);
 
         stackedBarChart.setAnimated(true);
-        
+
         // Colorear las series para StackedBarChart
         colorStackedBarChartSeries();
     }
@@ -294,7 +295,6 @@ public class StadisticsController extends BaseController implements Initializabl
         }
 
         pieChart.setData(pieChartData);
-        pieChart.setTitle("Distribución por Tipo de Vehículo");
         pieChart.setLegendVisible(true);
 
         colorPieChartSlices(colors);
@@ -335,6 +335,69 @@ public class StadisticsController extends BaseController implements Initializabl
     }
 
     //************//
+    //***LABELS***//
+    //************//
+    private void rechargeLabels() {
+        int totalVehiclesCount = 0;
+        int typeUseCount = 0;
+        int typeNotCount = 0;
+        int itvYearCount = 0;
+        int insuranceYearCount = 0;
+
+        for (Vehicle v : listavehicles) {
+
+            totalVehiclesCount++;
+
+            if (selectedType == null) {
+                if (v.getModelo().equals("Propio")) {
+                    typeUseCount++;
+                } else {
+                    typeNotCount++;
+                }
+            } else {
+                if (v.getModelo().equals(selectedType)) {
+                    typeUseCount++;
+                } else {
+                    typeNotCount++;
+                }
+            }
+
+            if (selectedType == null || v.getModelo().equals(selectedType)) {
+                LocalDate itvDate = LocalDate.parse(v.getItv(), formatter);
+                String itvCategory = getCategoryByDate(itvDate);
+                if (itvCategory.equals("1 año - 6 meses") || itvCategory.equals("< 6 meses")) {
+                    itvYearCount++;
+                }
+
+                LocalDate insuranceDate = LocalDate.parse(v.getItv(), formatter);
+                String insuranceCategory = getCategoryByDate(insuranceDate);
+                if (insuranceCategory.equals("1 año - 6 meses") || insuranceCategory.equals("< 6 meses")) {
+                    insuranceYearCount++;
+                }
+            }
+        }
+
+        int percentUse = totalVehiclesCount > 0 ? Math.round((float) typeUseCount / totalVehiclesCount * 100) : 0;
+        int percentNot = totalVehiclesCount > 0 ? Math.round((float) typeNotCount / totalVehiclesCount * 100) : 0;
+        if (selectedType == null) {
+            typeUseCount = totalVehiclesCount;
+        }
+        int percentItv = totalVehiclesCount > 0 ? Math.round((float) itvYearCount / typeUseCount * 100) : 0;
+        int percentInsurance = totalVehiclesCount > 0 ? Math.round((float) insuranceYearCount / typeUseCount * 100) : 0;
+
+        if (selectedType == null) {
+            typeVehicles.setText("P " + percentUse + "% - " + percentNot + "% A");
+            totalVehicles.setText(String.valueOf(totalVehiclesCount));
+        } else {
+            typeVehicles.setText(percentUse + "%");
+            totalVehicles.setText(String.valueOf(typeUseCount));
+        }
+
+        itvVehicles.setText(percentItv + "%");
+        insuranceVehicle.setText(percentInsurance + "%");
+    }
+
+    //************//
     //****UTIL****//
     //************//
     private void typeVehicleClick(String vehicleType) {
@@ -345,7 +408,6 @@ public class StadisticsController extends BaseController implements Initializabl
             stackedBarChartConf(listavehicles);
         } else {
             selectedType = vehicleType;
-            System.out.println("Filtrando por: " + vehicleType);
             List<Vehicle> filtered = new ArrayList<>();
             for (Vehicle v : listavehicles) {
                 if (v.getModelo().equals(vehicleType)) {
@@ -356,19 +418,22 @@ public class StadisticsController extends BaseController implements Initializabl
             barChartConfig(filtered);
             stackedBarChartConf(filtered);
         }
+        rechargeLabels();
     }
 
     private String getCategoryByDate(LocalDate date) {
-        Period period = Period.between(date, LocalDate.now());
+        Period period = Period.between(LocalDate.now(), date);
 
-        if (period.getYears() > 2) {
+        int years = period.getYears();
+        int months = period.getMonths();
+        int days = period.getDays();
+
+        if (years > 2 || (years == 2 && (months > 0 || days > 0))) {
             return "> 2 años";
-        } else if (period.getYears() == 2 || (period.getYears() == 1 && period.getMonths() >= 6)) {
-            return "1-2 años";
-        } else if (period.getYears() == 1) {
-            return "1 año";
-        } else if (period.getMonths() >= 6) {
-            return "6 meses";
+        } else if (years == 2 || (years == 1 && (months > 0 || days > 0))) {
+            return "2 años - 1 año";
+        } else if ((years == 1 && months == 0 && days == 0) || (months > 6 || (months == 6 && days > 0))) {
+            return "1 año - 6 meses";
         } else {
             return "< 6 meses";
         }

@@ -77,12 +77,12 @@ public class UserDAO implements IDao<User> {
     }
 
     @Override
-    public boolean delete(Long id) {
+    public boolean delete(User entity) {
         String sql = "DELETE FROM usuarios WHERE id = ?";
 
         try (Connection conn = SQLiteDataBase.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
-            pstmt.setLong(1, id);
+            pstmt.setLong(1, entity.getId());
             int affectedRows = pstmt.executeUpdate();
 
             return affectedRows > 0;

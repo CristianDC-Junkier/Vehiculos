@@ -26,7 +26,7 @@ public class NotificationService {
     public List<Notification> generate(){
     
         for(Vehicle vehicle:vehiculos){
-            LocalDate itv = LocalDate.parse(vehicle.getItv());
+            LocalDate itv = vehicle.getItvDate();
             
             if(hoy.getYear() == itv.getYear()){
                 switch(itv.getMonthValue() - hoy.getMonthValue()){

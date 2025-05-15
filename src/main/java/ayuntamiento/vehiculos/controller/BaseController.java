@@ -3,8 +3,11 @@ package ayuntamiento.vehiculos.controller;
 import ayuntamiento.vehiculos.app.App;
 import ayuntamiento.vehiculos.service.UserService;
 import java.io.IOException;
+import java.util.List;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 
 /**
@@ -41,5 +44,13 @@ public abstract class BaseController {
     private void exit() throws IOException {
         UserService.setUsuarioLog(null);
         App.setRoot("login", "Login");
+    }
+    
+    @FXML
+    public static <T> void Refresh(final TableView<T> table, final List<T> tableList) { 
+        //Wierd JavaFX bug 
+        table.setItems(null); 
+        table.layout(); 
+        table.setItems(FXCollections.observableList(tableList)); 
     }
 }

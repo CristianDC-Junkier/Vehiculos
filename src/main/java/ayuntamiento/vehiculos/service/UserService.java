@@ -18,7 +18,7 @@ import java.util.Optional;
  */
 public class UserService {
 
-    private final UserDAO usarioDAO = new UserDAO();
+    private final UserDAO usuarioDAO = new UserDAO();
     private static List<User> usuariosList;
     private static User userLog;
 
@@ -43,18 +43,30 @@ public class UserService {
         //Hash de contraseña
         entity.setContraseña(SecurityUtil.hashPassword(entity.getContrasena()));
         usuariosList.add(entity);
-        usarioDAO.save(entity);
+        usuarioDAO.save(entity);
         return entity;
     }
 
     public User modify(User entity) {
-        usarioDAO.modify(entity);
+        boolean userExists = usuariosList.stream()
+                .anyMatch(user -> user.getUsuario() == entity.getUsuario());
+        if (userExists) {
+            return null;
+        }
+        //Hash de contraseña
+        entity.setContraseña(SecurityUtil.hashPassword(entity.getContrasena()));
+        usuarioDAO.modify(entity);
+        for(int i = 0; i<usuariosList.size(); i++){
+            if(usuariosList.get(i).getId() == entity.getId())
+                usuariosList.set(i, entity);
+        }
         return entity;
     }
 
-    public boolean delete(Long id) {
-        boolean deleted = usarioDAO.delete(id);
+    public boolean delete(User entity) {
+        boolean deleted = usuarioDAO.delete(entity);
         if (deleted) {
+            usuariosList.remove(entity);
         }
         return deleted;
     }
@@ -83,7 +95,7 @@ public class UserService {
     }
 
     public Optional<User> findByType(int type) {
-        return usarioDAO.findByType(type);  // Busca usuarios por tipo
+        return usuarioDAO.findByType(type);  // Busca usuarios por tipo
     }
 
     public List<User> findAll() {
@@ -91,6 +103,6 @@ public class UserService {
     }
 
     public List<User> findAllByType(int type) {
-        return usarioDAO.findAllByType(type);  // Busca usuarios por tipo en el DAO
+        return usuarioDAO.findAllByType(type);  // Busca usuarios por tipo en el DAO
     }
 }

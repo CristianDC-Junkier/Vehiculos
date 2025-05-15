@@ -11,7 +11,7 @@ import java.util.Optional;
 public interface IDao <T> {
     T save(T entity);
     T modify(T entity);
-    boolean delete(Long id);
+    boolean delete(T entity);
         
     Optional<T> findById(Long id);
     Optional<T> findByType(int type);

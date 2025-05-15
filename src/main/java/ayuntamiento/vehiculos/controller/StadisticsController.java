@@ -1,12 +1,10 @@
 package ayuntamiento.vehiculos.controller;
 
-import ayuntamiento.vehiculos.common.PropertiesUtil;
 import ayuntamiento.vehiculos.model.Vehicle;
 import ayuntamiento.vehiculos.service.VehicleService;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.Period;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -51,7 +49,7 @@ public class StadisticsController extends BaseController implements Initializabl
     private Label insuranceVehicle;
 
     private VehicleService vehicleS;
-    private List<Vehicle> listavehicles;
+    private List<Vehicle> listVehicles;
     private String selectedType = null;
 
     private static final List<String> CATEGORIES =  List.of("> 2 años", "2 años - 1 año", "1 año - 6 meses", "< 6 meses");
@@ -62,17 +60,13 @@ public class StadisticsController extends BaseController implements Initializabl
     public void initialize(URL url, ResourceBundle rb) {
         vehicleS = new VehicleService();
 
-        listavehicles = vehicleS.findAll();
+        listVehicles = vehicleS.findAll();
 
-        listavehicles.add(new Vehicle("1234ABC", "Peugeot", "Alquilado", "09-2040"));
-        listavehicles.add(new Vehicle("4567ABC", "Peugeot", "Prestado", "10-2025"));
-        listavehicles.add(new Vehicle("7899ABC", "Peugeot", "Propio", "08-2026"));
-        listavehicles.add(new Vehicle("9999ABC", "Citroen", "Propio", "10-2027"));
-        listavehicles.add(new Vehicle("0000ABC", "Seat", "Alquilado", "03-2026"));
+       
         
-        pieChartConf(listavehicles);
-        barChartConfig(listavehicles);
-        stackedBarChartConf(listavehicles);
+        pieChartConf(listVehicles);
+        barChartConfig(listVehicles);
+        stackedBarChartConf(listVehicles);
         rechargeLabels();
     }
 
@@ -343,7 +337,7 @@ public class StadisticsController extends BaseController implements Initializabl
         int itvYearCount = 0;
         int insuranceYearCount = 0;
 
-        for (Vehicle v : listavehicles) {
+        for (Vehicle v : listVehicles) {
 
             totalVehiclesCount++;
 
@@ -402,13 +396,13 @@ public class StadisticsController extends BaseController implements Initializabl
     private void typeVehicleClick(String vehicleType) {
         if (vehicleType.equals(selectedType)) {
             selectedType = null;
-            pieChartConf(listavehicles);
-            barChartConfig(listavehicles);
-            stackedBarChartConf(listavehicles);
+            pieChartConf(listVehicles);
+            barChartConfig(listVehicles);
+            stackedBarChartConf(listVehicles);
         } else {
             selectedType = vehicleType;
             List<Vehicle> filtered = new ArrayList<>();
-            for (Vehicle v : listavehicles) {
+            for (Vehicle v : listVehicles) {
                 if (v.getModelo().equals(vehicleType)) {
                     filtered.add(v);
                 }

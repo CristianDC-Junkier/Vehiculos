@@ -2,6 +2,7 @@
 package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.app.App;
+import ayuntamiento.vehiculos.service.PDFService;
 import ayuntamiento.vehiculos.service.UserService;
 import java.io.IOException;
 import java.net.URL;
@@ -49,7 +50,9 @@ public class HomeController extends BaseController implements Initializable {
     }
     @FXML
     private void pdfspanel() throws IOException {
-        App.setRoot("user","Usuarios");
+        PDFService pdf = new PDFService();
+        pdf.printAll();
+        //App.setRoot("user","Usuarios");
     }
     
     

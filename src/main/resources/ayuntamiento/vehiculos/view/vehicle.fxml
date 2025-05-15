@@ -54,6 +54,17 @@
                </HBox.margin>
             </Label>
             <Pane HBox.hgrow="ALWAYS" />
+            <Label fx:id="users" focusTraversable="false" layoutX="772.0" layoutY="22.0" style="-fx-cursor: hand;" styleClass="privacity" stylesheets="@../styles/global.css" text="Administración de Usuarios" visible="false">
+               <font>
+                  <Font name="Trebuchet MS Bold" size="12.0" />
+               </font>
+               <padding>
+                  <Insets right="20.0" />
+               </padding>
+               <HBox.margin>
+                  <Insets bottom="3.0" />
+               </HBox.margin>
+            </Label>
             <Label style="-fx-cursor: hand;" styleClass="privacity" stylesheets="@../styles/global.css" text="Terminos de Privacidad">
                <font>
                   <Font name="Trebuchet MS Bold" size="12.0" />

@@ -10,11 +10,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.Node;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextField;
 import javafx.stage.DirectoryChooser;
-import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -23,8 +21,6 @@ import javafx.stage.Stage;
  */
 public class PdfController extends BaseController implements Initializable {
 
-    @FXML
-    private Node father;
     @FXML
     private ChoiceBox boxPDF;
     @FXML
@@ -50,7 +46,7 @@ public class PdfController extends BaseController implements Initializable {
         boxPDF.getSelectionModel().selectFirst();
 
         String userHome = System.getProperty("user.home");
-        File defaultDir = new File(userHome, "Descargas");
+        File defaultDir = new File(userHome, "Downloads");
         dirPDF.setText(defaultDir.getAbsolutePath());
 
         namePDF.setText("Informe-Vehiculos-"
@@ -79,8 +75,7 @@ public class PdfController extends BaseController implements Initializable {
     private void printPDF() {
 
         if (isNotValidFileName()) {
-            showErrorDialog((Stage) father.getScene().getWindow(),
-                    "El nombre del archivo PDF no puede contener carácteres especiales");
+            error("El nombre del archivo PDF no puede contener carácteres especiales");
             namePDF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
         } else {
 

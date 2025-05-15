@@ -74,12 +74,12 @@ public class VehicleDAO implements IDao<Vehicle>{
     }
 
     @Override
-    public boolean delete(Long id) {
+    public boolean delete(Vehicle entity) {
         String sql = "DELETE FROM vehiculos WHERE id = ?";
         try(Connection conn = SQLiteDataBase.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)){
             
-            stmt.setLong(1, id);
+            stmt.setLong(1, entity.getId());
             int affectedRows = stmt.executeUpdate();
             
             return affectedRows > 0;

@@ -75,8 +75,8 @@ public class VehicleService {
         return vehiculo;
     }
 
-    public boolean delete(Long id) {
-        boolean deleted = vehiculoDAO.delete(id);  // Elimina el vehiculo
+    public boolean delete(Vehicle entity) {
+        boolean deleted = vehiculoDAO.delete(entity);  // Elimina el vehiculo
         if (deleted) {
         }
         return deleted;

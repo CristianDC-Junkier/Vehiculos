@@ -120,54 +120,7 @@ public class UserDAO implements IDao<User> {
     }
 
     @Override
-    public Optional<User> findByType(int type) {
-        String sql = "SELECT * FROM usuarios WHERE tipo = ? LIMIT 1";
-
-        try (Connection conn = SQLiteDataBase.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
-
-            pstmt.setInt(1, type);
-            ResultSet rs = pstmt.executeQuery();
-
-            if (rs.next()) {
-                User u = new User(
-                        rs.getInt("tipo"),
-                        rs.getString("usuario"),
-                        rs.getString("contrasena")
-                );
-                u.setId(rs.getLong("id"));
-                return Optional.of(u);
-            }
-
-        } catch (SQLException e) {
-            System.err.println("Error al buscar usuario por tipo: " + e.getMessage());
-        }
-
-        return Optional.empty();
-    }
-
-    @Override
     public List<User> findAll() {
-        List<User> lista = new ArrayList<>();
-        String sql = "SELECT * FROM usuarios";
-
-        try (Connection conn = SQLiteDataBase.getConnection(); Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
-
-            while (rs.next()) {
-                User u = new User(rs.getInt("tipo"),
-                        rs.getString("usuario"),
-                        rs.getString("contrasena"));
-                u.setId(rs.getInt("id"));
-                lista.add(u);
-            }
-        } catch (SQLException s) {
-            System.out.println("Las excepciones deben ser manejadas tambien a nivel superior");
-        }
-
-        return lista;
-    }
-
-    @Override
-    public List<User> findAllByType(int type) {
         List<User> lista = new ArrayList<>();
         String sql = "SELECT * FROM usuarios";
 

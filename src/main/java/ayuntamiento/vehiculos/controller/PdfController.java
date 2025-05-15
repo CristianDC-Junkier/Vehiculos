@@ -1,8 +1,8 @@
 package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.common.PropertiesUtil;
-import static ayuntamiento.vehiculos.controller.ErrorController.showErrorDialog;
 import ayuntamiento.vehiculos.service.PDFService;
+
 import java.io.File;
 import java.net.URL;
 import java.time.LocalDate;
@@ -41,8 +41,8 @@ public class PdfController extends BaseController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();
-        
-        boxPDF.getItems().addAll("Todos", "Propios", "Alquilados");
+
+        boxPDF.getItems().addAll("Todos", "Propio", "Alquilado");
         boxPDF.getSelectionModel().selectFirst();
 
         String userHome = System.getProperty("user.home");
@@ -78,33 +78,25 @@ public class PdfController extends BaseController implements Initializable {
             error("El nombre del archivo PDF no puede contener carácteres especiales");
             namePDF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
         } else {
-
-            switch ((String) boxPDF.getValue()) {
+            String typeSelected = (String) boxPDF.getValue();
+            switch (typeSelected) {
                 case "Todos":
                     pdf.printAll(namePDF.getText(), dirPDF.getText());
                     break;
-                case "Propios":
-                    pdf.printAll(namePDF.getText(), dirPDF.getText());
-                    break;
-                case "Alquilados":
-                    pdf.printAll(namePDF.getText(), dirPDF.getText());
-                    break;
                 default:
-                    pdf.printAll(namePDF.getText(), dirPDF.getText());
+                    pdf.printType(namePDF.getText(), dirPDF.getText(), typeSelected);
                     break;
             }
         }
     }
-    
+
     @FXML
-    private void nameChangePDF(){
+    private void nameChangePDF() {
         namePDF.setStyle("");
     }
 
     private boolean isNotValidFileName() {
         return namePDF.getText().matches(".*" + INVALID_FILENAME_CHARS + ".*");
     }
-    
-    
 
 }

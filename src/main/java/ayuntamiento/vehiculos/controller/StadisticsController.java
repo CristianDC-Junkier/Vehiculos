@@ -53,7 +53,7 @@ public class StadisticsController extends BaseController implements Initializabl
 
     private VehicleService vehicleS;
     private List<Vehicle> listVehicles;
-    private String selectedType = null;
+    private String selectedType;
 
     private static final List<String> CATEGORIES = List.of("> 2 años", "2 años - 1 año", "1 año - 6 meses", "< 6 meses");
     private static final List<String> TYPES = List.of("Alquilado", "Prestado", "Propio");
@@ -63,6 +63,7 @@ public class StadisticsController extends BaseController implements Initializabl
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();
         
+        selectedType = null;
         vehicleS = new VehicleService();
         listVehicles = vehicleS.findAll();
 

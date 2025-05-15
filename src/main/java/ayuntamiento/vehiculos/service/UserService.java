@@ -7,7 +7,7 @@ import ayuntamiento.vehiculos.dao.UserDAO;
 import ayuntamiento.vehiculos.exception.LoginException;
 import ayuntamiento.vehiculos.model.User;
 import java.util.List;
-import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Lo unico realizado de esta clase es save y findbycredentials
@@ -18,12 +18,13 @@ import java.util.Optional;
  */
 public class UserService {
 
-    private final UserDAO usuarioDAO = new UserDAO();
-    private static List<User> usuariosList;
+    private static final UserDAO userDAO;
+    private static List<User> usersList;
     private static User userLog;
 
-    public UserService() {
-        usuariosList = new UserDAO().findAll();
+    static {
+        userDAO = new UserDAO();
+        usersList = new UserDAO().findAll();
     }
 
     public static User getUsuarioLog() {
@@ -35,45 +36,46 @@ public class UserService {
     }
 
     public User save(User entity) {
-        boolean userExists = usuariosList.stream()
+        boolean userExists = usersList.stream()
                 .anyMatch(user -> user.getUsuario() == entity.getUsuario());
         if (userExists) {
             return null;
         }
         //Hash de contraseña
         entity.setContraseña(SecurityUtil.hashPassword(entity.getContrasena()));
-        usuariosList.add(entity);
-        usuarioDAO.save(entity);
+        usersList.add(entity);
+        userDAO.save(entity);
         return entity;
     }
 
     public User modify(User entity) {
-        boolean userExists = usuariosList.stream()
+        boolean userExists = usersList.stream()
                 .anyMatch(user -> user.getUsuario() == entity.getUsuario());
         if (userExists) {
             return null;
         }
         //Hash de contraseña
         entity.setContraseña(SecurityUtil.hashPassword(entity.getContrasena()));
-        usuarioDAO.modify(entity);
-        for(int i = 0; i<usuariosList.size(); i++){
-            if(usuariosList.get(i).getId() == entity.getId())
-                usuariosList.set(i, entity);
+        userDAO.modify(entity);
+        for (int i = 0; i < usersList.size(); i++) {
+            if (usersList.get(i).getId() == entity.getId()) {
+                usersList.set(i, entity);
+            }
         }
         return entity;
     }
 
     public boolean delete(User entity) {
-        boolean deleted = usuarioDAO.delete(entity);
+        boolean deleted = userDAO.delete(entity);
         if (deleted) {
-            usuariosList.remove(entity);
+            usersList.remove(entity);
         }
         return deleted;
     }
 
     //REALIZADO
     public User findBycredentials(String usuario, String contrasena) throws LoginException {
-        User credential = usuariosList.stream()
+        User credential = usersList.stream()
                 .filter(user -> user.getUsuario().equals(usuario))
                 .findFirst()
                 .orElse(null);
@@ -84,8 +86,8 @@ public class UserService {
                 throw new LoginException("La Contraseña no es valida", 2000);
             } else {
                 userLog = credential;
-                if(userLog.getTipo().ordinal() == 0){
-                    usuariosList = null;
+                if (userLog.getTipo().ordinal() == 0) {
+                    usersList = null;
                 }
                 LoggerUtil.log("Conectado", userLog);
                 BackupUtil.createBackup();
@@ -94,15 +96,18 @@ public class UserService {
         return userLog;
     }
 
-    public Optional<User> findByType(int type) {
-        return usuarioDAO.findByType(type);  // Busca usuarios por tipo
+    public List<User> findByType(int type) {
+        return usersList.stream()
+                .filter(u -> u.getTipo().ordinal() == type)
+                .collect(Collectors.toList());
     }
 
     public List<User> findAll() {
-        return usuariosList;  // Devuelve la lista de usuarios
+        return usersList;
+    }
+    
+    public void rechargeList(){
+        usersList = userDAO.findAll();
     }
 
-    public List<User> findAllByType(int type) {
-        return usuarioDAO.findAllByType(type);  // Busca usuarios por tipo en el DAO
-    }
 }

@@ -91,9 +91,9 @@
          <children>
             <TableView fx:id="notifiacationTable" prefHeight="564.0" prefWidth="980.0">
                <columns>
-                  <TableColumn fx:id="typeColumn" prefWidth="275.0" text="Tipo" />
-                  <TableColumn fx:id="monthsColumn" prefWidth="160.0" text="Meses" />
-                  <TableColumn fx:id="numplateColumn" prefWidth="542.0" text="Matricula" />
+                  <TableColumn fx:id="typeColumn" prefWidth="245.60004270076752" text="Tipo" />
+                  <TableColumn fx:id="monthsColumn" prefWidth="276.7999572753906" text="Aviso" />
+                  <TableColumn fx:id="numplateColumn" prefWidth="454.4000244140625" text="Matricula" />
                </columns>
                <columnResizePolicy>
                   <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

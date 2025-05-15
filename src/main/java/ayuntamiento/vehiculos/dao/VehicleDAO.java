@@ -113,11 +113,6 @@ public class VehicleDAO implements IDao<Vehicle>{
     }
 
     @Override
-    public Optional<Vehicle> findByType(int type) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
     public List<Vehicle> findAll() {
         List<Vehicle> lista = new ArrayList<>();
         String sql = "SELECT * FROM vehiculos";
@@ -140,10 +135,5 @@ public class VehicleDAO implements IDao<Vehicle>{
         }
 
         return lista;
-    }
-
-    @Override
-    public List<Vehicle> findAllByType(int type) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 }

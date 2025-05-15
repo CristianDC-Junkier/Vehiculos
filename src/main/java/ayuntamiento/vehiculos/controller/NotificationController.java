@@ -1,4 +1,3 @@
-
 package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.model.Notification;
@@ -21,7 +20,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 public class NotificationController extends BaseController implements Initializable {
 
     NotificationService notificaciones = new NotificationService();
-    
+
     @FXML
     private TableView notifiacationTable;
     @FXML
@@ -30,23 +29,23 @@ public class NotificationController extends BaseController implements Initializa
     private TableColumn monthsColumn;
     @FXML
     private TableColumn numplateColumn;
-    
+
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();
-        
+
         typeColumn.setCellValueFactory(new PropertyValueFactory<Notification, String>("tipo"));
-        monthsColumn.setCellValueFactory(new PropertyValueFactory<Notification, String>("meses"));
+        monthsColumn.setCellValueFactory(new PropertyValueFactory<Notification, String>("aviso"));
         numplateColumn.setCellValueFactory(new PropertyValueFactory<Notification, String>("matricula"));
-                
-        for(Notification notification:notificaciones.generate()){
+
+        for (Notification notification : notificaciones.getNotificationsList()) {
             notifiacationTable.getItems().add(notification);
         }
-        
+
         notifiacationTable.setPlaceholder(new Label("Lista vacia"));
-    }    
-    
+    }
+
 }

@@ -36,12 +36,12 @@ public class PDFService {
     private int own;
     private int rent;
 
-    private final VehicleService vehicleS;
+    private final static VehicleService vehicleS;
     private List<Vehicle> vehiclesList;
     private List<Vehicle> firstPageVehicles;
     private List<Vehicle> remainingVehicles;
 
-    public PDFService() {
+    static {
         vehicleS = new VehicleService();
     }
 
@@ -50,6 +50,26 @@ public class PDFService {
         rent = 0;
 
         vehiclesList = vehicleS.findAll();
+        firstPageVehicles = vehiclesList.stream().limit(22).toList();
+        remainingVehicles = vehiclesList.stream().skip(22).toList();
+
+        total = vehiclesList.size();
+
+        vehiclesList.forEach(v -> {
+            if ("Propio".equals(v.getModelo())) {
+                own++;
+            } else {
+                rent++;
+            }
+        });
+        print(name, dir);
+    }
+
+    public void printType(String name, String dir, String type) {
+        own = 0;
+        rent = 0;
+
+        vehiclesList = vehicleS.findByType(type);
         firstPageVehicles = vehiclesList.stream().limit(22).toList();
         remainingVehicles = vehiclesList.stream().skip(22).toList();
 
@@ -169,6 +189,18 @@ public class PDFService {
         canvas.showText(String.valueOf(own));
         canvas.moveText(62f, 0);
         canvas.showText(String.valueOf(rent));
+
+        canvas.moveText(140f, 5f);
+        canvas.setFillColor(ColorConstants.RED);
+        canvas.setFontAndSize(font, 12);
+        
+        if (own == 0 && rent != 0) {
+            canvas.showText(String.valueOf("Solo vehículos propios."));
+        } else if (rent == 0 && own != 0) {
+            canvas.showText(String.valueOf("Solo vehículos alquilados."));
+        } else if (total == 0) {
+            canvas.showText(String.valueOf("No existen vehículos actualmente."));
+        }
 
         canvas.endText();
     }

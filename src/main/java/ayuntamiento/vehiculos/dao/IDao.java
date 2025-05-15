@@ -14,8 +14,6 @@ public interface IDao <T> {
     boolean delete(T entity);
         
     Optional<T> findById(Long id);
-    Optional<T> findByType(int type);
 
     List<T> findAll();
-    List<T> findAllByType(int type);
 }

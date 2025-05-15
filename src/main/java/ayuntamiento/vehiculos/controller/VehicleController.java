@@ -1,10 +1,8 @@
 
 package ayuntamiento.vehiculos.controller;
 
-import ayuntamiento.vehiculos.app.App;
 import java.net.URL;
 import java.util.ResourceBundle;
-import java.io.IOException;
 
 import javafx.fxml.Initializable;
 import javafx.fxml.FXML;
@@ -46,6 +44,7 @@ public class VehicleController extends BaseController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        showUserOption();
         
         idColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, Long>("id"));
         numplateColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("matricula"));

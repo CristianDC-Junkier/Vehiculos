@@ -2,7 +2,6 @@
 package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.app.App;
-import ayuntamiento.vehiculos.service.PDFService;
 import ayuntamiento.vehiculos.service.UserService;
 import java.io.IOException;
 import java.net.URL;
@@ -18,18 +17,12 @@ import javafx.scene.control.Label;
  */
 public class HomeController extends BaseController implements Initializable {
 
-    @FXML
-    private Label users;
-    
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        if(UserService.getUsuarioLog().getTipo().ordinal() == 1){
-            users.setVisible(true);
-            users.setFocusTraversable(true);
-        }
+        showUserOption();
     }
     
     @FXML
@@ -50,9 +43,7 @@ public class HomeController extends BaseController implements Initializable {
     }
     @FXML
     private void pdfspanel() throws IOException {
-        PDFService pdf = new PDFService();
-        pdf.printAll();
-        //App.setRoot("user","Usuarios");
+        App.setRoot("pdf","Generador de PDFs");
     }
     
     

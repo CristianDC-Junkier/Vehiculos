@@ -39,6 +39,8 @@ public class NotificationController extends BaseController implements Initializa
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        showUserOption();
+        
         typeColumn.setCellValueFactory(new PropertyValueFactory<Notification, String>("tipo"));
         monthsColumn.setCellValueFactory(new PropertyValueFactory<Notification, String>("meses"));
         numplateColumn.setCellValueFactory(new PropertyValueFactory<Notification, String>("matricula"));

@@ -1,6 +1,5 @@
 package ayuntamiento.vehiculos.controller;
 
-import ayuntamiento.vehiculos.app.App;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -11,7 +10,6 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.control.TextField;
 import javafx.scene.control.CheckBox;
-import javafx.collections.ObservableList;
 import javafx.scene.control.Button;
 
 import ayuntamiento.vehiculos.service.UserService;
@@ -120,6 +118,7 @@ public class UserController extends BaseController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        showUserOption();
         
         idColumn.setCellValueFactory(new PropertyValueFactory<User, Long>("id"));
         typeColumn.setCellValueFactory(new PropertyValueFactory<User, User.TipoUsuario>("tipo"));

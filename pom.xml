@@ -26,12 +26,6 @@
             <artifactId>javafx-web</artifactId>
             <version>23.0.2</version>
         </dependency>
-        <!-- Java Swing -->
-        <dependency>
-            <groupId>org.openjfx</groupId>
-            <artifactId>javafx-swing</artifactId>
-            <version>24.0.1</version>
-        </dependency>
         <!-- SQLite -->
         <dependency>
             <groupId>org.xerial</groupId>
@@ -64,11 +58,6 @@
         <dependency>
             <groupId>com.itextpdf</groupId>
             <artifactId>kernel</artifactId>
-            <version>9.1.0</version>
-        </dependency>
-        <dependency>
-            <groupId>com.itextpdf</groupId>
-            <artifactId>layout</artifactId>
             <version>9.1.0</version>
         </dependency>
     </dependencies>
@@ -114,14 +103,6 @@
             </plugin>
 
             <!-- Compilar el código fuente -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.0</version>
-                <configuration>
-                    <release>23</release>
-                </configuration>
-            </plugin>
 
             <!-- Empaquetar el JAR con su manifiesto -->
             <plugin>
@@ -169,7 +150,17 @@
                     <mainClass>ayuntamiento.vehiculos.app.App</mainClass>
                 </configuration>
             </plugin>
-
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.0</version>
+                <configuration>
+                    <release>23</release>
+                    <compilerArgs>
+                        <arg>--enable-preview</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 </project>

@@ -7,6 +7,7 @@ import java.util.List;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 
@@ -18,10 +19,19 @@ public abstract class BaseController {
 
     @FXML
     private Node father;
+    @FXML
+    private Label users;
 
     public void error(String error) {
         Stage parentStage = (Stage) father.getScene().getWindow();
         ErrorController.showErrorDialog(parentStage, error);
+    }
+
+    public void showUserOption() {
+        if (UserService.getUsuarioLog().getTipo().ordinal() == 1) {
+            users.setVisible(true);
+            users.setFocusTraversable(true);
+        }
     }
 
     @FXML
@@ -45,12 +55,12 @@ public abstract class BaseController {
         UserService.setUsuarioLog(null);
         App.setRoot("login", "Login");
     }
-    
+
     @FXML
-    public static <T> void Refresh(final TableView<T> table, final List<T> tableList) { 
+    public static <T> void Refresh(final TableView<T> table, final List<T> tableList) {
         //Wierd JavaFX bug 
-        table.setItems(null); 
-        table.layout(); 
-        table.setItems(FXCollections.observableList(tableList)); 
+        table.setItems(null);
+        table.layout();
+        table.setItems(FXCollections.observableList(tableList));
     }
 }

@@ -21,15 +21,15 @@ public class ErrorController {
 
     private Stage dialogStage; // El escenario para el cuadro de diálogo
 
-    public void setErrorMessageLabel(String errorMessageLabel) {
+    private void setErrorMessageLabel(String errorMessageLabel) {
         this.errorMessageLabel.setText(errorMessageLabel);
     }
 
-    public void setDialogStage(Stage dialogStage) {
+    private void setDialogStage(Stage dialogStage) {
         this.dialogStage = dialogStage;
     }
 
-    public Stage getDialogStage() {
+    private Stage getDialogStage() {
         return dialogStage;
     }
     

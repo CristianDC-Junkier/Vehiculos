@@ -61,10 +61,8 @@ public class StadisticsController extends BaseController implements Initializabl
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        recharge();
-    }
-
-    public void recharge() {
+        showUserOption();
+        
         vehicleS = new VehicleService();
         listVehicles = vehicleS.findAll();
 

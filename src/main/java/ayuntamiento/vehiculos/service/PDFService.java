@@ -1,7 +1,5 @@
 package ayuntamiento.vehiculos.service;
 
-import ayuntamiento.vehiculos.common.PropertiesUtil;
-import ayuntamiento.vehiculos.controller.StadisticsController;
 import ayuntamiento.vehiculos.model.Vehicle;
 
 import com.itextpdf.io.font.constants.StandardFonts;
@@ -28,23 +26,6 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
 
-import com.itextpdf.io.image.ImageData;
-import com.itextpdf.io.image.ImageDataFactory;
-import com.itextpdf.kernel.geom.PageSize;
-import com.itextpdf.kernel.pdf.xobject.PdfImageXObject;
-import com.itextpdf.layout.element.Image;
-
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
-import java.io.ByteArrayOutputStream;
-
-import javafx.embed.swing.SwingFXUtils;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.SnapshotParameters;
-import javafx.scene.image.WritableImage;
-
 /**
  *
  * @author Cristian
@@ -55,23 +36,19 @@ public class PDFService {
     private int own;
     private int rent;
 
-    private VehicleService vehicleS;
+    private final VehicleService vehicleS;
     private List<Vehicle> vehiclesList;
     private List<Vehicle> firstPageVehicles;
     private List<Vehicle> remainingVehicles;
-    private PdfImageXObject xObject;
-
-    private static final String ITV_DATE_FORMAT = PropertiesUtil.getProperty("ITV_DATE_FORMAT");
-    private static final DateTimeFormatter itvformatter = DateTimeFormatter.ofPattern(ITV_DATE_FORMAT);
-
-    private static final String DATE_FORMAT = PropertiesUtil.getProperty("DATE_FORMAT");
-    private static final DateTimeFormatter dateformatter = DateTimeFormatter.ofPattern(DATE_FORMAT);
 
     public PDFService() {
         vehicleS = new VehicleService();
     }
 
-    public void printAll() {
+    public void printAll(String name, String dir) {
+        own = 0;
+        rent = 0;
+
         vehiclesList = vehicleS.findAll();
         firstPageVehicles = vehiclesList.stream().limit(22).toList();
         remainingVehicles = vehiclesList.stream().skip(22).toList();
@@ -85,10 +62,10 @@ public class PDFService {
                 rent++;
             }
         });
-        print();
+        print(name, dir);
     }
 
-    private void print() {
+    private void print(String name, String dir) {
 
         File templatePDF = null;
         File addTemplate;
@@ -105,16 +82,13 @@ public class PDFService {
             System.out.println("FALLO 1");
         }
 
-        // Determinar la ruta de descargas dependiendo del sistema operativo
-        String userHome = System.getProperty("user.home");
-        String downloadsFolder = userHome + File.separator + "Downloads" + File.separator + "Informe-Vehiculos-"
-                + LocalDate.now().format(dateformatter) + ".pdf";
+        String outFolder = dir + File.separator + name + ".pdf";
 
         // Crear PdfCanvas para dibujar texto
         try ( // Leer el PDF existente
                 PdfDocument pdfDocument = new PdfDocument(
                         new PdfReader(templatePDF),
-                        new PdfWriter(downloadsFolder))) {
+                        new PdfWriter(outFolder))) {
             PdfPage page = pdfDocument.getPage(1);
             PdfCanvas canvas = new PdfCanvas(page);
 
@@ -150,7 +124,7 @@ public class PDFService {
         }
 
         // Abrir el PDF generado automáticamente
-        File pdfFile = new File(downloadsFolder);
+        File pdfFile = new File(outFolder);
         if (pdfFile.exists()) {
             if (Desktop.isDesktopSupported()) {
                 try {

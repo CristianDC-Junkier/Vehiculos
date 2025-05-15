@@ -23,6 +23,7 @@ import javafx.scene.chart.PieChart;
 import javafx.scene.chart.StackedBarChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.paint.Color;
 
 /**
@@ -38,6 +39,8 @@ public class StadisticsController extends BaseController implements Initializabl
     private StackedBarChart<String, Number> stackedBarChart;
     @FXML
     private BarChart<String, Number> barChart;
+    @FXML
+    private BorderPane graphics;
 
     @FXML
     private Label totalVehicles;
@@ -52,18 +55,19 @@ public class StadisticsController extends BaseController implements Initializabl
     private List<Vehicle> listVehicles;
     private String selectedType = null;
 
-    private static final List<String> CATEGORIES =  List.of("> 2 años", "2 años - 1 año", "1 año - 6 meses", "< 6 meses");
+    private static final List<String> CATEGORIES = List.of("> 2 años", "2 años - 1 año", "1 año - 6 meses", "< 6 meses");
     private static final List<String> TYPES = List.of("Alquilado", "Prestado", "Propio");
     private static final Color[] COLORS = {Color.RED, Color.DARKRED, Color.CRIMSON, Color.DARKSALMON};
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        vehicleS = new VehicleService();
+        recharge();
+    }
 
+    public void recharge() {
+        vehicleS = new VehicleService();
         listVehicles = vehicleS.findAll();
 
-       
-        
         pieChartConf(listVehicles);
         barChartConfig(listVehicles);
         stackedBarChartConf(listVehicles);
@@ -420,7 +424,7 @@ public class StadisticsController extends BaseController implements Initializabl
         int years = period.getYears();
         int months = period.getMonths();
         int days = period.getDays();
-        
+
         if (years > 2 || (years == 2 && (months > 0 || days > 0))) {
             return "> 2 años";
         } else if (years == 2 || (years == 1 && (months > 0 || days > 0))) {
@@ -437,6 +441,10 @@ public class StadisticsController extends BaseController implements Initializabl
                 (int) (color.getRed() * 255),
                 (int) (color.getGreen() * 255),
                 (int) (color.getBlue() * 255));
+    }
+
+    public BorderPane getGraphics() {
+        return graphics;
     }
 
 }

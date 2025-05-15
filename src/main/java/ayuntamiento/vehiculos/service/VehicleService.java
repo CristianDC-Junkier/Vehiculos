@@ -19,6 +19,41 @@ public class VehicleService {
         listVehicles.add(new Vehicle("7899ABC", "Peugeot", "Propio", "08/2026"));
         listVehicles.add(new Vehicle("9999ABC", "Citroen", "Propio", "10/2027"));
         listVehicles.add(new Vehicle("0000ABC", "Seat", "Alquilado", "03/2026"));
+        listVehicles.add(new Vehicle("1234ABC", "Peugeot", "Alquilado", "09/2040"));
+        listVehicles.add(new Vehicle("4567ABC", "Peugeot", "Prestado", "10/2025"));
+        listVehicles.add(new Vehicle("7899ABC", "Peugeot", "Propio", "08/2026"));
+        listVehicles.add(new Vehicle("9999ABC", "Citroen", "Propio", "10/2027"));
+        listVehicles.add(new Vehicle("0000ABC", "Seat", "Alquilado", "03/2026"));
+        listVehicles.add(new Vehicle("1234ABC", "Peugeot", "Alquilado", "09/2040"));
+        listVehicles.add(new Vehicle("4567ABC", "Peugeot", "Prestado", "10/2025"));
+        listVehicles.add(new Vehicle("7899ABC", "Peugeot", "Propio", "08/2026"));
+        listVehicles.add(new Vehicle("9999ABC", "Citroen", "Propio", "10/2027"));
+        listVehicles.add(new Vehicle("0000ABC", "Seat", "Alquilado", "03/2026"));
+        listVehicles.add(new Vehicle("1234ABC", "Peugeot", "Alquilado", "09/2040"));
+        listVehicles.add(new Vehicle("4567ABC", "Peugeot", "Prestado", "10/2025"));
+        listVehicles.add(new Vehicle("7899ABC", "Peugeot", "Propio", "08/2026"));
+        listVehicles.add(new Vehicle("9999ABC", "Citroen", "Propio", "10/2027"));
+        listVehicles.add(new Vehicle("0000ABC", "Seat", "Alquilado", "03/2026"));
+        listVehicles.add(new Vehicle("1234ABC", "Peugeot", "Alquilado", "09/2040"));
+        listVehicles.add(new Vehicle("4567ABC", "Peugeot", "Prestado", "10/2025"));
+        listVehicles.add(new Vehicle("7899ABC", "Peugeot", "Propio", "08/2026"));
+        listVehicles.add(new Vehicle("9999ABC", "Citroen", "Propio", "10/2027"));
+        listVehicles.add(new Vehicle("0000ABC", "Seat", "Alquilado", "03/2026"));
+        listVehicles.add(new Vehicle("1234ABC", "Peugeot", "Alquilado", "09/2040"));
+        listVehicles.add(new Vehicle("4567ABC", "Peugeot", "Prestado", "10/2025"));
+        listVehicles.add(new Vehicle("7899ABC", "Peugeot", "Propio", "08/2026"));
+        listVehicles.add(new Vehicle("9999ABC", "Citroen", "Propio", "10/2027"));
+        listVehicles.add(new Vehicle("0000ABC", "Seat", "Alquilado", "03/2026"));
+        listVehicles.add(new Vehicle("1234ABC", "Peugeot", "Alquilado", "09/2040"));
+        listVehicles.add(new Vehicle("4567ABC", "Peugeot", "Prestado", "10/2025"));
+        listVehicles.add(new Vehicle("7899ABC", "Peugeot", "Propio", "08/2026"));
+        listVehicles.add(new Vehicle("9999ABC", "Citroen", "Propio", "10/2027"));
+        listVehicles.add(new Vehicle("0000ABC", "Seat", "Alquilado", "03/2026"));
+        listVehicles.add(new Vehicle("1234ABC", "Peugeot", "Alquilado", "09/2040"));
+        listVehicles.add(new Vehicle("4567ABC", "Peugeot", "Prestado", "10/2025"));
+        listVehicles.add(new Vehicle("7899ABC", "Peugeot", "Propio", "08/2026"));
+        listVehicles.add(new Vehicle("9999ABC", "Citroen", "Propio", "10/2027"));
+        listVehicles.add(new Vehicle("0000ABC", "Seat", "Alquilado", "03/2026"));
     }
 
     public Vehicle registrarVehiculo(Vehicle vehiculo) {

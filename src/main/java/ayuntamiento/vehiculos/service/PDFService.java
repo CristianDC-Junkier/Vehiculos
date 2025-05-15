@@ -1,6 +1,7 @@
 package ayuntamiento.vehiculos.service;
 
 import ayuntamiento.vehiculos.common.PropertiesUtil;
+import ayuntamiento.vehiculos.controller.StadisticsController;
 import ayuntamiento.vehiculos.model.Vehicle;
 
 import com.itextpdf.io.font.constants.StandardFonts;
@@ -14,6 +15,7 @@ import com.itextpdf.kernel.pdf.PdfWriter;
 import com.itextpdf.kernel.pdf.canvas.PdfCanvas;
 
 import java.awt.Desktop;
+import java.util.List;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -26,7 +28,22 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
 
-import java.util.List;
+import com.itextpdf.io.image.ImageData;
+import com.itextpdf.io.image.ImageDataFactory;
+import com.itextpdf.kernel.geom.PageSize;
+import com.itextpdf.kernel.pdf.xobject.PdfImageXObject;
+import com.itextpdf.layout.element.Image;
+
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+
+import javafx.embed.swing.SwingFXUtils;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.SnapshotParameters;
+import javafx.scene.image.WritableImage;
 
 /**
  *
@@ -40,6 +57,9 @@ public class PDFService {
 
     private VehicleService vehicleS;
     private List<Vehicle> vehiclesList;
+    private List<Vehicle> firstPageVehicles;
+    private List<Vehicle> remainingVehicles;
+    private PdfImageXObject xObject;
 
     private static final String ITV_DATE_FORMAT = PropertiesUtil.getProperty("ITV_DATE_FORMAT");
     private static final DateTimeFormatter itvformatter = DateTimeFormatter.ofPattern(ITV_DATE_FORMAT);
@@ -53,6 +73,9 @@ public class PDFService {
 
     public void printAll() {
         vehiclesList = vehicleS.findAll();
+        firstPageVehicles = vehiclesList.stream().limit(22).toList();
+        remainingVehicles = vehiclesList.stream().skip(22).toList();
+
         total = vehiclesList.size();
 
         vehiclesList.forEach(v -> {
@@ -68,6 +91,7 @@ public class PDFService {
     private void print() {
 
         File templatePDF = null;
+        File addTemplate;
 
         try {
             templatePDF = copyResourceToTempFile("ayuntamiento/vehiculos/template/base.pdf", "plantilla");
@@ -80,6 +104,7 @@ public class PDFService {
             // HAY QUE MANDARLO HACIA ARRIBA
             System.out.println("FALLO 1");
         }
+
         // Determinar la ruta de descargas dependiendo del sistema operativo
         String userHome = System.getProperty("user.home");
         String downloadsFolder = userHome + File.separator + "Downloads" + File.separator + "Informe-Vehiculos-"
@@ -96,6 +121,29 @@ public class PDFService {
             writeDate(canvas);
             writeLabels(canvas);
             writeTable(canvas);
+
+            // Añadir las diferentes páginas 
+            addTemplate = copyResourceToTempFile("ayuntamiento/vehiculos/template/add.pdf", "add");
+
+            for (int i = 0; i < remainingVehicles.size(); i += 27) {
+                List<Vehicle> pageVehicles = remainingVehicles.subList(
+                        i, Math.min(i + 27, remainingVehicles.size())
+                );
+
+                try ( // Abrimos la plantilla de página adicional
+                        PdfDocument tempAddDoc = new PdfDocument(new PdfReader(addTemplate))) {
+                    PdfPage templatePage = tempAddDoc.getPage(1).copyTo(pdfDocument);
+                    pdfDocument.addPage(templatePage);
+                } catch (Exception ex) {
+                    // HAY QUE MANDARLO HACIA ARRIBA
+                    System.out.println("FALLO 2." + i + " " + ex.getCause() + " " + ex.getMessage());
+                }
+
+                // Obtenemos el canvas de la nueva página añadida
+                PdfPage newPage = pdfDocument.getPage(pdfDocument.getNumberOfPages());
+                canvas = new PdfCanvas(newPage);
+                writeAddTable(canvas, pageVehicles);
+            }
         } catch (Exception ex) {
             // HAY QUE MANDARLO HACIA ARRIBA
             System.out.println("FALLO 2 " + ex.getCause() + " " + ex.getMessage());
@@ -109,7 +157,7 @@ public class PDFService {
                     Desktop.getDesktop().open(pdfFile);
                 } catch (Exception ex) {
                     // HAY QUE MANDARLO HACIA ARRIBA
-                    System.out.println("FALLO 3 " + ex.getCause() + " " + ex.getMessage());
+                    System.out.println("FALLO 4 " + ex.getCause() + " " + ex.getMessage());
                 };
             }
         }
@@ -138,7 +186,7 @@ public class PDFService {
         canvas.setFontAndSize(font, 10);
         canvas.setFillColor(ColorConstants.BLACK);
 
-        float x = 86f;
+        float x = 84f;
         float y = 596f;
 
         canvas.moveText(x, y);
@@ -164,21 +212,54 @@ public class PDFService {
         canvas.moveText(x, y);
 
         //En descripción se pueden poner diferentes espacios dependiendo de la necesidadc
-        vehiclesList.forEach(v -> {
+        firstPageVehicles.forEach(v -> {
 
             canvas.showText(v.getMatricula());
             canvas.moveText(66f, 0);
             canvas.showText(v.getMarca());
             canvas.moveText(56f, 0);
             canvas.showText(v.getModelo());
-            canvas.moveText(47f, 0);
+            canvas.moveText(50f, 0);
             canvas.showText(getProblemByDate(v.getItvDate(), v.getItvDate()));
-            canvas.moveText(170f, 0);
+            canvas.moveText(168f, 0);
             canvas.showText(v.getItv());
             canvas.moveText(65f, 0);
             canvas.showText(v.getItv());
 
-            canvas.moveText(-404f, -20.65f);
+            canvas.moveText(-405f, -20.65f);
+        });
+
+        canvas.endText();
+    }
+
+    private void writeAddTable(PdfCanvas canvas, List<Vehicle> pageVehicles) throws IOException {
+        canvas.beginText();
+
+        PdfFont font = PdfFontFactory.createFont(StandardFonts.TIMES_ROMAN);
+        canvas.setFontAndSize(font, 10);
+        canvas.setFillColor(ColorConstants.BLACK);
+
+        float x = 81f;
+        float y = 630f;
+
+        canvas.moveText(x, y);
+
+        //En descripción se pueden poner diferentes espacios dependiendo de la necesidadc
+        pageVehicles.forEach(v -> {
+
+            canvas.showText(v.getMatricula());
+            canvas.moveText(66f, 0);
+            canvas.showText(v.getMarca());
+            canvas.moveText(56f, 0);
+            canvas.showText(v.getModelo());
+            canvas.moveText(50f, 0);
+            canvas.showText(getProblemByDate(v.getItvDate(), v.getItvDate()));
+            canvas.moveText(168f, 0);
+            canvas.showText(v.getItv());
+            canvas.moveText(65f, 0);
+            canvas.showText(v.getItv());
+
+            canvas.moveText(-405f, -20.65f);
         });
 
         canvas.endText();

@@ -49,7 +49,7 @@
 
     <!-- Center: Estadísticas -->
     <center>
-        <BorderPane>
+        <BorderPane fx:id="graphics">
             <bottom>
                 <HBox prefHeight="60.0" prefWidth="1000.0" BorderPane.alignment="CENTER" />
             </bottom>

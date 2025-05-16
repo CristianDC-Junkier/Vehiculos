@@ -44,7 +44,7 @@ public class LoginController extends BaseController implements Initializable {
             } catch (LoginException ex) {
                 wrongUser(ex.getErrorCode(), ex.getMessage());
             } catch (IOException ex) {
-                System.out.println("Fallo al entrar en home " + ex.getMessage());
+                System.out.println("Fallo al entrar en home " + ex.getMessage() + " " + ex.getCause());
             }
         }
     }

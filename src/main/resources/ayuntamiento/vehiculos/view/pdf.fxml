@@ -20,7 +20,7 @@
 
     <!-- Top: Logo -->
     <top>
-        <HBox alignment="CENTER" maxHeight="100.0" prefHeight="100.0" spacing="10.0">
+        <HBox alignment="CENTER">
             <children>
                 <ImageView fitHeight="100.0" fitWidth="178.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true" HBox.hgrow="NEVER">
                     <image>
@@ -36,12 +36,12 @@
                         <Cursor fx:constant="HAND" />
                     </cursor>
                     <HBox.margin>
-                        <Insets />
+                        <Insets right="30.0" />
                     </HBox.margin>
                 </ImageView>
             </children>
             <padding>
-                <Insets bottom="5.0" left="50.0" right="50.0" top="10.0" />
+                <Insets left="50.0" top="10.0" />
             </padding>
         </HBox>
     </top>
@@ -99,137 +99,140 @@
     <center>
         <HBox alignment="CENTER" BorderPane.alignment="CENTER">
             <children>
-                <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: #efefef; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0.1, 3, 3);;">
+                <VBox alignment="CENTER" maxHeight="-Infinity" spacing="4.0" style="-fx-background-color: #efefef; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0.1, 3, 3);;">
                     <children>
-                        <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" VBox.vgrow="NEVER">
+                        <HBox alignment="CENTER" prefWidth="354.0" VBox.vgrow="NEVER">
                             <children>
-                                  <Label prefHeight="154.0" prefWidth="613.0" styleClass="labelTittle" text="Generador de PDFS" textAlignment="CENTER">
+                                  <Label styleClass="labelTittle" text="Generador de PDFS" textAlignment="CENTER">
                                       <font>
                                           <Font name="Trebuchet MS" size="18.0" />
                                       </font>
                                   </Label>
-                                <ImageView fitHeight="150.0" fitWidth="257.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS">
+                                <ImageView fitHeight="95.0" fitWidth="95.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS">
                                     <image>
                                         <Image url="@../icons/pdf-icon.png" />
                                     </image>
                                     <HBox.margin>
-                                        <Insets bottom="25.0" />
+                                        <Insets left="25.0" />
                                     </HBox.margin>
                                 </ImageView>
                             </children>
+                     <padding>
+                        <Insets bottom="10.0" />
+                     </padding>
                         </HBox>
                   <Line startX="400.0" stroke="#ef0101" strokeWidth="2.0">
                      <VBox.margin>
                         <Insets bottom="10.0" />
                      </VBox.margin>
                   </Line>
-                  <Label contentDisplay="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="22.0" prefWidth="241.0" text="Tipo" textFill="#ef0101">
-                     <font>
-                        <Font name="Trebuchet MS Bold" size="18.0" />
-                     </font>
-                  </Label>
-                        <HBox alignment="CENTER" VBox.vgrow="NEVER">
-                            <children>
-                                <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
-                                    <image>
-                                        <Image url="@../icons/choose-box.png" />
-                                    </image>
-                                    <HBox.margin>
-                                        <Insets right="18.0" />
-                                    </HBox.margin>
-                                </ImageView>
-                                <ChoiceBox fx:id="boxPDF" prefWidth="250.0" styleClass="choiceBox">
-                                    <HBox.margin>
-                                        <Insets />
-                                    </HBox.margin>
-                                </ChoiceBox>
-                            </children>
-                            <VBox.margin>
-                                <Insets right="40.0" />
-                            </VBox.margin>
-                        </HBox>
-                  <Label contentDisplay="CENTER" layoutX="145.0" layoutY="226.0" nodeOrientation="LEFT_TO_RIGHT" prefWidth="241.0" text="Nombre " textFill="#ef0101">
-                     <font>
-                        <Font name="Trebuchet MS Bold" size="18.0" />
-                     </font>
-                  </Label>
-                        <HBox alignment="CENTER" VBox.vgrow="NEVER">
-                            <children>
-                                <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
-                                    <image>
-                                        <Image url="@../icons/choose-name.png" />
-                                    </image>
-                                    <HBox.margin>
-                                        <Insets right="18.0" />
-                                    </HBox.margin>
-                                </ImageView>
-                                <TextField fx:id="namePDF" onMouseClicked="#nameChangePDF" prefWidth="275.0" promptText="Nombre" styleClass="field">
-                                    <HBox.margin>
-                                        <Insets />
-                                    </HBox.margin>
-                                </TextField>
-                            </children>
-                            <VBox.margin>
-                                <Insets right="18.0" />
-                            </VBox.margin>
-                        </HBox>
-                  <Label contentDisplay="CENTER" layoutX="145.0" layoutY="310.0" nodeOrientation="LEFT_TO_RIGHT" prefWidth="243.0" text="Carpeta" textFill="#ef0101">
-                     <font>
-                        <Font name="Trebuchet MS Bold" size="18.0" />
-                     </font>
-                  </Label>
-                        <HBox alignment="CENTER">
-                            <children>
-                                <Button mnemonicParsing="false" onAction="#choosefolderPDF" style="-fx-background-color: transparent;">
-                                    <graphic>
-                                        <Label>
-                                            <graphic>
-                                                <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true" styleClass="glow">
-                                                    <image>
-                                                        <Image url="@../icons/choose-folder.png" />
-                                                    </image>
-                                                </ImageView>
-                                            </graphic>
-                                        </Label>
-                                    </graphic>
-                                    <HBox.margin>
-                                        <Insets right="10.0" />
-                                    </HBox.margin>
-                                </Button>
-                                <TextField fx:id="dirPDF" prefWidth="273.0" promptText="Carpeta" styleClass="field" HBox.hgrow="NEVER" />
-                            </children>
+                  <VBox alignment="CENTER" spacing="5.0">
+                     <children>
+                        <Label contentDisplay="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="22.0" prefWidth="242.0" text="Tipo" textFill="#ef0101">
+                           <font>
+                              <Font name="Trebuchet MS Bold" size="18.0" />
+                           </font>
+                        </Label>
+                              <HBox alignment="CENTER" VBox.vgrow="NEVER">
+                                  <children>
+                                      <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                                          <image>
+                                              <Image url="@../icons/choose-box.png" />
+                                          </image>
+                                          <HBox.margin>
+                                              <Insets right="18.0" />
+                                          </HBox.margin>
+                                      </ImageView>
+                                      <ChoiceBox fx:id="boxPDF" prefHeight="28.0" prefWidth="200.0" styleClass="choiceBox">
+                                          <HBox.margin>
+                                              <Insets />
+                                          </HBox.margin>
+                                      </ChoiceBox>
+                                  </children>
+                                  <VBox.margin>
+                                      <Insets right="90.0" />
+                                  </VBox.margin>
+                              </HBox>
+                        <Label contentDisplay="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefWidth="241.0" text="Nombre " textFill="#ef0101">
+                           <font>
+                              <Font name="Trebuchet MS Bold" size="18.0" />
+                           </font>
+                        </Label>
+                              <HBox alignment="CENTER" VBox.vgrow="NEVER">
+                                  <children>
+                                      <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                                          <image>
+                                              <Image url="@../icons/choose-name.png" />
+                                          </image>
+                                          <HBox.margin>
+                                              <Insets right="18.0" />
+                                          </HBox.margin>
+                                      </ImageView>
+                                      <TextField fx:id="namePDF" onMouseClicked="#nameChangePDF" prefWidth="275.0" promptText="Nombre" styleClass="field">
+                                          <HBox.margin>
+                                              <Insets />
+                                          </HBox.margin>
+                                      </TextField>
+                                  </children>
+                                  <VBox.margin>
+                                      <Insets right="18.0" />
+                                  </VBox.margin>
+                              </HBox>
+                        <Label contentDisplay="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefWidth="243.0" text="Carpeta" textFill="#ef0101">
+                           <font>
+                              <Font name="Trebuchet MS Bold" size="18.0" />
+                           </font>
+                        </Label>
+                              <HBox alignment="CENTER">
+                                  <children>
+                                      <Button mnemonicParsing="false" onAction="#choosefolderPDF" style="-fx-background-color: transparent;">
+                                          <graphic>
+                                              <Label>
+                                                  <graphic>
+                                                      <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true" styleClass="glow">
+                                                          <image>
+                                                              <Image url="@../icons/choose-folder.png" />
+                                                          </image>
+                                                      </ImageView>
+                                                  </graphic>
+                                              </Label>
+                                          </graphic>
+                                          <HBox.margin>
+                                              <Insets right="10.0" />
+                                          </HBox.margin>
+                                      </Button>
+                                      <TextField fx:id="dirPDF" onMouseClicked="#dirChangePDF" prefWidth="273.0" promptText="Carpeta" styleClass="field" HBox.hgrow="NEVER" />
+                                  </children>
+                           <VBox.margin>
+                              <Insets right="27.0" />
+                           </VBox.margin>
+                              </HBox>
+                     </children>
                      <VBox.margin>
-                        <Insets right="27.0" />
+                        <Insets bottom="10.0" />
                      </VBox.margin>
-                        </HBox>
-                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="20.0">
-                            <children>
-                                <Line startX="400.0" stroke="#ef0101" strokeWidth="2.0">
-                                    <VBox.margin>
-                                        <Insets bottom="20.0" />
-                                    </VBox.margin>
-                                </Line>
-                                <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#printPDF" prefHeight="30.0" prefWidth="160.0" textAlignment="CENTER">
-                                    <graphic>
-                                        <Label>
-                                            <graphic>
-                                                <ImageView fitHeight="48.0" fitWidth="64.0" pickOnBounds="true" preserveRatio="true">
-                                                    <image>
-                                                        <Image url="@../icons/pdf-download.png" />
-                                                    </image>
-                                                </ImageView>
-                                            </graphic>
-                                        </Label>
-                                    </graphic>
-                                    <padding>
-                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-                                    </padding>
-                                </Button>
-                            </children>
-                     <VBox.margin>
-                        <Insets top="15.0" />
-                     </VBox.margin>
-                        </VBox>
+                  </VBox>
+                          <Line startX="400.0" stroke="#ef0101" strokeWidth="2.0">
+                              <VBox.margin>
+                                  <Insets bottom="15.0" top="10.0" />
+                              </VBox.margin>
+                          </Line>
+                          <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#printPDF" prefHeight="30.0" prefWidth="160.0" textAlignment="CENTER">
+                              <graphic>
+                                  <Label>
+                                      <graphic>
+                                          <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                                              <image>
+                                                  <Image url="@../icons/pdf-download.png" />
+                                              </image>
+                                          </ImageView>
+                                      </graphic>
+                                  </Label>
+                              </graphic>
+                              <padding>
+                                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                              </padding>
+                          </Button>
                     </children>
                     <padding>
                         <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
@@ -244,12 +247,6 @@
          </padding>
         </HBox>
     </center>
-    <right>
-        <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
-    </right>
-    <left>
-        <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
-    </left>
     <stylesheets>
         <URL value="@../styles/pdf.css" />
         <URL value="@../styles/global.css" />

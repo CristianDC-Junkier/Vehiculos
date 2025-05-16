@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
@@ -60,7 +61,8 @@ public class ErrorController {
             errorController.setDialogStage(new Stage());
             errorController.getDialogStage().setTitle("Error");
             errorController.getDialogStage().initModality(javafx.stage.Modality.APPLICATION_MODAL);
-            errorController.getDialogStage().initOwner(parentStage); 
+            errorController.getDialogStage().initOwner(parentStage);
+            errorController.getDialogStage().getIcons().add(new Image(ErrorController.class.getResourceAsStream("/ayuntamiento/vehiculos/icons/error.png")));
 
             // Establecer la escena y mostrar el diálogo
             Scene scene = new Scene(page, 350, 250);

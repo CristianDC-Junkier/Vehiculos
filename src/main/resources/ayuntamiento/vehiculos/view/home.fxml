@@ -14,6 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.RadialGradient?>
 <?import javafx.scene.paint.Stop?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
@@ -111,7 +112,7 @@
                             <children>
                         <StackPane prefHeight="120.0" prefWidth="100.0" stylesheets="@../styles/home.css">
                            <children>
-                              <Circle radius="50.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" styleClass="home-circle">
+                              <Circle radius="50.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0">
                                  <fill>
                                     <LinearGradient endX="1.0" endY="1.0">
                                        <stops>
@@ -144,6 +145,49 @@
                                     <Image url="@../icons/notification.png" />
                                  </image>
                               </ImageView>
+                              <StackPane fx:id="notificationsAlert" prefHeight="150.0" prefWidth="200.0" visible="false">
+                                 <children>
+                                    <Circle radius="20.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0">
+                                       <fill>
+                                          <RadialGradient centerX="0.5" centerY="0.4848484992980957" focusAngle="90.0" radius="0.5">
+                                             <stops>
+                                                <Stop>
+                                                   <color>
+                                                      <Color red="1.0" green="1.0" blue="1.0" />
+                                                   </color>
+                                                </Stop>
+                                                <Stop offset="0.41559596888028094">
+                                                   <color>
+                                                      <Color red="1.0" green="1.0" blue="1.0" />
+                                                   </color>
+                                                </Stop>
+                                                <Stop offset="0.5531628532974425">
+                                                   <color>
+                                                      <Color red="1.0" blue="0.0833333358168602" />
+                                                   </color>
+                                                </Stop>
+                                                <Stop offset="1.0">
+                                                   <color>
+                                                      <Color red="0.3684210479259491" green="0.0054580895230174065" blue="0.023606237024068832" />
+                                                   </color>
+                                                </Stop>
+                                             </stops>
+                                          </RadialGradient>
+                                       </fill>
+                                       <StackPane.margin>
+                                          <Insets bottom="75.0" left="75.0" />
+                                       </StackPane.margin>
+                                    </Circle>
+                                    <Label fx:id="notificationsCount" text="5">
+                                       <StackPane.margin>
+                                          <Insets bottom="75.0" left="75.0" />
+                                       </StackPane.margin>
+                                       <font>
+                                          <Font name="Trebuchet MS Bold" size="18.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </StackPane>
                            </children>
                         </StackPane>
                         <Label prefWidth="200.0" text="Panel de información sobre los diferentes vehículos del ayuntamiento" textAlignment="CENTER" wrapText="true">

@@ -6,7 +6,7 @@ import java.time.LocalDate;
 
 import ayuntamiento.vehiculos.model.Notification;
 import ayuntamiento.vehiculos.model.Vehicle;
-import java.time.Period;
+import java.time.temporal.ChronoUnit;
 
 /**
  *
@@ -15,21 +15,27 @@ import java.time.Period;
 public class NotificationService {
 
     private final static VehicleService vehicleS;
-    private static final List<Notification> notificationsList;
+    private static List<Notification> notificationsList;
     private static List<Vehicle> vehiclesList;
 
     static {
         vehicleS = new VehicleService();
-        notificationsList = new ArrayList<Notification>();
+        notificationsList = new ArrayList<>();
     }
 
     public NotificationService() {
-        vehiclesList = vehicleS.findAll();
+    }
+
+    public void rechargeNotifications() {
+        notificationsList = new ArrayList<>();
+        vehiclesList = vehicleS.findByWarning();
         for (Vehicle vehicle : vehiclesList) {
-            String warning = getNotificationCategory(vehicle.getItvDate());
-            if (warning != null) {
-                notificationsList.add(new Notification("ITV", warning, vehicle.getMatricula()));
-            }
+            String warning = getWarning(vehicle.getItvDate(), vehicle.getSeguroDate());
+            notificationsList.add(new Notification(vehicle.getMatricula(), 
+                    vehicle.getMarca(),
+                    vehicle.getModelo(),
+                    vehicle.getType(), warning));
+
         }
     }
 
@@ -37,27 +43,60 @@ public class NotificationService {
         return notificationsList;
     }
 
-    private String getNotificationCategory(LocalDate futureDate) {
-        LocalDate today = LocalDate.now();
-        if (futureDate == null) {
-            return null;
-        }
+    public int getNumberOfNotifications() {
+        return notificationsList.size();
+    }
 
-        if (futureDate.isBefore(today)) {
-            return "Vencida";
-        }
+    private String getWarning(LocalDate itvDate, LocalDate insuranceDate) {
+        String itvMsg = itvWarning(itvDate);
+        String insuranceMsg = insuranceWarning(insuranceDate);
 
-        Period period = Period.between(today, futureDate);
-        int totalMonths = period.getYears() * 12 + period.getMonths();
-
-        if (totalMonths <= 1) {
-            return "Vence en 1 mes o menos";
-        } else if (totalMonths <= 3) {
-            return "Vence en 3 meses o menos";
-        } else if (totalMonths <= 6) {
-            return "Vence en 6 meses o menos";
+        if (itvMsg != null && insuranceMsg != null) {
+            return itvMsg + " y " + insuranceMsg;
+        } else if (itvMsg != null) {
+            return itvMsg;
         } else {
-            return null; // Más de 6 meses, no notificar
+            return insuranceMsg; // puede ser null también
+        }
+    }
+
+    private String itvWarning(LocalDate itvDate) {
+        LocalDate today = LocalDate.now();
+
+        if (itvDate.isBefore(today)) {
+            return "ITV caducada";
+        }
+
+        long daysUntilExpiration = ChronoUnit.DAYS.between(today, itvDate);
+
+        if (daysUntilExpiration <= 31) {
+            return "La ITV vence en 1 mes o menos";
+        } else if (daysUntilExpiration <= 93) { // 3 * 31
+            return "La ITV vence en 3 meses o menos";
+        } else if (daysUntilExpiration <= 186) { // 6 * 31
+            return "La ITV vence en 6 meses o menos";
+        } else {
+            return null; // Más de 6 meses
+        }
+    }
+
+    private String insuranceWarning(LocalDate insuranceDate) {
+        LocalDate today = LocalDate.now();
+
+        if (insuranceDate.isBefore(today)) {
+            return "Seguro caducado";
+        }
+
+        long daysUntilExpiration = ChronoUnit.DAYS.between(today, insuranceDate);
+
+        if (daysUntilExpiration <= 31) {
+            return "El Seguro vence en 1 mes o menos";
+        } else if (daysUntilExpiration <= 93) { // 3 * 31
+            return "El Seguro vence en 3 meses o menos";
+        } else if (daysUntilExpiration <= 186) { // 6 * 31
+            return "El Seguro vence en 6 meses o menos";
+        } else {
+            return null; // Más de 6 meses
         }
     }
 

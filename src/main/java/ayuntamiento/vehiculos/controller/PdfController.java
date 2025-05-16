@@ -5,6 +5,9 @@ import ayuntamiento.vehiculos.service.PDFService;
 
 import java.io.File;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
@@ -42,7 +45,7 @@ public class PdfController extends BaseController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();
 
-        boxPDF.getItems().addAll("Todos", "Propio", "Alquilado");
+        boxPDF.getItems().addAll("Todos","Notificados" , "Propio", "Alquilado");
         boxPDF.getSelectionModel().selectFirst();
 
         String userHome = System.getProperty("user.home");
@@ -67,6 +70,7 @@ public class PdfController extends BaseController implements Initializable {
 
         File selectedDirectory = chooser.showDialog(dirPDF.getScene().getWindow());
         if (selectedDirectory != null) {
+            dirPDF.setStyle("");
             dirPDF.setText(selectedDirectory.getAbsolutePath());
         }
     }
@@ -77,15 +81,15 @@ public class PdfController extends BaseController implements Initializable {
         if (isNotValidFileName()) {
             error("El nombre del archivo PDF no puede contener carácteres especiales");
             namePDF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        } else if (isNotValidFolderName()) {
+            error("La Carpeta elegida no existe");
+            dirPDF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
         } else {
             String typeSelected = (String) boxPDF.getValue();
             switch (typeSelected) {
-                case "Todos":
-                    pdf.printAll(namePDF.getText(), dirPDF.getText());
-                    break;
-                default:
-                    pdf.printType(namePDF.getText(), dirPDF.getText(), typeSelected);
-                    break;
+                case "Todos" -> pdf.printAll(namePDF.getText(), dirPDF.getText());
+                case "Notificados" -> pdf.printNotification(namePDF.getText(), dirPDF.getText());
+                default -> pdf.printType(namePDF.getText(), dirPDF.getText(), typeSelected);
             }
         }
     }
@@ -95,8 +99,19 @@ public class PdfController extends BaseController implements Initializable {
         namePDF.setStyle("");
     }
 
+    @FXML
+    private void dirChangePDF() {
+        dirPDF.setStyle("");
+    }
+
     private boolean isNotValidFileName() {
         return namePDF.getText().matches(".*" + INVALID_FILENAME_CHARS + ".*");
+    }
+
+    private boolean isNotValidFolderName() {
+        String folderPath = dirPDF.getText();
+        Path path = Paths.get(folderPath);
+        return !Files.exists(path) || !Files.isDirectory(path);
     }
 
 }

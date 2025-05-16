@@ -21,7 +21,7 @@
 
     <!-- Top: Logo -->
     <top>
-        <HBox alignment="TOP_LEFT">
+        <HBox alignment="CENTER" BorderPane.alignment="CENTER">
             <children>
                 <ImageView fitHeight="100.0" fitWidth="178.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
                     <image>
@@ -37,7 +37,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
                <HBox.margin>
-                  <Insets right="30.0" top="30.0" />
+                  <Insets right="30.0" />
                </HBox.margin>
             </ImageView>
             </children>

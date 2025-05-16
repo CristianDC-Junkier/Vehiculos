@@ -23,8 +23,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 
 import java.time.LocalDate;
-import java.time.Period;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 
 /**
  *
@@ -56,13 +56,13 @@ public class PDFService {
         total = vehiclesList.size();
 
         vehiclesList.forEach(v -> {
-            if ("Propio".equals(v.getModelo())) {
+            if ("Propio".equals(v.getType())) {
                 own++;
             } else {
                 rent++;
             }
         });
-        print(name, dir);
+        print(name, dir, "Todos");
     }
 
     public void printType(String name, String dir, String type) {
@@ -76,16 +76,36 @@ public class PDFService {
         total = vehiclesList.size();
 
         vehiclesList.forEach(v -> {
-            if ("Propio".equals(v.getModelo())) {
+            if ("Propio".equals(v.getType())) {
                 own++;
             } else {
                 rent++;
             }
         });
-        print(name, dir);
+        print(name, dir, type);
     }
 
-    private void print(String name, String dir) {
+    public void printNotification(String name, String dir) {
+        own = 0;
+        rent = 0;
+
+        vehiclesList = vehicleS.findByWarning();
+        firstPageVehicles = vehiclesList.stream().limit(22).toList();
+        remainingVehicles = vehiclesList.stream().skip(22).toList();
+
+        total = vehiclesList.size();
+
+        vehiclesList.forEach(v -> {
+            if ("Propio".equals(v.getType())) {
+                own++;
+            } else {
+                rent++;
+            }
+        });
+        print(name, dir, "Notificados");
+    }
+
+    private void print(String name, String dir, String type) {
 
         File templatePDF = null;
         File addTemplate;
@@ -113,7 +133,7 @@ public class PDFService {
             PdfCanvas canvas = new PdfCanvas(page);
 
             writeDate(canvas);
-            writeLabels(canvas);
+            writeLabels(canvas, type);
             writeTable(canvas);
 
             // Añadir las diferentes páginas 
@@ -173,15 +193,15 @@ public class PDFService {
         canvas.endText();
     }
 
-    private void writeLabels(PdfCanvas canvas) throws IOException {
+    private void writeLabels(PdfCanvas canvas, String type) throws IOException {
         canvas.beginText();
 
         PdfFont font = PdfFontFactory.createFont(StandardFonts.TIMES_ROMAN);
-        canvas.setFontAndSize(font, 10);
+        canvas.setFontAndSize(font, 8);
         canvas.setFillColor(ColorConstants.BLACK);
 
-        float x = 84f;
-        float y = 596f;
+        float x = 90f;
+        float y = 600f;
 
         canvas.moveText(x, y);
         canvas.showText(String.valueOf(total));
@@ -190,18 +210,21 @@ public class PDFService {
         canvas.moveText(62f, 0);
         canvas.showText(String.valueOf(rent));
 
-        canvas.moveText(140f, 5f);
+        canvas.moveText(120f, 15f);
         canvas.setFillColor(ColorConstants.RED);
-        canvas.setFontAndSize(font, 12);
-        
-        if (own == 0 && rent != 0) {
-            canvas.showText(String.valueOf("Solo vehículos propios."));
-        } else if (rent == 0 && own != 0) {
-            canvas.showText(String.valueOf("Solo vehículos alquilados."));
-        } else if (total == 0) {
-            canvas.showText(String.valueOf("No existen vehículos actualmente."));
-        }
+        canvas.setFontAndSize(font, 10);
 
+        if (total == 0) {
+            canvas.showText(String.valueOf("No existen vehículos actualmente."));
+        } else {
+            switch (type) {
+                case "Propio" -> canvas.showText(String.valueOf("Solo vehículos propios."));
+                case "Alquilado" -> canvas.showText(String.valueOf("Solo vehículos alquilados."));
+                case "Notificados" -> canvas.showText(String.valueOf("Solo vehículos con notificación"));
+                default -> {
+                }
+            }
+        }
         canvas.endText();
     }
 
@@ -209,11 +232,11 @@ public class PDFService {
         canvas.beginText();
 
         PdfFont font = PdfFontFactory.createFont(StandardFonts.TIMES_ROMAN);
-        canvas.setFontAndSize(font, 10);
+        canvas.setFontAndSize(font, 8);
         canvas.setFillColor(ColorConstants.BLACK);
 
         float x = 81f;
-        float y = 547f;
+        float y = 560f;
 
         canvas.moveText(x, y);
 
@@ -226,7 +249,7 @@ public class PDFService {
             canvas.moveText(56f, 0);
             canvas.showText(v.getModelo());
             canvas.moveText(50f, 0);
-            canvas.showText(getProblemByDate(v.getItvDate(), v.getItvDate()));
+            canvas.showText(getWarning(v.getItvDate(), v.getItvDate()));
             canvas.moveText(168f, 0);
             canvas.showText(v.getItv());
             canvas.moveText(65f, 0);
@@ -242,7 +265,7 @@ public class PDFService {
         canvas.beginText();
 
         PdfFont font = PdfFontFactory.createFont(StandardFonts.TIMES_ROMAN);
-        canvas.setFontAndSize(font, 10);
+        canvas.setFontAndSize(font, 8);
         canvas.setFillColor(ColorConstants.BLACK);
 
         float x = 81f;
@@ -259,7 +282,7 @@ public class PDFService {
             canvas.moveText(56f, 0);
             canvas.showText(v.getModelo());
             canvas.moveText(50f, 0);
-            canvas.showText(getProblemByDate(v.getItvDate(), v.getItvDate()));
+            canvas.showText(getWarning(v.getItvDate(), v.getItvDate()));
             canvas.moveText(168f, 0);
             canvas.showText(v.getItv());
             canvas.moveText(65f, 0);
@@ -292,46 +315,20 @@ public class PDFService {
         return tempFile;
     }
 
-    private String getProblemByDate(LocalDate itv, LocalDate insurance) {
-        Period itvPeriod = Period.between(LocalDate.now(), itv);
-        Period insurancePeriod = Period.between(LocalDate.now(), insurance);
+    private String getWarning(LocalDate itv, LocalDate insurance) {
+        LocalDate today = LocalDate.now();
 
-        int years = itvPeriod.getYears();
-        int months = itvPeriod.getMonths();
-        int days = itvPeriod.getDays();
+        boolean itvNear = itv != null && ChronoUnit.DAYS.between(today, itv) <= 186;
+        boolean insuranceNear = insurance != null && ChronoUnit.DAYS.between(today, insurance) <= 186;
 
-        String result = "";
-
-        if (years == 0 && ((months > 1 && months <= 5)
-                || (months == 1 && days >= 1))) {
-            result = "ITV en " + (months + 1) + " meses";
-        } else if (years == 0 && (months < 1
-                || (months == 1 && days == 0))) {
-            result = "ITV en 1 mes";
-        }
-
-        years = insurancePeriod.getYears();
-        months = insurancePeriod.getMonths();
-        days = insurancePeriod.getDays();
-
-        if (!result.isBlank()) {
-            result += " y ";
+        if (itvNear && insuranceNear) {
+            return "ITV/Alquiler & Seguro";
+        } else if (itvNear) {
+            return "    ITV/Alquiler     ";
+        } else if (insuranceNear) {
+            return "       Seguro        ";
         } else {
-            result += "               ";
+            return "                     "; 
         }
-
-        if (years == 0 && ((months > 1 && months <= 5)
-                || (months == 1 && days >= 1))) {
-            result += "Seguro en " + (months + 1) + " meses";
-        } else if (years == 0 && (months < 1
-                || (months == 1 && days == 0))) {
-            result += "Seguro en 1 mes";
-        }
-
-        if (result.isBlank()) {
-            result += "               ";
-        }
-
-        return result;
     }
 }

@@ -2,6 +2,8 @@ package ayuntamiento.vehiculos.service;
 
 import ayuntamiento.vehiculos.dao.VehicleDAO;
 import ayuntamiento.vehiculos.model.Vehicle;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -90,11 +92,27 @@ public class VehicleService {
 
     public List<Vehicle> findByType(String type) {
         return vehicleList.stream()
-                .filter(v -> v.getModelo().equalsIgnoreCase(type))
+                .filter(v -> v.getType().equalsIgnoreCase(type))
                 .collect(Collectors.toList());
     }
-    
-    public void rechargeList(){
+
+    public List<Vehicle> findByWarning() {
+        LocalDate today = LocalDate.now();
+
+        return vehicleList.stream()
+                .filter(v -> {
+                    LocalDate itvDate = v.getItvDate();
+                    LocalDate seguroDate = v.getSeguroDate(); // Asegúrate de tener este método en Vehicle
+
+                    boolean itvWarning = itvDate != null && ChronoUnit.DAYS.between(today, itvDate) <= 186;
+                    boolean seguroWarning = seguroDate != null && ChronoUnit.DAYS.between(today, seguroDate) <= 186;
+
+                    return itvWarning || seguroWarning;
+                })
+                .collect(Collectors.toList());
+    }
+
+    public void rechargeList() {
         vehicleList = vehicleDAO.findAll();
     }
 

@@ -2,11 +2,16 @@
 package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.app.App;
+import ayuntamiento.vehiculos.service.NotificationService;
+
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
 
 /**
  * FXML Controller class
@@ -15,12 +20,16 @@ import javafx.fxml.Initializable;
  */
 public class HomeController extends BaseController implements Initializable {
 
-    /**
-     * Initializes the controller class.
-     */
+    
+    @FXML
+    private StackPane notificationsAlert;
+    @FXML
+    private Label notificationsCount;
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();
+        setNotifications();
     }
     
     @FXML
@@ -44,5 +53,15 @@ public class HomeController extends BaseController implements Initializable {
         App.setRoot("pdf","Generador de PDFs");
     }
     
+    private void setNotifications(){
+        NotificationService notificationS = new NotificationService();
+        notificationS.rechargeNotifications();
+        int n = notificationS.getNumberOfNotifications();
+        
+        if(n > 0){
+            notificationsCount.setText(String.valueOf(n));
+            notificationsAlert.setVisible(true);
+        }
+    }
     
 }

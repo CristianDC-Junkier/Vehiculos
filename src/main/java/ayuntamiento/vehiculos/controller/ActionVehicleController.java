@@ -1,0 +1,93 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
+ */
+package ayuntamiento.vehiculos.controller;
+
+import ayuntamiento.vehiculos.common.LoggerUtil;
+import ayuntamiento.vehiculos.model.Vehicle;
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
+import javafx.stage.Stage;
+
+/**
+ * FXML Controller class
+ *
+ * @author Ramón Iglesias
+ */
+public class ActionVehicleController implements Initializable {
+
+    public static Vehicle result;
+    public static Vehicle getResult(){
+        return result;
+    }
+    
+    private Stage actionStage;
+    private void setDialogStage(Stage actionStage) {
+        this.actionStage = actionStage;
+    }
+
+    private Stage getDialogStage() {
+        return actionStage;
+    }
+    
+    @FXML private TextField numplateTF;
+    @FXML private TextField brandTF;
+    @FXML private TextField modelTF;
+    @FXML private TextField itvTF;
+    @FXML private Button actionButton;
+    
+    private void exit() {
+        actionStage.close();
+    }
+    
+    public static void showAddVehicle(Stage parent) {
+        try {
+            // Cargar el FXML de la accion correspondiente
+            FXMLLoader loader = new FXMLLoader(ErrorController.class.getResource("/ayuntamiento/vehiculos/view/addvehicle.fxml"));
+            AnchorPane page = loader.load();
+
+            ActionVehicleController avController = loader.getController();
+            avController.setDialogStage(new Stage());
+            avController.getDialogStage().setTitle("Añadir Vehiculo");
+            avController.getDialogStage().initModality(javafx.stage.Modality.APPLICATION_MODAL);
+            avController.getDialogStage().initOwner(parent);
+            
+
+            // Establecer la escena y mostrar el diálogo
+            Scene scene = new Scene(page);
+            avController.getDialogStage().setScene(scene);
+            avController.getDialogStage().showAndWait(); 
+
+        } catch (IOException e) {
+            LoggerUtil.log("Error al cargar el diálogo de añadir vehiculo");
+        }
+    }
+    
+    public void extractVehicle(){
+        result = new Vehicle();
+        result.setMatricula(numplateTF.getText());
+        result.setItv(itvTF.getText());
+        result.setMarca(brandTF.getText());
+        result.setModelo(modelTF.getText());
+        
+        exit();
+    }
+    
+    /**
+     * Initializes the controller class.
+     */
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        // TODO
+    }    
+    
+}

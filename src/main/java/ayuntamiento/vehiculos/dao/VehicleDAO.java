@@ -25,13 +25,15 @@ public class VehicleDAO implements IDao<Vehicle>{
       
     @Override
     public Vehicle save(Vehicle vehiculo) {
-        String sql = "INSERT INTO vehiculos(matricula, marca, modelo) VALUES(?, ?, ?)";
+        String sql = "INSERT INTO vehiculos (matricula, marca, modelo, itv) VALUES(?, ?, ?, ?)";
+        
         try (Connection conn = SQLiteDataBase.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             stmt.setString(1, vehiculo.getMatricula());
             stmt.setString(2, vehiculo.getMarca());
             stmt.setString(3, vehiculo.getModelo());
+            stmt.setString(4, vehiculo.getItv());
             int affectedRows = stmt.executeUpdate();
 
             if (affectedRows == 0) {
@@ -47,7 +49,7 @@ public class VehicleDAO implements IDao<Vehicle>{
                 }
             }
         }catch(SQLException s){
-            System.out.println("Las excepciones deben ser manejadas tambien a nivel superior");
+            System.out.println(s.toString());
         }
         return vehiculo;
     }
@@ -68,7 +70,7 @@ public class VehicleDAO implements IDao<Vehicle>{
                 throw new SQLException("No se pudo actualizar el usuario, ninguna fila afectada.");
             }
         }catch (SQLException e) {
-            System.err.println("Las excepciones deben ser manejadas tambien a nivel superior");
+            System.err.println("Las excepciones deben ser manejadas tambien a nivel superior VehicleDAO modify");
         }
         return vehiculo;
     }
@@ -85,7 +87,7 @@ public class VehicleDAO implements IDao<Vehicle>{
             return affectedRows > 0;
             
         }catch (SQLException e) {
-            System.err.println("Las excepciones deben ser manejadas tambien a nivel superior");
+            System.err.println("Las excepciones deben ser manejadas tambien a nivel superior VehicleDAO delete");
         }
         return false;
     }
@@ -131,7 +133,7 @@ public class VehicleDAO implements IDao<Vehicle>{
                 lista.add(v);
             }
         }catch(SQLException s){
-            System.out.println("Las excepciones deben ser manejadas tambien a nivel superior");
+            System.out.println("Las excepciones deben ser manejadas tambien a nivel superior VehicleDAO findAll");
         }
 
         return lista;

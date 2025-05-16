@@ -46,7 +46,7 @@ public class SQLiteDataBase {
                     matricula TEXT NOT NULL UNIQUE,
                     marca TEXT NOT NULL,
                     modelo TEXT NOT NULL,
-                    fecha_itv TEXT NOT NULL
+                    itv TEXT NOT NULL
                 );
             """;
             stmt.execute(sql);

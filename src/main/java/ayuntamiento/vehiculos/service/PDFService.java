@@ -179,14 +179,14 @@ public class PDFService {
 
     private void writeDate(PdfCanvas canvas) throws IOException {
         canvas.beginText();
-        PdfFont font = PdfFontFactory.createFont(StandardFonts.HELVETICA);
+        PdfFont font = PdfFontFactory.createFont(StandardFonts.HELVETICA_BOLD);
         canvas.setFontAndSize(font, 12);
         canvas.setFillColor(ColorConstants.WHITE);
 
         String date = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
 
-        float x = 445f;
-        float y = 649f;
+        float x = 430f;
+        float y = 650;
         canvas.moveText(x, y);
         canvas.showText(date);
 
@@ -196,21 +196,21 @@ public class PDFService {
     private void writeLabels(PdfCanvas canvas, String type) throws IOException {
         canvas.beginText();
 
-        PdfFont font = PdfFontFactory.createFont(StandardFonts.TIMES_ROMAN);
+        PdfFont font = PdfFontFactory.createFont(StandardFonts.HELVETICA_BOLD);
         canvas.setFontAndSize(font, 8);
         canvas.setFillColor(ColorConstants.BLACK);
 
-        float x = 90f;
-        float y = 600f;
+        float x = 94f;
+        float y = 605f;
 
         canvas.moveText(x, y);
         canvas.showText(String.valueOf(total));
-        canvas.moveText(53f, 0);
+        canvas.moveText(52f, 0);
         canvas.showText(String.valueOf(own));
-        canvas.moveText(62f, 0);
+        canvas.moveText(57f, 0);
         canvas.showText(String.valueOf(rent));
 
-        canvas.moveText(120f, 15f);
+        canvas.moveText(120f, 10f);
         canvas.setFillColor(ColorConstants.RED);
         canvas.setFontAndSize(font, 10);
 
@@ -218,9 +218,12 @@ public class PDFService {
             canvas.showText(String.valueOf("No existen vehículos actualmente."));
         } else {
             switch (type) {
-                case "Propio" -> canvas.showText(String.valueOf("Solo vehículos propios."));
-                case "Alquilado" -> canvas.showText(String.valueOf("Solo vehículos alquilados."));
-                case "Notificados" -> canvas.showText(String.valueOf("Solo vehículos con notificación"));
+                case "Propio" ->
+                    canvas.showText(String.valueOf("Solo vehículos propios."));
+                case "Alquilado" ->
+                    canvas.showText(String.valueOf("Solo vehículos alquilados."));
+                case "Notificados" ->
+                    canvas.showText(String.valueOf("Solo vehículos con notificación"));
                 default -> {
                 }
             }
@@ -229,69 +232,111 @@ public class PDFService {
     }
 
     private void writeTable(PdfCanvas canvas) throws IOException {
-        canvas.beginText();
-
-        PdfFont font = PdfFontFactory.createFont(StandardFonts.TIMES_ROMAN);
+        PdfFont font = PdfFontFactory.createFont(StandardFonts.COURIER);
         canvas.setFontAndSize(font, 8);
         canvas.setFillColor(ColorConstants.BLACK);
 
-        float x = 81f;
-        float y = 560f;
+        float startY = 560f;
+        float rowHeight = 21.25f;
+        float y = startY;
+        int wType;
 
-        canvas.moveText(x, y);
+        // Posiciones absolutas para cada columna
+        float[] columnX = new float[]{
+            80f, 145f, 210f, 270f, 335f, 420f, 480f
+        };
 
-        //En descripción se pueden poner diferentes espacios dependiendo de la necesidadc
-        firstPageVehicles.forEach(v -> {
+        for (Vehicle v : firstPageVehicles) {
+            canvas.beginText();
 
+            canvas.moveText(columnX[0], y);
             canvas.showText(v.getMatricula());
-            canvas.moveText(66f, 0);
+
+            canvas.moveText(columnX[1] - columnX[0], 0);
             canvas.showText(v.getMarca());
-            canvas.moveText(56f, 0);
+
+            canvas.moveText(columnX[2] - columnX[1], 0);
             canvas.showText(v.getModelo());
-            canvas.moveText(50f, 0);
-            canvas.showText(getWarning(v.getItvDate(), v.getItvDate()));
-            canvas.moveText(168f, 0);
-            canvas.showText(v.getItv());
-            canvas.moveText(65f, 0);
+
+            canvas.moveText(columnX[3] - columnX[2], 0);
+            canvas.showText(v.getType());
+
+            wType = getWarningType(v.getItvDate(), v.getSeguroDate());
+            canvas.moveText(columnX[4] - columnX[3], 0);
+            canvas.showText(getWarning(wType));
+
+            if (wType == 3 || wType == 2) {
+                canvas.setFillColor(ColorConstants.RED);
+            }
+            canvas.moveText(columnX[5] - columnX[4], 0);
             canvas.showText(v.getItv());
 
-            canvas.moveText(-405f, -20.65f);
-        });
+            if (wType == 3 || wType == 1) {
+                canvas.setFillColor(ColorConstants.RED);
+            } else {
+                canvas.setFillColor(ColorConstants.BLACK);
+            }
+            canvas.moveText(columnX[6] - columnX[5], 0);
+            canvas.showText(v.getSeguro());
 
-        canvas.endText();
+            canvas.endText();
+            canvas.setFillColor(ColorConstants.BLACK);
+            y -= rowHeight;
+        }
     }
 
     private void writeAddTable(PdfCanvas canvas, List<Vehicle> pageVehicles) throws IOException {
-        canvas.beginText();
-
-        PdfFont font = PdfFontFactory.createFont(StandardFonts.TIMES_ROMAN);
+        PdfFont font = PdfFontFactory.createFont(StandardFonts.COURIER);
         canvas.setFontAndSize(font, 8);
         canvas.setFillColor(ColorConstants.BLACK);
 
-        float x = 81f;
-        float y = 630f;
+        float startY = 648f;
+        float rowHeight = 21.25f;
+        float y = startY;
+        int wType;
 
-        canvas.moveText(x, y);
+        // Posiciones absolutas para cada columna
+        float[] columnX = new float[]{
+            80f, 145f, 210f, 270f, 335f, 420f, 480f
+        };
 
-        //En descripción se pueden poner diferentes espacios dependiendo de la necesidadc
-        pageVehicles.forEach(v -> {
+        for (Vehicle v : pageVehicles) {
+            canvas.beginText();
 
+            canvas.moveText(columnX[0], y);
             canvas.showText(v.getMatricula());
-            canvas.moveText(66f, 0);
+
+            canvas.moveText(columnX[1] - columnX[0], 0);
             canvas.showText(v.getMarca());
-            canvas.moveText(56f, 0);
+
+            canvas.moveText(columnX[2] - columnX[1], 0);
             canvas.showText(v.getModelo());
-            canvas.moveText(50f, 0);
-            canvas.showText(getWarning(v.getItvDate(), v.getItvDate()));
-            canvas.moveText(168f, 0);
-            canvas.showText(v.getItv());
-            canvas.moveText(65f, 0);
+
+            canvas.moveText(columnX[3] - columnX[2], 0);
+            canvas.showText(v.getType());
+
+            wType = getWarningType(v.getItvDate(), v.getSeguroDate());
+            canvas.moveText(columnX[4] - columnX[3], 0);
+            canvas.showText(getWarning(wType));
+
+            if (wType == 3 || wType == 2) {
+                canvas.setFillColor(ColorConstants.RED);
+            }
+            canvas.moveText(columnX[5] - columnX[4], 0);
             canvas.showText(v.getItv());
 
-            canvas.moveText(-405f, -20.65f);
-        });
+            if (wType == 3 || wType == 1) {
+                canvas.setFillColor(ColorConstants.RED);
+            } else {
+                canvas.setFillColor(ColorConstants.BLACK);
+            }
+            canvas.moveText(columnX[6] - columnX[5], 0);
+            canvas.showText(v.getSeguro());
 
-        canvas.endText();
+            canvas.endText();
+            canvas.setFillColor(ColorConstants.BLACK);
+            y -= rowHeight;
+        }
     }
 
     // Copiar plantilla desde resources a archivo temporal
@@ -315,20 +360,33 @@ public class PDFService {
         return tempFile;
     }
 
-    private String getWarning(LocalDate itv, LocalDate insurance) {
+    private String getWarning(int wType) {
+        switch (wType) {
+            case 3:
+                return "   Ambos    ";
+            case 2:
+                return "ITV/Alquiler";
+            case 1:
+                return "   Seguro   ";
+            default:
+                return "            ";
+        }
+    }
+
+    private int getWarningType(LocalDate itv, LocalDate insurance) {
         LocalDate today = LocalDate.now();
 
         boolean itvNear = itv != null && ChronoUnit.DAYS.between(today, itv) <= 186;
         boolean insuranceNear = insurance != null && ChronoUnit.DAYS.between(today, insurance) <= 186;
 
         if (itvNear && insuranceNear) {
-            return "ITV/Alquiler & Seguro";
+            return 3;
         } else if (itvNear) {
-            return "    ITV/Alquiler     ";
+            return 2;
         } else if (insuranceNear) {
-            return "       Seguro        ";
+            return 1;
         } else {
-            return "                     "; 
+            return 0;
         }
     }
 }

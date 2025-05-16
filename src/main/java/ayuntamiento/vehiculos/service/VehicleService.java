@@ -15,14 +15,10 @@ public class VehicleService {
 
     // Bloque de inicialización estático para cargar los vehiculos solo una vez
     static {
-        vehicleList = new VehicleDAO().findAll();
         vehicleDAO = new VehicleDAO();
+        vehicleList = vehicleDAO.findAll();
+        
 
-        /*vehicleList.add(new Vehicle("1234ABC", "Peugeot", "Alquilado", "09/2040"));
-        vehicleList.add(new Vehicle("4567ABC", "Peugeot", "Prestado", "10/2025"));
-        vehicleList.add(new Vehicle("7899ABC", "Peugeot", "Propio", "08/2026"));
-        vehicleList.add(new Vehicle("9999ABC", "Citroen", "Propio", "10/2027"));
-        vehicleList.add(new Vehicle("0000ABC", "Seat", "Alquilado", "03/2026"));
         vehicleList.add(new Vehicle("1234ABC", "Peugeot", "Alquilado", "09/2040"));
         vehicleList.add(new Vehicle("4567ABC", "Peugeot", "Prestado", "10/2025"));
         vehicleList.add(new Vehicle("7899ABC", "Peugeot", "Propio", "08/2026"));
@@ -57,7 +53,12 @@ public class VehicleService {
         vehicleList.add(new Vehicle("4567ABC", "Peugeot", "Prestado", "10/2025"));
         vehicleList.add(new Vehicle("7899ABC", "Peugeot", "Propio", "08/2026"));
         vehicleList.add(new Vehicle("9999ABC", "Citroen", "Propio", "10/2027"));
-        vehicleList.add(new Vehicle("0000ABC", "Seat", "Alquilado", "03/2026"));*/
+        vehicleList.add(new Vehicle("0000ABC", "Seat", "Alquilado", "03/2026"));
+        vehicleList.add(new Vehicle("1234ABC", "Peugeot", "Alquilado", "09/2040"));
+        vehicleList.add(new Vehicle("4567ABC", "Peugeot", "Prestado", "10/2025"));
+        vehicleList.add(new Vehicle("7899ABC", "Peugeot", "Propio", "08/2026"));
+        vehicleList.add(new Vehicle("9999ABC", "Citroen", "Propio", "10/2027"));
+        vehicleList.add(new Vehicle("0000ABC", "Seat", "Alquilado", "03/2026"));
     }
 
     public Vehicle save(Vehicle vehiculo) {

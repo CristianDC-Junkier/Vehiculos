@@ -88,7 +88,7 @@ public class StadisticsController extends BaseController implements Initializabl
         Map<String, Map<String, Integer>> dataMap = new HashMap<>();
 
         for (Vehicle v : list) {
-            String type = v.getModelo();
+            String type = v.getModel();
             if (!TYPES.contains(type)) {
                 continue;
             }
@@ -179,7 +179,7 @@ public class StadisticsController extends BaseController implements Initializabl
 
         // Contabilizar los datos según el criterio ITV
         for (Vehicle v : list) {
-            String type = v.getModelo();
+            String type = v.getModel();
             if (!TYPES.contains(type)) {
                 continue;
             }
@@ -267,7 +267,7 @@ public class StadisticsController extends BaseController implements Initializabl
         int propioCount = 0;
 
         for (Vehicle v : list) {
-            String type = v.getModelo();
+            String type = v.getModel();
             switch (type) {
                 case "Alquilado" ->
                     alquiladoCount++;
@@ -345,20 +345,20 @@ public class StadisticsController extends BaseController implements Initializabl
             totalVehiclesCount++;
 
             if (selectedType == null) {
-                if (v.getModelo().equals("Propio")) {
+                if (v.getModel().equals("Propio")) {
                     typeUseCount++;
                 } else {
                     typeNotCount++;
                 }
             } else {
-                if (v.getModelo().equals(selectedType)) {
+                if (v.getModel().equals(selectedType)) {
                     typeUseCount++;
                 } else {
                     typeNotCount++;
                 }
             }
 
-            if (selectedType == null || v.getModelo().equals(selectedType)) {
+            if (selectedType == null || v.getModel().equals(selectedType)) {
                 LocalDate itvDate = v.getItvDate();
                 String itvCategory = getCategoryByDate(itvDate);
                 if (itvCategory.equals("1 año - 6 meses") || itvCategory.equals("< 6 meses")) {
@@ -406,7 +406,7 @@ public class StadisticsController extends BaseController implements Initializabl
             selectedType = vehicleType;
             List<Vehicle> filtered = new ArrayList<>();
             for (Vehicle v : listVehicles) {
-                if (v.getModelo().equals(vehicleType)) {
+                if (v.getModel().equals(vehicleType)) {
                     filtered.add(v);
                 }
             }

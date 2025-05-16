@@ -25,8 +25,7 @@ import javafx.stage.Stage;
  */
 public class VehicleController extends BaseController implements Initializable {
 
-    VehicleService vehiculos = new VehicleService();
-    //ActionVehicleController add = new ActionVehicleController();
+    VehicleService vehicles = new VehicleService();
     
     @FXML private TableView<Vehicle> vehicleTable;
     @FXML private TableColumn idColumn;
@@ -42,8 +41,8 @@ public class VehicleController extends BaseController implements Initializable {
     }
     
     public void anadir(Vehicle vehicle){
-        vehiculos.save(vehicle);
-        Refresh(vehicleTable, vehiculos.findAll());
+        vehicles.save(vehicle);
+        Refresh(vehicleTable, vehicles.findAll());
     }
     
      /**
@@ -59,7 +58,7 @@ public class VehicleController extends BaseController implements Initializable {
         propertyColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("modelo"));
         itvColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, LocalDate>("itv"));
         
-        for(Vehicle vehicle:vehiculos.findAll()){
+        for(Vehicle vehicle:vehicles.findAll()){
             vehicleTable.getItems().add(vehicle);
         }
         

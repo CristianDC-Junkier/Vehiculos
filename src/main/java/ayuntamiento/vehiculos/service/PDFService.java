@@ -243,11 +243,11 @@ public class PDFService {
         //En descripción se pueden poner diferentes espacios dependiendo de la necesidadc
         firstPageVehicles.forEach(v -> {
 
-            canvas.showText(v.getMatricula());
+            canvas.showText(v.getNameplate());
             canvas.moveText(66f, 0);
-            canvas.showText(v.getMarca());
+            canvas.showText(v.getBrand());
             canvas.moveText(56f, 0);
-            canvas.showText(v.getModelo());
+            canvas.showText(v.getModel());
             canvas.moveText(50f, 0);
             canvas.showText(getWarning(v.getItvDate(), v.getItvDate()));
             canvas.moveText(168f, 0);
@@ -276,11 +276,11 @@ public class PDFService {
         //En descripción se pueden poner diferentes espacios dependiendo de la necesidadc
         pageVehicles.forEach(v -> {
 
-            canvas.showText(v.getMatricula());
+            canvas.showText(v.getNameplate());
             canvas.moveText(66f, 0);
-            canvas.showText(v.getMarca());
+            canvas.showText(v.getBrand());
             canvas.moveText(56f, 0);
-            canvas.showText(v.getModelo());
+            canvas.showText(v.getModel());
             canvas.moveText(50f, 0);
             canvas.showText(getWarning(v.getItvDate(), v.getItvDate()));
             canvas.moveText(168f, 0);

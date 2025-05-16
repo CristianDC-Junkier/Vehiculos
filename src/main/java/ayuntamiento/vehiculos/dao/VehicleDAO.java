@@ -25,15 +25,17 @@ public class VehicleDAO implements IDao<Vehicle>{
       
     @Override
     public Vehicle save(Vehicle vehiculo) {
-        String sql = "INSERT INTO vehiculos (matricula, marca, modelo, itv) VALUES(?, ?, ?, ?)";
+        String sql = "INSERT INTO vehiculos (nameplate, brand, model, type, itv, insurance) VALUES(?, ?, ?, ?, ?, ?)";
         
         try (Connection conn = SQLiteDataBase.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            stmt.setString(1, vehiculo.getMatricula());
-            stmt.setString(2, vehiculo.getMarca());
-            stmt.setString(3, vehiculo.getModelo());
-            stmt.setString(4, vehiculo.getItv());
+            stmt.setString(1, vehiculo.getNameplate());
+            stmt.setString(2, vehiculo.getBrand());
+            stmt.setString(3, vehiculo.getModel());
+            stmt.setString(4, vehiculo.getType());
+            stmt.setString(5, vehiculo.getItv());
+            stmt.setString(6, vehiculo.getInsurance());
             int affectedRows = stmt.executeUpdate();
 
             if (affectedRows == 0) {
@@ -56,14 +58,17 @@ public class VehicleDAO implements IDao<Vehicle>{
 
     @Override
     public Vehicle modify(Vehicle vehiculo) {
-        String sql = "UPDATE vehiculos SET matricula = ?, marca = ?, modelo = ? WHERE id = ?";
+        String sql = "UPDATE vehiculos SET nameplate = ?, brand = ?, model = ?, type = ?, itv = ?, insurance = ? WHERE id = ?";
         try( Connection conn = SQLiteDataBase.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)){
             
-            stmt.setString(1, vehiculo.getMatricula());
-            stmt.setString(2, vehiculo.getMarca());
-            stmt.setString(3, vehiculo.getModelo());
-            stmt.setLong(4, vehiculo.getId());
+            stmt.setString(1, vehiculo.getNameplate());
+            stmt.setString(2, vehiculo.getBrand());
+            stmt.setString(3, vehiculo.getModel());
+            stmt.setString(4, vehiculo.getType());
+            stmt.setString(5, vehiculo.getItv());
+            stmt.setString(6, vehiculo.getInsurance());
+            stmt.setLong(7, vehiculo.getId());
             
             int affectedRows = stmt.executeUpdate();
             if(affectedRows == 0){
@@ -101,10 +106,12 @@ public class VehicleDAO implements IDao<Vehicle>{
             stmt.setLong(1, id);
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
-                Vehicle v = new Vehicle(rs.getString("matricula"),
-                                        rs.getString("marca"),
-                                        rs.getString("modelo"),
-                                        rs.getString("itv"));
+                Vehicle v = new Vehicle(rs.getString("nameplate"),
+                                        rs.getString("brand"),
+                                        rs.getString("model"),
+                                        rs.getString("type"),
+                                        rs.getString("itv"),
+                                        rs.getString("insurance"));
                 v.setId(rs.getLong("id"));
                 return Optional.of(v);
             }
@@ -126,10 +133,12 @@ public class VehicleDAO implements IDao<Vehicle>{
             while (rs.next()) {
                 Vehicle v = new Vehicle();
                 v.setId(rs.getInt("id"));
-                v.setMatricula(rs.getString("matricula"));
-                v.setMarca(rs.getString("marca"));
-                v.setModelo(rs.getString("modelo"));
+                v.setNameplate(rs.getString("nameplate"));
+                v.setBrand(rs.getString("brand"));
+                v.setModel(rs.getString("model"));
+                v.setType("type");
                 v.setItv(rs.getString("itv"));
+                v.setInsurance("insurance");
                 lista.add(v);
             }
         }catch(SQLException s){

@@ -52,7 +52,7 @@ public class ActionVehicleController implements Initializable {
     public static void showAddVehicle(Stage parent) {
         try {
             // Cargar el FXML de la accion correspondiente
-            FXMLLoader loader = new FXMLLoader(ErrorController.class.getResource("/ayuntamiento/vehiculos/view/addvehicle.fxml"));
+            FXMLLoader loader = new FXMLLoader(ErrorController.class.getResource("/ayuntamiento/vehiculos/view/actionvehicle.fxml"));
             AnchorPane page = loader.load();
 
             ActionVehicleController avController = loader.getController();
@@ -74,10 +74,10 @@ public class ActionVehicleController implements Initializable {
     
     public void extractVehicle(){
         result = new Vehicle();
-        result.setMatricula(numplateTF.getText());
+        result.setNameplate(numplateTF.getText());
         result.setItv(itvTF.getText());
-        result.setMarca(brandTF.getText());
-        result.setModelo(modelTF.getText());
+        result.setBrand(brandTF.getText());
+        result.setModel(modelTF.getText());
         
         exit();
     }

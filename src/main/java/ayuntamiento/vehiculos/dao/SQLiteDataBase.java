@@ -43,10 +43,12 @@ public class SQLiteDataBase {
             String sql = """
                 CREATE TABLE IF NOT EXISTS vehiculos (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    matricula TEXT NOT NULL UNIQUE,
-                    marca TEXT NOT NULL,
-                    modelo TEXT NOT NULL,
-                    itv TEXT NOT NULL
+                    nameplate TEXT NOT NULL UNIQUE,
+                    brand TEXT NOT NULL,
+                    model TEXT NOT NULL,
+                    type TEXT NOT NULL,
+                    itv TEXT NOT NULL,
+                    insurance TEXT NOT NULL
                 );
             """;
             stmt.execute(sql);

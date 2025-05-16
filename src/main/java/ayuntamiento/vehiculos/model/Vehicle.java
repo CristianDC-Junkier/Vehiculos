@@ -8,12 +8,12 @@ import java.time.format.DateTimeFormatter;
 public class Vehicle {
 
     private long id;
-    private String matricula;
-    private String marca;
-    private String modelo;
+    private String nameplate;
+    private String brand;
+    private String model;
     private String type;
     private LocalDate itv;
-    private LocalDate seguro;
+    private LocalDate insurance;
 
     private static final String ITV_DATE_FORMAT = PropertiesUtil.getProperty("ITV_DATE_FORMAT");
     private static final DateTimeFormatter formatter_ITV = DateTimeFormatter.ofPattern(ITV_DATE_FORMAT);
@@ -24,89 +24,49 @@ public class Vehicle {
     public Vehicle() {
     }
 
-    public Vehicle(String matricula, String marca, String modelo, String itvString) {
-        this.matricula = matricula;
-        this.marca = marca;
-        this.modelo = modelo;
-        this.itv = parseITV(itvString);
-        this.type = modelo;
-        this.seguro = parseSeguro("01/"+itvString);
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public void setType(String type) {
+    public Vehicle(String nameplate, String brand, String model, String type, String itvString, String insuranceString) {
+        this.nameplate = nameplate;
+        this.brand = brand;
+        this.model = model;
         this.type = type;
-    }
-
-    public long getId() {
-        return id;
-    }
-
-    public void setId(long id) {
-        this.id = id;
-    }
-
-    public String getMatricula() {
-        return matricula;
-    }
-
-    public void setMatricula(String matricula) {
-        this.matricula = matricula;
-    }
-
-    public String getMarca() {
-        return marca;
-    }
-
-    public void setMarca(String marca) {
-        this.marca = marca;
-    }
-
-    public String getModelo() {
-        return modelo;
-    }
-
-    public void setModelo(String modelo) {
-        this.modelo = modelo;
-    }
-
-    public LocalDate getItvDate() {
-        return itv;
-    }
-
-    public void setItvDate(LocalDate itv) {
-        this.itv = itv;
-    }
-
-    public String getItv() {
-        return itv.format(formatter_ITV);
-    }
-
-    public void setItv(String itvString) {
         this.itv = parseITV(itvString);
-    }
-    
-    public LocalDate getSeguroDate() {
-        return seguro;
-    }
-    
-    public String getSeguro() {
-        return seguro.format(formatter_INSURANCE);
-    }
-    
-    public void setSeguro(String dateString) {
-        this.seguro = parseSeguro(dateString);
+        this.insurance = parseInsurance(insuranceString);
     }
 
+    public String getType() { return type; }
+    public void setType(String type) { this.type = type; }
+
+    public long getId() { return id; }
+    public void setId(long id) { this.id = id; }
+
+    public String getNameplate() { return nameplate; }
+    public void setNameplate(String nameplate) { this.nameplate = nameplate; }
+
+    public String getBrand() { return brand; }
+    public void setBrand(String brand) { this.brand = brand; }
+
+    public String getModel() { return model; }
+    public void setModel(String model) { this.model = model; }
+
+    public LocalDate getItvDate() { return itv; }
+    public void setItvDate(LocalDate itv) { this.itv = itv; }
+
+    public String getItv() { return itv.format(formatter_ITV); }
+    public void setItv(String itvString) { this.itv = parseITV(itvString); }
+    
+    public LocalDate getInsuranceDate() { return this.insurance; }
+    public void setInsuranceDate(LocalDate insurance) { this.insurance = insurance; }
+    
+    public String getInsurance() { return insurance.format(formatter_INSURANCE); }
+    public void setInsurance(String dateString) { this.insurance = parseInsurance(dateString); }
+
+    
     private LocalDate parseITV(String itvString) {
         YearMonth ym = YearMonth.parse(itvString, formatter_ITV);
         return ym.atEndOfMonth();
     }
 
-    private LocalDate parseSeguro(String dateString) {
+    private LocalDate parseInsurance(String dateString) {
         if (dateString == null || dateString.isBlank()) {
             return null;
         }

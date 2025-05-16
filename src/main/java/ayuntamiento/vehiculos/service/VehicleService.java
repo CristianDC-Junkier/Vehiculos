@@ -18,7 +18,7 @@ public class VehicleService {
         vehicleDAO = new VehicleDAO();
         vehicleList = vehicleDAO.findAll();
         
-
+/*
         vehicleList.add(new Vehicle("1234ABC", "Peugeot", "Alquilado", "09/2040"));
         vehicleList.add(new Vehicle("4567ABC", "Peugeot", "Prestado", "10/2025"));
         vehicleList.add(new Vehicle("7899ABC", "Peugeot", "Propio", "08/2026"));
@@ -58,30 +58,30 @@ public class VehicleService {
         vehicleList.add(new Vehicle("4567ABC", "Peugeot", "Prestado", "10/2025"));
         vehicleList.add(new Vehicle("7899ABC", "Peugeot", "Propio", "08/2026"));
         vehicleList.add(new Vehicle("9999ABC", "Citroen", "Propio", "10/2027"));
-        vehicleList.add(new Vehicle("0000ABC", "Seat", "Alquilado", "03/2026"));
+        vehicleList.add(new Vehicle("0000ABC", "Seat", "Alquilado", "03/2026"));*/
     }
 
-    public Vehicle save(Vehicle vehiculo) {
+    public Vehicle save(Vehicle vehicule) {
         // Verifica si el usuario ya está en la lista antes de guardarlo
         boolean vehicleExists = vehicleList.stream()
-                .anyMatch(vehicle -> vehicle.getId() == vehiculo.getId());  // Comparación con "=="
+                .anyMatch(vehicle -> vehicle.getId() == vehicule.getId());  // Comparación con "=="
         if (vehicleExists) {
             // El vehiculo ya existe en la lista, puedes decidir qué hacer aquí (por ejemplo, devolver un mensaje o actualizar el usuario)
             return null; // O puedes lanzar una excepción si prefieres que sea un error
         }
         // Si no existe, lo agrega a la lista y luego guarda en la base de datos
-        vehicleList.add(vehiculo);
-        vehicleDAO.save(vehiculo);
-        return vehiculo;
+        vehicleList.add(vehicule);
+        vehicleDAO.save(vehicule);
+        return vehicule;
     }
 
-    public Vehicle modify(Vehicle vehiculo) {
-        vehicleDAO.modify(vehiculo);  // Modifica el vehiculo en la base de datos
-        return vehiculo;
+    public Vehicle modify(Vehicle vehicule) {
+        vehicleDAO.modify(vehicule);  // Modifica el vehiculo en la base de datos
+        return vehicule;
     }
 
-    public boolean delete(Vehicle entity) {
-        boolean deleted = vehicleDAO.delete(entity);  // Elimina el vehiculo
+    public boolean delete(Vehicle vehicule) {
+        boolean deleted = vehicleDAO.delete(vehicule);  // Elimina el vehiculo
         if (deleted) {
         }
         return deleted;
@@ -103,7 +103,7 @@ public class VehicleService {
         return vehicleList.stream()
                 .filter(v -> {
                     LocalDate itvDate = v.getItvDate();
-                    LocalDate seguroDate = v.getSeguroDate(); // Asegúrate de tener este método en Vehicle
+                    LocalDate seguroDate = v.getInsuranceDate(); // Asegúrate de tener este método en Vehicle
 
                     boolean itvWarning = itvDate != null && ChronoUnit.DAYS.between(today, itvDate) <= 186;
                     boolean seguroWarning = seguroDate != null && ChronoUnit.DAYS.between(today, seguroDate) <= 186;

@@ -250,18 +250,18 @@ public class PDFService {
             canvas.beginText();
 
             canvas.moveText(columnX[0], y);
-            canvas.showText(v.getMatricula());
+            canvas.showText(v.getNameplate());
 
             canvas.moveText(columnX[1] - columnX[0], 0);
-            canvas.showText(v.getMarca());
+            canvas.showText(v.getBrand());
 
             canvas.moveText(columnX[2] - columnX[1], 0);
-            canvas.showText(v.getModelo());
+            canvas.showText(v.getModel());
 
             canvas.moveText(columnX[3] - columnX[2], 0);
             canvas.showText(v.getType());
 
-            wType = getWarningType(v.getItvDate(), v.getSeguroDate());
+            wType = getWarningType(v.getItvDate(), v.getInsuranceDate());
             canvas.moveText(columnX[4] - columnX[3], 0);
             canvas.showText(getWarning(wType));
 
@@ -277,7 +277,7 @@ public class PDFService {
                 canvas.setFillColor(ColorConstants.BLACK);
             }
             canvas.moveText(columnX[6] - columnX[5], 0);
-            canvas.showText(v.getSeguro());
+            canvas.showText(v.getInsurance());
 
             canvas.endText();
             canvas.setFillColor(ColorConstants.BLACK);
@@ -300,22 +300,22 @@ public class PDFService {
             80f, 145f, 210f, 270f, 335f, 420f, 480f
         };
 
-        for (Vehicle v : pageVehicles) {
+        for (Vehicle v : firstPageVehicles) {
             canvas.beginText();
 
             canvas.moveText(columnX[0], y);
-            canvas.showText(v.getMatricula());
+            canvas.showText(v.getNameplate());
 
             canvas.moveText(columnX[1] - columnX[0], 0);
-            canvas.showText(v.getMarca());
+            canvas.showText(v.getBrand());
 
             canvas.moveText(columnX[2] - columnX[1], 0);
-            canvas.showText(v.getModelo());
+            canvas.showText(v.getModel());
 
             canvas.moveText(columnX[3] - columnX[2], 0);
             canvas.showText(v.getType());
 
-            wType = getWarningType(v.getItvDate(), v.getSeguroDate());
+            wType = getWarningType(v.getItvDate(), v.getInsuranceDate());
             canvas.moveText(columnX[4] - columnX[3], 0);
             canvas.showText(getWarning(wType));
 
@@ -331,7 +331,7 @@ public class PDFService {
                 canvas.setFillColor(ColorConstants.BLACK);
             }
             canvas.moveText(columnX[6] - columnX[5], 0);
-            canvas.showText(v.getSeguro());
+            canvas.showText(v.getInsurance());
 
             canvas.endText();
             canvas.setFillColor(ColorConstants.BLACK);

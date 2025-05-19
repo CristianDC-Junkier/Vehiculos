@@ -140,9 +140,7 @@ public class UserController extends BaseController implements Initializable {
         modUserPassTF.setText("");
         modUserAdminCheck.setSelected(false);
         
-        delUserNameTF.setText("");
-        
-        resetStyle();
+        delUserNameTF.setText(""); 
     }
     
     private void resetStyle(){

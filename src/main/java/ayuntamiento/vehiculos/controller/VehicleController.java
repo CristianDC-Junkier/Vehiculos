@@ -11,13 +11,14 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.control.Label;
+import javafx.scene.Node;
+import javafx.scene.control.Button;
+import javafx.stage.Stage;
 
 import ayuntamiento.vehiculos.service.VehicleService;
 import ayuntamiento.vehiculos.model.Vehicle;
 import ayuntamiento.vehiculos.model.Vehicle.VehicleStatus;
-import javafx.scene.Node;
-import javafx.scene.control.Button;
-import javafx.stage.Stage;
+
 
 
 /**
@@ -43,11 +44,15 @@ public class VehicleController extends BaseController implements Initializable {
     
     public void showActionDialog(String mode){
         ActionVehicleController.setMode(mode);
-        ActionVehicleController.setSelected(vehicleTable.getSelectionModel().getSelectedItem());
-        ActionVehicleController.showActionVehicle((Stage) father.getScene().getWindow());
+        if(mode == "Mod" && vehicleTable.getSelectionModel().getSelectedItem() == null){
+            error("Debe seleccionar un vehiculo de la tabla");
+        } else {
+            ActionVehicleController.setSelected(vehicleTable.getSelectionModel().getSelectedItem());
+            ActionVehicleController.showActionVehicle((Stage) father.getScene().getWindow());
         
-        if (mode == "Add") anadir(ActionVehicleController.getResult());
-        else if(mode == "Mod") modificar(ActionVehicleController.getResult());
+            if (mode == "Add") anadir(ActionVehicleController.getResult());
+            else if(mode == "Mod") modificar(ActionVehicleController.getResult());
+        }
     }
     
     public void anadir(Vehicle vehicle){
@@ -61,8 +66,13 @@ public class VehicleController extends BaseController implements Initializable {
     }
     
     public void eliminar(){
-        vehicles.delete(vehicleTable.getSelectionModel().getSelectedItem());
-        Refresh(vehicleTable, vehicles.findAll());
+        if (vehicleTable.getSelectionModel().getSelectedItem() == null){
+            error("Debe seleccionar un vehiculo de la tabla");
+        } else {
+            vehicles.delete(vehicleTable.getSelectionModel().getSelectedItem());
+            Refresh(vehicleTable, vehicles.findAll());
+        }
+        
     }
     
      /**

@@ -11,9 +11,15 @@ public class Vehicle {
     private String nameplate;
     private String brand;
     private String model;
-    private String type;
+    private VehicleStatus type;
     private LocalDate itv;
     private LocalDate insurance;
+    
+    public enum VehicleStatus {
+        Propio,
+        Alquilado,
+        Prestado
+    }
 
     private static final String ITV_DATE_FORMAT = PropertiesUtil.getProperty("ITV_DATE_FORMAT");
     private static final DateTimeFormatter formatter_ITV = DateTimeFormatter.ofPattern(ITV_DATE_FORMAT);
@@ -24,17 +30,17 @@ public class Vehicle {
     public Vehicle() {
     }
 
-    public Vehicle(String nameplate, String brand, String model, String type, String itvString, String insuranceString) {
+    public Vehicle(String nameplate, String brand, String model, int type, String itvString, String insuranceString) {
         this.nameplate = nameplate;
         this.brand = brand;
         this.model = model;
-        this.type = type;
+        this.type = VehicleStatus.values()[type];
         this.itv = parseITV(itvString);
         this.insurance = parseInsurance(insuranceString);
     }
 
-    public String getType() { return type; }
-    public void setType(String type) { this.type = type; }
+    public VehicleStatus getType() { return type; }
+    public void setType(int type) { this.type = VehicleStatus.values()[type]; }
 
     public long getId() { return id; }
     public void setId(long id) { this.id = id; }

@@ -34,7 +34,7 @@ public class NotificationService {
             notificationsList.add(new Notification(vehicle.getNameplate(), 
                     vehicle.getBrand(),
                     vehicle.getModel(),
-                    vehicle.getType(), warning));
+                    vehicle.getType().ordinal(), warning));
 
         }
     }

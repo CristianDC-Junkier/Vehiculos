@@ -75,9 +75,9 @@ public class VehicleService {
         return vehicleList;  // Devuelve la lista de vehiculos
     }
 
-    public List<Vehicle> findByType(String type) {
+    public List<Vehicle> findByType(int type) {
         return vehicleList.stream()
-                .filter(v -> v.getType().equalsIgnoreCase(type))
+                .filter(v -> v.getType().ordinal() == type)
                 .collect(Collectors.toList());
     }
 

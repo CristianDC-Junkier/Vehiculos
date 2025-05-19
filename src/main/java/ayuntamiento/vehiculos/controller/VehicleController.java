@@ -14,6 +14,7 @@ import javafx.scene.control.Label;
 
 import ayuntamiento.vehiculos.service.VehicleService;
 import ayuntamiento.vehiculos.model.Vehicle;
+import ayuntamiento.vehiculos.model.Vehicle.VehicleStatus;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
@@ -75,7 +76,7 @@ public class VehicleController extends BaseController implements Initializable {
         numplateColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("nameplate"));
         brandColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("brand"));
         modelColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("model"));
-        typeColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("type"));
+        typeColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, VehicleStatus>("type"));
         itvColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, LocalDate>("itv"));
         insuranceColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, LocalDate>("insurance"));
         

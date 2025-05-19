@@ -81,7 +81,7 @@ public class NotificationController extends BaseController implements Initializa
             Refresh(notificationTable, notifications);
         } else {
             List<Notification> filtered = notifications.stream()
-                    .filter(n -> n.getType().toLowerCase().equals(selectedType.toLowerCase()))
+                    .filter(n -> n.getType().toString().toLowerCase().equals(selectedType.toLowerCase()))
                     .collect(Collectors.toList());
 
             Refresh(notificationTable, filtered);

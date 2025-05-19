@@ -24,13 +24,13 @@
             <children>
                 <ImageView fitHeight="100.0" fitWidth="178.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true" HBox.hgrow="NEVER">
                     <image>
-                        <Image url="@../icons/logo-ayunt.png" />
+                        <Image url="@../icons/global_logo-ayunt.png" />
                     </image>
                 </ImageView>
                 <Pane HBox.hgrow="ALWAYS" />
                 <ImageView fitHeight="30.0" fitWidth="160.0" onMouseClicked="#backpanel" pickOnBounds="true" preserveRatio="true" styleClass="glow" HBox.hgrow="NEVER">
                     <image>
-                        <Image url="@../icons/return.png" />
+                        <Image url="@../icons/global_return.png" />
                     </image>
                     <cursor>
                         <Cursor fx:constant="HAND" />
@@ -80,7 +80,7 @@
                 </Label>
                 <ImageView fitHeight="20.0" fitWidth="200.0" onMouseClicked="#exit" pickOnBounds="true" preserveRatio="true" styleClass="glow">
                     <image>
-                        <Image url="@../icons/unlog.png" />
+                        <Image url="@../icons/global_unlog.png" />
                     </image>
                     <cursor>
                         <Cursor fx:constant="HAND" />
@@ -142,7 +142,7 @@
                                   <children>
                                       <ImageView fitHeight="31.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                           <image>
-                                              <Image url="@../icons/user.png" />
+                                              <Image url="@../icons/login_user.png" />
                                           </image>
                                           <HBox.margin>
                                               <Insets right="18.0" />
@@ -167,7 +167,7 @@
                                   <children>
                                           <ImageView fitHeight="31.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                               <image>
-                                                  <Image url="@../icons/lock.png" />
+                                                  <Image url="@../icons/login_lock.png" />
                                               </image>
                                  <HBox.margin>
                                     <Insets right="18.0" />

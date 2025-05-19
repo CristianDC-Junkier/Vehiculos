@@ -59,6 +59,11 @@ public class VehicleController extends BaseController implements Initializable {
         Refresh(vehicleTable, vehicles.findAll());
     }
     
+    public void eliminar(){
+        vehicles.delete(vehicleTable.getSelectionModel().getSelectedItem());
+        Refresh(vehicleTable, vehicles.findAll());
+    }
+    
      /**
      * Initializes the controller class.
      */

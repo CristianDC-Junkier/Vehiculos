@@ -18,7 +18,7 @@ public class VehicleService {
         vehicleDAO = new VehicleDAO();
         vehicleList = vehicleDAO.findAll();
 
-        vehicleList.add(new Vehicle("1234ABC", "Peugeot", "308", "Propio", "09/2026", "06/09/2030"));
+        /*vehicleList.add(new Vehicle("1234ABC", "Peugeot", "308", "Propio", "09/2026", "06/09/2030"));
         vehicleList.add(new Vehicle("5678DEF", "Ford", "Focus", "Alquilado", "03/2025", "15/08/2027"));
         vehicleList.add(new Vehicle("9012GHI", "Toyota", "Corolla", "Prestado", "11/2024", "01/01/2026"));
         vehicleList.add(new Vehicle("3456JKL", "Renault", "Clio", "Propio", "07/2025", "20/11/2028"));
@@ -27,14 +27,14 @@ public class VehicleService {
         vehicleList.add(new Vehicle("3344STU", "Citroën", "C3", "Propio", "08/2027", "12/12/2031"));
         vehicleList.add(new Vehicle("5566VWX", "Hyundai", "i30", "Prestado", "04/2025", "03/07/2026"));
         vehicleList.add(new Vehicle("7788YZA", "Kia", "Ceed", "Alquilado", "06/2024", "09/09/2025"));
-        vehicleList.add(new Vehicle("9900BCD", "Nissan", "Micra", "Propio", "10/2026", "11/11/2029"));
+        vehicleList.add(new Vehicle("9900BCD", "Nissan", "Micra", "Propio", "10/2026", "11/11/2029"));*/
 
     }
 
     public Vehicle save(Vehicle vehicule) {
-        // Verifica si el usuario ya está en la lista antes de guardarlo
+        // Verifica si el vehiculo ya está en la lista antes de guardarlo
         boolean vehicleExists = vehicleList.stream()
-                .anyMatch(vehicle -> vehicle.getId() == vehicule.getId());  // Comparación con "=="
+                .anyMatch(vehicle -> vehicle.getNameplate() == vehicule.getNameplate());  // Comparación con "=="
         if (vehicleExists) {
             // El vehiculo ya existe en la lista, puedes decidir qué hacer aquí (por ejemplo, devolver un mensaje o actualizar el usuario)
             return null; // O puedes lanzar una excepción si prefieres que sea un error
@@ -46,13 +46,27 @@ public class VehicleService {
     }
 
     public Vehicle modify(Vehicle vehicule) {
+        // Verifica si el vehiculo ya está en la lista antes de guardarlo
+        boolean vehicleExists = vehicleList.stream()
+                .anyMatch(vehicle -> vehicle.getNameplate() == vehicule.getNameplate());  // Comparación con "=="
+        if (vehicleExists) {
+            // El vehiculo ya existe en la lista, puedes decidir qué hacer aquí (por ejemplo, devolver un mensaje o actualizar el usuario)
+            return null; // O puedes lanzar una excepción si prefieres que sea un error
+        }
+        // Si no existe, lo agrega a la lista y luego guarda en la base de datos
         vehicleDAO.modify(vehicule);  // Modifica el vehiculo en la base de datos
+        for (int i = 0; i < vehicleList.size(); i++) {
+            if (vehicleList.get(i).getId() == vehicule.getId()) {
+                vehicleList.set(i, vehicule);
+            }
+        }
         return vehicule;
     }
 
     public boolean delete(Vehicle vehicule) {
         boolean deleted = vehicleDAO.delete(vehicule);  // Elimina el vehiculo
         if (deleted) {
+            vehicleList.remove(vehicule);
         }
         return deleted;
     }

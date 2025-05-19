@@ -25,7 +25,7 @@ import ayuntamiento.vehiculos.model.User;
  */
 public class UserController extends BaseController implements Initializable {
 
-    UserService usuarios = new UserService();
+    UserService users = new UserService();
     
     @FXML private TableView<User> userTable;
     @FXML private TableColumn idColumn;
@@ -51,8 +51,8 @@ public class UserController extends BaseController implements Initializable {
         u.setContraseña(addUserPassTF.getText());
         if(addUserAdminCheck.isSelected()) u.setTipo(1); else u.setTipo(0);
         
-        usuarios.save(u);
-        Refresh(userTable, usuarios.findAll());
+        users.save(u);
+        Refresh(userTable, users.findAll());
         reset();
     }
     
@@ -65,18 +65,18 @@ public class UserController extends BaseController implements Initializable {
             if(modUserAdminCheck.isSelected()) u.setTipo(1); else u.setTipo(0);
             u.setId(userTable.getSelectionModel().getSelectedItem().getId());
             
-            usuarios.modify(u);
+            users.modify(u);
                         
         }
-        Refresh(userTable, usuarios.findAll());
+        Refresh(userTable, users.findAll());
         reset();
     }
     @FXML
     private void delete(){
         if(userTable.getSelectionModel().getSelectedItem().getId() != 1){
-            usuarios.delete(userTable.getSelectionModel().getSelectedItem());
+            users.delete(userTable.getSelectionModel().getSelectedItem());
         }
-        Refresh(userTable, usuarios.findAll());
+        Refresh(userTable, users.findAll());
         reset();
     }
     
@@ -124,7 +124,7 @@ public class UserController extends BaseController implements Initializable {
         userColumn.setCellValueFactory(new PropertyValueFactory<User, String>("username"));
         
         
-        for(User user:usuarios.findAll()){
+        for(User user:users.findAll()){
             userTable.getItems().add(user);
         }
         

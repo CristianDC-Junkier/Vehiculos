@@ -29,8 +29,9 @@ public abstract class BaseController {
 
     public void showUserOption() {
         if (UserService.getUsuarioLog().getType().ordinal() == 1) {
-            users.setVisible(true);
-            users.setFocusTraversable(true);
+            users.setText("Administración de Usuarios");
+        } else {
+            users.setText("Mi perfil");
         }
     }
 
@@ -42,7 +43,11 @@ public abstract class BaseController {
 
     @FXML
     private void userspanel() throws IOException {
-        App.setRoot("user", "Usuarios");
+        if (UserService.getUsuarioLog().getType().ordinal() == 1) {
+            App.setRoot("user", "Usuarios");
+        } else {
+            App.setRoot("profile", "Mi Perfil");
+        }
     }
 
     @FXML

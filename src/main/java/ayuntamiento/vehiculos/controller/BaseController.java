@@ -28,7 +28,7 @@ public abstract class BaseController {
     }
 
     public void showUserOption() {
-        if (UserService.getUsuarioLog().getTipo().ordinal() == 1) {
+        if (UserService.getUsuarioLog().getType().ordinal() == 1) {
             users.setVisible(true);
             users.setFocusTraversable(true);
         }

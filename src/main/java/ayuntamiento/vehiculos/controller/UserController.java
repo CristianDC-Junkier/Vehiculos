@@ -31,7 +31,6 @@ public class UserController extends BaseController implements Initializable {
     @FXML private TableColumn idColumn;
     @FXML private TableColumn typeColumn;
     @FXML private TableColumn userColumn;
-    @FXML private TableColumn passwordColumn;
     
     @FXML private TextField addUserNameTF;
     @FXML private TextField addUserPassTF;
@@ -45,9 +44,10 @@ public class UserController extends BaseController implements Initializable {
     @FXML private TextField delUserNameTF;
     @FXML private Button delButton;
     
-    public void anadir(){
+    @FXML
+    private void add(){
         User u = new User();
-        u.setUsuario(addUserNameTF.getText());
+        u.setUsername(addUserNameTF.getText());
         u.setContraseña(addUserPassTF.getText());
         if(addUserAdminCheck.isSelected()) u.setTipo(1); else u.setTipo(0);
         
@@ -56,10 +56,11 @@ public class UserController extends BaseController implements Initializable {
         reset();
     }
     
-    public void modificar(){
+    @FXML
+    private void modify(){
         if(userTable.getSelectionModel().getSelectedItem().getId() != 1){
             User u = new User();
-            u.setUsuario(modUserNameTF.getText());
+            u.setUsername(modUserNameTF.getText());
             u.setContraseña(modUserPassTF.getText());
             if(modUserAdminCheck.isSelected()) u.setTipo(1); else u.setTipo(0);
             u.setId(userTable.getSelectionModel().getSelectedItem().getId());
@@ -70,8 +71,8 @@ public class UserController extends BaseController implements Initializable {
         Refresh(userTable, usuarios.findAll());
         reset();
     }
-    
-    public void eliminar(){
+    @FXML
+    private void delete(){
         if(userTable.getSelectionModel().getSelectedItem().getId() != 1){
             usuarios.delete(userTable.getSelectionModel().getSelectedItem());
         }
@@ -79,7 +80,8 @@ public class UserController extends BaseController implements Initializable {
         reset();
     }
     
-    public void selected(){
+    @FXML
+    private void selected(){
         if(userTable.getSelectionModel().getSelectedItem().getId() == 1){
             modUserNameTF.setDisable(true);
             modUserPassTF.setDisable(true);
@@ -95,13 +97,13 @@ public class UserController extends BaseController implements Initializable {
             delButton.setDisable(false);
         }
         
-        modUserNameTF.setText(userTable.getSelectionModel().getSelectedItem().getUsuario());
-        modUserPassTF.setText(userTable.getSelectionModel().getSelectedItem().getContrasena());
-        if(userTable.getSelectionModel().getSelectedItem().getTipo().ordinal() == 0) modUserAdminCheck.setSelected(false); else modUserAdminCheck.setSelected(true);
-        delUserNameTF.setText(userTable.getSelectionModel().getSelectedItem().getUsuario());
+        modUserNameTF.setText(userTable.getSelectionModel().getSelectedItem().getUsername());
+        modUserPassTF.setText(userTable.getSelectionModel().getSelectedItem().getPassword());
+        if(userTable.getSelectionModel().getSelectedItem().getType().ordinal() == 0) modUserAdminCheck.setSelected(false); else modUserAdminCheck.setSelected(true);
+        delUserNameTF.setText(userTable.getSelectionModel().getSelectedItem().getUsername());
     }
     
-    void reset(){
+    private void reset(){
         addUserNameTF.setText("");
         addUserPassTF.setText("");
         addUserAdminCheck.setSelected(false);
@@ -113,17 +115,13 @@ public class UserController extends BaseController implements Initializable {
         delUserNameTF.setText("");
     }
     
-    /**
-     * Initializes the controller class.
-     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();
         
         idColumn.setCellValueFactory(new PropertyValueFactory<User, Long>("id"));
-        typeColumn.setCellValueFactory(new PropertyValueFactory<User, User.TipoUsuario>("tipo"));
-        userColumn.setCellValueFactory(new PropertyValueFactory<User, String>("usuario"));
-        passwordColumn.setCellValueFactory(new PropertyValueFactory<User, String>("contrasena"));
+        typeColumn.setCellValueFactory(new PropertyValueFactory<User, User.UserType>("type"));
+        userColumn.setCellValueFactory(new PropertyValueFactory<User, String>("username"));
         
         
         for(User user:usuarios.findAll()){

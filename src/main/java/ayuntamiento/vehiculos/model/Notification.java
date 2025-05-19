@@ -15,12 +15,12 @@ public class Notification {
 
     public Notification() {}
 
-    public Notification(String matricula, String marca, String modelo, String tipo, String aviso) {
-        this.numberplate = matricula;
-        this.brand = marca;
-        this.model = modelo;
-        this.type = tipo;
-        this.warning = aviso;
+    public Notification(String numberplate, String brand, String model, String type, String warning) {
+        this.numberplate = numberplate;
+        this.brand = brand;
+        this.model = model;
+        this.type = type;
+        this.warning = warning;
     }
 
     

@@ -120,7 +120,7 @@ public class LoggerUtil {
     public static void log(String mensaje, User user) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(FULLPATH, true))) {
             String timestamp = new SimpleDateFormat(TIME_FORMAT).format(new Date());
-            writer.write("User: " + user.getUsuario() + "with Type: " + user.getTipo().name() + " - "  + timestamp + " - " + mensaje + "\n");
+            writer.write("User: " + user.getUsername() + "with Type: " + user.getType().name() + " - "  + timestamp + " - " + mensaje + "\n");
         } catch (IOException e) {
             System.err.println("Error al escribir en el log: " + e.getMessage());
         }

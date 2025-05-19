@@ -37,12 +37,12 @@ public class UserService {
 
     public User save(User entity) {
         boolean userExists = usersList.stream()
-                .anyMatch(user -> user.getUsuario() == entity.getUsuario());
+                .anyMatch(user -> user.getUsername().equals(entity.getUsername()));
         if (userExists) {
             return null;
         }
         //Hash de contraseña
-        entity.setContraseña(SecurityUtil.hashPassword(entity.getContrasena()));
+        entity.setContraseña(SecurityUtil.hashPassword(entity.getPassword()));
         usersList.add(entity);
         userDAO.save(entity);
         return entity;
@@ -50,12 +50,12 @@ public class UserService {
 
     public User modify(User entity) {
         boolean userExists = usersList.stream()
-                .anyMatch(user -> user.getUsuario() == entity.getUsuario());
+                .anyMatch(user -> user.getUsername().equals(entity.getUsername()));
         if (userExists) {
             return null;
         }
         //Hash de contraseña
-        entity.setContraseña(SecurityUtil.hashPassword(entity.getContrasena()));
+        entity.setContraseña(SecurityUtil.hashPassword(entity.getPassword()));
         userDAO.modify(entity);
         for (int i = 0; i < usersList.size(); i++) {
             if (usersList.get(i).getId() == entity.getId()) {
@@ -76,17 +76,17 @@ public class UserService {
     //REALIZADO
     public User findBycredentials(String usuario, String contrasena) throws LoginException {
         User credential = usersList.stream()
-                .filter(user -> user.getUsuario().equals(usuario))
+                .filter(user -> user.getUsername().equals(usuario))
                 .findFirst()
                 .orElse(null);
         if (credential == null) {
             throw new LoginException("El Nombre de Usuario no ha sido encontrado", 1000);
         } else {
-            if (!SecurityUtil.verifyPassword(contrasena, credential.getContrasena())) {
+            if (!SecurityUtil.verifyPassword(contrasena, credential.getPassword())) {
                 throw new LoginException("La Contraseña no es valida", 2000);
             } else {
                 userLog = credential;
-                if (userLog.getTipo().ordinal() == 0) {
+                if (userLog.getType().ordinal() == 0) {
                     usersList = null;
                 }
                 LoggerUtil.log("Conectado", userLog);
@@ -98,7 +98,7 @@ public class UserService {
 
     public List<User> findByType(int type) {
         return usersList.stream()
-                .filter(u -> u.getTipo().ordinal() == type)
+                .filter(u -> u.getType().ordinal() == type)
                 .collect(Collectors.toList());
     }
 

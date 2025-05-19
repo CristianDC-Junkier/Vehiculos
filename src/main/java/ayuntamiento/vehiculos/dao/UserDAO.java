@@ -26,9 +26,9 @@ public class UserDAO implements IDao<User> {
 
         try (Connection conn = SQLiteDataBase.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            pstmt.setInt(1, entity.getTipo().ordinal());
-            pstmt.setString(2, entity.getUsuario());
-            pstmt.setString(3, entity.getContrasena());
+            pstmt.setInt(1, entity.getType().ordinal());
+            pstmt.setString(2, entity.getUsername());
+            pstmt.setString(3, entity.getPassword());
 
             int affectedRows = pstmt.executeUpdate();
 
@@ -58,9 +58,9 @@ public class UserDAO implements IDao<User> {
 
         try (Connection conn = SQLiteDataBase.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
-            pstmt.setInt(1, entity.getTipo().ordinal());
-            pstmt.setString(2, entity.getUsuario());
-            pstmt.setString(3, entity.getContrasena());
+            pstmt.setInt(1, entity.getType().ordinal());
+            pstmt.setString(2, entity.getUsername());
+            pstmt.setString(3, entity.getPassword());
             pstmt.setLong(4, entity.getId());
 
             int affectedRows = pstmt.executeUpdate();

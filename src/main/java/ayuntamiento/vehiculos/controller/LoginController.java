@@ -96,7 +96,7 @@ public class LoginController extends BaseController implements Initializable {
 
     public void rememberUser(User userlog) {
         if (rememberCheck.isSelected()) {
-            PreferencesUtil.setRemember(userlog.getUsuario());
+            PreferencesUtil.setRemember(userlog.getUsername());
         } else {
             PreferencesUtil.setRemember("");
         }

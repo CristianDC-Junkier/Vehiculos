@@ -7,12 +7,12 @@ package ayuntamiento.vehiculos.model;
 public class User {
 
     private long id;
-    private TipoUsuario tipo;
-    private String usuario;
-    private String contrasena;
+    private UserType type;
+    private String username;
+    private String password;
 
     //Enumerado
-    public enum TipoUsuario {
+    public enum UserType {
         TRABAJADOR,
         ADMINISTRADOR
     }
@@ -22,9 +22,9 @@ public class User {
     }
 
     public User(int tipo, String usuario, String contrasena) {
-        this.tipo = TipoUsuario.values()[tipo];
-        this.usuario = usuario;
-        this.contrasena = contrasena;
+        this.type = UserType.values()[tipo];
+        this.username = usuario;
+        this.password = contrasena;
     }
 
     // Getters y setters
@@ -36,28 +36,28 @@ public class User {
         this.id = id;
     }
 
-    public TipoUsuario getTipo() {
-        return tipo;
+    public UserType getType() {
+        return type;
     }
 
     public void setTipo(int tipo) {
-        this.tipo = TipoUsuario.values()[tipo];
+        this.type = UserType.values()[tipo];
     }
 
-    public String getUsuario() {
-        return usuario;
+    public String getUsername() {
+        return username;
     }
 
-    public void setUsuario(String usuario) {
-        this.usuario = usuario;
+    public void setUsername(String username) {
+        this.username = username;
     }
 
-    public String getContrasena() {
-        return contrasena;
+    public String getPassword() {
+        return password;
     }
 
     public void setContraseña(String contrasena) {
-        this.contrasena = contrasena;
+        this.password = contrasena;
     }
 
 }

@@ -183,7 +183,7 @@
                               <Insets />
                            </HBox.margin>
                         </Label>
-                        <TextField fx:id="addUserNameTF" prefHeight="20.0" prefWidth="180.0" promptText="Nombre">
+                        <TextField fx:id="addUserNameTF" onKeyTyped="#addUserNameTyped" prefHeight="20.0" prefWidth="180.0" promptText="Nombre">
                            <font>
                               <Font name="Trebuchet MS" size="13.0" />
                            </font>
@@ -200,7 +200,7 @@
                               <Font name="Trebuchet MS" size="15.0" />
                            </font>
                         </Label>
-                        <TextField fx:id="addUserPassTF" prefHeight="20.0" prefWidth="180.0" promptText="Contraseña">
+                        <TextField fx:id="addUserPassTF" onKeyTyped="#addUserPassTyped" prefHeight="20.0" prefWidth="180.0" promptText="Contraseña">
                            <font>
                               <Font name="Trebuchet MS" size="13.0" />
                            </font>
@@ -263,7 +263,7 @@
                               <Insets />
                            </HBox.margin>
                         </Label>
-                        <TextField fx:id="modUserNameTF" prefHeight="20.0" prefWidth="180.0" promptText="Nombre">
+                        <TextField fx:id="modUserNameTF" onKeyTyped="#modUserNameTyped" prefHeight="20.0" prefWidth="180.0" promptText="Nombre">
                            <font>
                               <Font name="Trebuchet MS" size="13.0" />
                            </font>
@@ -280,7 +280,7 @@
                               <Font name="Trebuchet MS" size="15.0" />
                            </font>
                         </Label>
-                        <TextField fx:id="modUserPassTF" prefHeight="20.0" prefWidth="180.0" promptText="Contraseña">
+                        <TextField fx:id="modUserPassTF" onKeyTyped="#modUserPassTyped" prefHeight="20.0" prefWidth="180.0" promptText="Contraseña">
                            <font>
                               <Font name="Trebuchet MS" size="13.0" />
                            </font>

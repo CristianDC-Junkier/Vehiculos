@@ -46,38 +46,46 @@ public class UserController extends BaseController implements Initializable {
     
     @FXML
     private void add(){
-        User u = new User();
-        u.setUsername(addUserNameTF.getText());
-        u.setContraseña(addUserPassTF.getText());
-        if(addUserAdminCheck.isSelected()) u.setTipo(1); else u.setTipo(0);
-        
-        users.save(u);
-        Refresh(userTable, users.findAll());
-        reset();
+        if(addUserNameTF.getText().isBlank()){
+            addUserNameTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        }else if(addUserPassTF.getText().isBlank()){
+            addUserPassTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        }else{
+            User u = new User(0, addUserNameTF.getText(), addUserPassTF.getText());
+             if(addUserAdminCheck.isSelected()) u.setTipo(1);
+             users.save(u);
+             Refresh(userTable, users.findAll());
+             reset();
+        }
     }
     
     @FXML
     private void modify(){
-        if(userTable.getSelectionModel().getSelectedItem().getId() != 1){
-            User u = new User();
-            u.setUsername(modUserNameTF.getText());
-            u.setContraseña(modUserPassTF.getText());
-            if(modUserAdminCheck.isSelected()) u.setTipo(1); else u.setTipo(0);
-            u.setId(userTable.getSelectionModel().getSelectedItem().getId());
-            
-            users.modify(u);
-                        
+        if(userTable.getSelectionModel().getSelectedItem() == null){
+            error("Debe seleccionar un usuario de la tabla");
         }
-        Refresh(userTable, users.findAll());
-        reset();
+        else if(modUserNameTF.getText().isBlank()){
+            modUserNameTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        }else if(modUserPassTF.getText().isBlank()){
+            modUserPassTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        }else{
+            User u = new User(0, modUserNameTF.getText(), modUserPassTF.getText());
+             if(modUserAdminCheck.isSelected()) u.setTipo(1);
+             users.save(u);
+             Refresh(userTable, users.findAll());
+             reset();
+        }
     }
     @FXML
     private void delete(){
-        if(userTable.getSelectionModel().getSelectedItem().getId() != 1){
+        if(userTable.getSelectionModel().getSelectedItem() == null){
+            error("Debe seleccionar un usuario de la tabla");
+            delUserNameTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        }else{
             users.delete(userTable.getSelectionModel().getSelectedItem());
+            Refresh(userTable, users.findAll());
+            reset();
         }
-        Refresh(userTable, users.findAll());
-        reset();
     }
     
     @FXML
@@ -98,9 +106,29 @@ public class UserController extends BaseController implements Initializable {
         }
         
         modUserNameTF.setText(userTable.getSelectionModel().getSelectedItem().getUsername());
-        modUserPassTF.setText(userTable.getSelectionModel().getSelectedItem().getPassword());
-        if(userTable.getSelectionModel().getSelectedItem().getType().ordinal() == 0) modUserAdminCheck.setSelected(false); else modUserAdminCheck.setSelected(true);
+        if(userTable.getSelectionModel().getSelectedItem().getType().ordinal() == 0) 
+            modUserAdminCheck.setSelected(false); 
+        else modUserAdminCheck.setSelected(true);
         delUserNameTF.setText(userTable.getSelectionModel().getSelectedItem().getUsername());
+        
+        resetStyle();
+    }
+    
+    @FXML
+    private void addUserNameTyped (){
+         resetStyle();
+    }
+    @FXML
+    private void addUserPassTyped (){
+         resetStyle();
+    }
+    @FXML
+    private void modUserNameTyped(){
+         resetStyle();
+    }
+    @FXML
+    private void modUserPassTyped(){
+        resetStyle();
     }
     
     private void reset(){
@@ -113,6 +141,16 @@ public class UserController extends BaseController implements Initializable {
         modUserAdminCheck.setSelected(false);
         
         delUserNameTF.setText("");
+        
+        resetStyle();
+    }
+    
+    private void resetStyle(){
+        addUserNameTF.setStyle("");
+        addUserPassTF.setStyle("");
+        modUserNameTF.setStyle("");
+        modUserPassTF.setStyle("");
+        delUserNameTF.setStyle("");
     }
     
     @Override

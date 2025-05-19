@@ -15,6 +15,7 @@ import javafx.scene.control.Label;
 import ayuntamiento.vehiculos.service.VehicleService;
 import ayuntamiento.vehiculos.model.Vehicle;
 import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
 
@@ -31,17 +32,30 @@ public class VehicleController extends BaseController implements Initializable {
     @FXML private TableColumn idColumn;
     @FXML private TableColumn numplateColumn;
     @FXML private TableColumn brandColumn;
-    @FXML private TableColumn propertyColumn;
+    @FXML private TableColumn modelColumn;
+    @FXML private TableColumn typeColumn;
     @FXML private TableColumn itvColumn;
+    @FXML private TableColumn insuranceColumn;
+    @FXML private Button addButton;
+    @FXML private Button modifyButton;
     @FXML private Node father;
     
-    public void showAddDialog(){
-        ActionVehicleController.showAddVehicle((Stage) father.getScene().getWindow());
-        anadir(ActionVehicleController.getResult());
+    public void showActionDialog(String mode){
+        ActionVehicleController.setMode(mode);
+        ActionVehicleController.setSelected(vehicleTable.getSelectionModel().getSelectedItem());
+        ActionVehicleController.showActionVehicle((Stage) father.getScene().getWindow());
+        
+        if (mode == "Add") anadir(ActionVehicleController.getResult());
+        else if(mode == "Mod") modificar(ActionVehicleController.getResult());
     }
     
     public void anadir(Vehicle vehicle){
         vehicles.save(vehicle);
+        Refresh(vehicleTable, vehicles.findAll());
+    }
+    
+    public void modificar(Vehicle vehicle){
+        vehicles.modify(vehicle);
         Refresh(vehicleTable, vehicles.findAll());
     }
     
@@ -53,10 +67,15 @@ public class VehicleController extends BaseController implements Initializable {
         showUserOption();
         
         idColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, Long>("id"));
-        numplateColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("matricula"));
-        brandColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("marca"));
-        propertyColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("modelo"));
+        numplateColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("nameplate"));
+        brandColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("brand"));
+        modelColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("model"));
+        typeColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("type"));
         itvColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, LocalDate>("itv"));
+        insuranceColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, LocalDate>("insurance"));
+        
+        addButton.setOnAction(event -> showActionDialog("Add"));
+        modifyButton.setOnAction(event -> showActionDialog("Mod"));
         
         for(Vehicle vehicle:vehicles.findAll()){
             vehicleTable.getItems().add(vehicle);

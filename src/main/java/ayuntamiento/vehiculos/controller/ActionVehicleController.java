@@ -39,17 +39,32 @@ public class ActionVehicleController implements Initializable {
         return actionStage;
     }
     
+    public static String mode;
+    public static void setMode(String mode){
+        ActionVehicleController.mode = mode;
+    }
+    public static String getMode(){
+        return mode;
+    }
+    
+    public static Vehicle selected;
+    public static void setSelected(Vehicle selected){
+        ActionVehicleController.selected = selected;
+    }
+    
     @FXML private TextField numplateTF;
     @FXML private TextField brandTF;
     @FXML private TextField modelTF;
+    @FXML private TextField typeTF;
     @FXML private TextField itvTF;
+    @FXML private TextField insuranceTF;
     @FXML private Button actionButton;
     
     private void exit() {
         actionStage.close();
     }
     
-    public static void showAddVehicle(Stage parent) {
+    public static void showActionVehicle(Stage parent) {
         try {
             // Cargar el FXML de la accion correspondiente
             FXMLLoader loader = new FXMLLoader(ErrorController.class.getResource("/ayuntamiento/vehiculos/view/actionvehicle.fxml"));
@@ -57,7 +72,8 @@ public class ActionVehicleController implements Initializable {
 
             ActionVehicleController avController = loader.getController();
             avController.setDialogStage(new Stage());
-            avController.getDialogStage().setTitle("Añadir Vehiculo");
+            if(mode == "Add") avController.getDialogStage().setTitle("Añadir Vehiculo");
+            else if(mode == "Mod") avController.getDialogStage().setTitle("Modificar Vehiculo");
             avController.getDialogStage().initModality(javafx.stage.Modality.APPLICATION_MODAL);
             avController.getDialogStage().initOwner(parent);
             
@@ -68,7 +84,7 @@ public class ActionVehicleController implements Initializable {
             avController.getDialogStage().showAndWait(); 
 
         } catch (IOException e) {
-            LoggerUtil.log("Error al cargar el diálogo de añadir vehiculo");
+            LoggerUtil.log("Error al cargar el diálogo de acción");
         }
     }
     
@@ -78,6 +94,8 @@ public class ActionVehicleController implements Initializable {
         result.setItv(itvTF.getText());
         result.setBrand(brandTF.getText());
         result.setModel(modelTF.getText());
+        result.setType(typeTF.getText());
+        result.setInsurance(insuranceTF.getText());
         
         exit();
     }
@@ -87,7 +105,20 @@ public class ActionVehicleController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        if (mode == "Add"){
+            actionButton.setText("Añadir");
+        }
+        else if (mode == "Mod"){
+            actionButton.setText("Modificar");
+            
+            numplateTF.setText(selected.getNameplate());
+            brandTF.setText(selected.getBrand());
+            modelTF.setText(selected.getModel());
+            typeTF.setText(selected.getType());
+            itvTF.setText(selected.getItv());
+            insuranceTF.setText(selected.getInsurance());
+            
+        }
     }    
     
 }

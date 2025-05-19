@@ -136,9 +136,9 @@ public class VehicleDAO implements IDao<Vehicle>{
                 v.setNameplate(rs.getString("nameplate"));
                 v.setBrand(rs.getString("brand"));
                 v.setModel(rs.getString("model"));
-                v.setType("type");
+                v.setType(rs.getString("type"));
                 v.setItv(rs.getString("itv"));
-                v.setInsurance("insurance");
+                v.setInsurance(rs.getString("insurance"));
                 lista.add(v);
             }
         }catch(SQLException s){

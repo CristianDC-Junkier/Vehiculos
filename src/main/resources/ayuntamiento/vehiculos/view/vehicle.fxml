@@ -112,7 +112,7 @@
                <children>
                   <Button fx:id="addButton" mnemonicParsing="false" text="Añadir" />
                   <Button fx:id="modifyButton" mnemonicParsing="false" text="Modificar" />
-                  <Button fx:id="deleteButton" mnemonicParsing="false" text="Eliminar" />
+                  <Button fx:id="deleteButton" mnemonicParsing="false" onAction="#eliminar" text="Eliminar" />
                </children>
                <padding>
                   <Insets left="10.0" />

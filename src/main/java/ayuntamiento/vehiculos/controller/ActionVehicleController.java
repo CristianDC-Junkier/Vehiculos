@@ -96,6 +96,7 @@ public class ActionVehicleController implements Initializable {
         result.setModel(modelTF.getText());
         result.setType(typeTF.getText());
         result.setInsurance(insuranceTF.getText());
+        if(mode == "Mod") result.setId(selected.getId());
         
         exit();
     }

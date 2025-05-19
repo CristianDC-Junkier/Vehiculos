@@ -57,7 +57,6 @@ public class ActionVehicleController implements Initializable {
     @FXML private TextField numplateTF;
     @FXML private TextField brandTF;
     @FXML private TextField modelTF;
-    @FXML private TextField typeTF;
     @FXML private TextField itvTF;
     @FXML private TextField insuranceTF;
     @FXML private Button actionButton;
@@ -92,16 +91,37 @@ public class ActionVehicleController implements Initializable {
     }
     
     public void extractVehicle(){
-        result = new Vehicle();
-        result.setNameplate(numplateTF.getText());
-        result.setItv(itvTF.getText());
-        result.setBrand(brandTF.getText());
-        result.setModel(modelTF.getText());
-        result.setType(typeCB.getValue().ordinal());//typeTF.getText());
-        result.setInsurance(insuranceTF.getText());
-        if(mode == "Mod") result.setId(selected.getId());
+        numplateTF.setStyle("");
+        brandTF.setStyle("");
+        modelTF.setStyle("");
+        typeCB.setStyle("");
+        itvTF.setStyle("");
+        insuranceTF.setStyle("");
         
-        exit();
+        if(numplateTF.getText().isBlank()){
+            numplateTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        }else if(brandTF.getText().isBlank()){
+            brandTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        }else if(modelTF.getText().isBlank()){
+            modelTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        }else if(typeCB.getValue() == null){
+            typeCB.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        }else if(itvTF.getText().isBlank()){
+            itvTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        }else if(insuranceTF.getText().isBlank()){
+            insuranceTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        }else{
+            result = new Vehicle();
+            result.setNameplate(numplateTF.getText());
+            result.setBrand(brandTF.getText());
+            result.setModel(modelTF.getText());
+            result.setType(typeCB.getValue().ordinal());
+            result.setItv(itvTF.getText());
+            result.setInsurance(insuranceTF.getText());
+            if(mode == "Mod") result.setId(selected.getId());
+
+            exit();
+        }        
     }
     
     /**
@@ -120,7 +140,6 @@ public class ActionVehicleController implements Initializable {
             numplateTF.setText(selected.getNameplate());
             brandTF.setText(selected.getBrand());
             modelTF.setText(selected.getModel());
-            //typeTF.setText(selected.getType());
             typeCB.setValue(selected.getType());
             itvTF.setText(selected.getItv());
             insuranceTF.setText(selected.getInsurance());

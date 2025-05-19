@@ -24,13 +24,13 @@
             <children>
                 <ImageView fitHeight="100.0" fitWidth="178.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true" HBox.hgrow="NEVER">
                     <image>
-                        <Image url="@../icons/logo-ayunt.png" />
+                        <Image url="@../icons/global_logo-ayunt.png" />
                     </image>
                 </ImageView>
                 <Pane HBox.hgrow="ALWAYS" />
                 <ImageView fitHeight="30.0" fitWidth="160.0" onMouseClicked="#backpanel" pickOnBounds="true" preserveRatio="true" styleClass="glow" HBox.hgrow="NEVER">
                     <image>
-                        <Image url="@../icons/return.png" />
+                        <Image url="@../icons/global_return.png" />
                     </image>
                     <cursor>
                         <Cursor fx:constant="HAND" />
@@ -80,7 +80,7 @@
                 </Label>
                 <ImageView fitHeight="20.0" fitWidth="200.0" onMouseClicked="#exit" pickOnBounds="true" preserveRatio="true" styleClass="glow">
                     <image>
-                        <Image url="@../icons/unlog.png" />
+                        <Image url="@../icons/global_unlog.png" />
                     </image>
                     <cursor>
                         <Cursor fx:constant="HAND" />
@@ -110,7 +110,7 @@
                                   </Label>
                                 <ImageView fitHeight="95.0" fitWidth="95.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS">
                                     <image>
-                                        <Image url="@../icons/pdf-icon.png" />
+                                        <Image url="@../icons/pdf_icon.png" />
                                     </image>
                                     <HBox.margin>
                                         <Insets left="25.0" />
@@ -137,7 +137,7 @@
                                   <children>
                                       <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
                                           <image>
-                                              <Image url="@../icons/choose-box.png" />
+                                              <Image url="@../icons/pdf_choose-box.png" />
                                           </image>
                                           <HBox.margin>
                                               <Insets right="18.0" />
@@ -162,7 +162,7 @@
                                   <children>
                                       <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
                                           <image>
-                                              <Image url="@../icons/choose-name.png" />
+                                              <Image url="@../icons/pdf_choose-name.png" />
                                           </image>
                                           <HBox.margin>
                                               <Insets right="18.0" />
@@ -191,7 +191,7 @@
                                                   <graphic>
                                                       <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true" styleClass="glow">
                                                           <image>
-                                                              <Image url="@../icons/choose-folder.png" />
+                                                              <Image url="@../icons/pdf_choose-folder.png" />
                                                           </image>
                                                       </ImageView>
                                                   </graphic>
@@ -223,7 +223,7 @@
                                       <graphic>
                                           <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
                                               <image>
-                                                  <Image url="@../icons/pdf-download.png" />
+                                                  <Image url="@../icons/pdf_download.png" />
                                               </image>
                                           </ImageView>
                                       </graphic>

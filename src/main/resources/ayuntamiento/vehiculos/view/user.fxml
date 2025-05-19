@@ -46,13 +46,13 @@
          <children>
             <ImageView fitHeight="100.0" fitWidth="178.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../icons/logo-ayunt.png" />
+                  <Image url="@../icons/global_logo-ayunt.png" />
                </image>
             </ImageView>
             <Pane HBox.hgrow="ALWAYS" />
             <ImageView fitHeight="30.0" fitWidth="160.0" onMouseClicked="#backpanel" pickOnBounds="true" preserveRatio="true" styleClass="glow">
                <image>
-                  <Image url="@../icons/return.png" />
+                  <Image url="@../icons/global_return.png" />
                </image>
                <HBox.margin>
                   <Insets right="30.0" top="30.0" />
@@ -104,7 +104,7 @@
             </Label>
             <ImageView fitHeight="20.0" fitWidth="200.0" onMouseClicked="#exit" pickOnBounds="true" preserveRatio="true" styleClass="glow">
                <image>
-                  <Image url="@../icons/unlog.png" />
+                  <Image url="@../icons/global_unlog.png" />
                </image>
                <cursor>
                   <Cursor fx:constant="HAND" />

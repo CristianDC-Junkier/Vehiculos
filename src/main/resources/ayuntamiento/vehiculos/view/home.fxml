@@ -27,7 +27,7 @@
          <children>
             <ImageView fitHeight="100.0" fitWidth="178.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../icons/logo-ayunt.png" />
+                  <Image url="@../icons/global_logo-ayunt.png" />
                </image>
             </ImageView>
          </children>
@@ -93,7 +93,7 @@
                               </Circle>
                               <ImageView fitHeight="60.0" fitWidth="60.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../icons/car.png" />
+                                    <Image url="@../icons/home_car.png" />
                                  </image>
                               </ImageView>
                            </children>
@@ -142,7 +142,7 @@
                               </Circle>
                               <ImageView fitHeight="60.0" fitWidth="60.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../icons/notification.png" />
+                                    <Image url="@../icons/home_notification.png" />
                                  </image>
                               </ImageView>
                               <StackPane fx:id="notificationsAlert" prefHeight="150.0" prefWidth="200.0" visible="false">
@@ -234,7 +234,7 @@
                               </Circle>
                               <ImageView fitHeight="60.0" fitWidth="60.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../icons/stadistics.png" />
+                                    <Image url="@../icons/home_stadistics.png" />
                                  </image>
                               </ImageView>
                            </children>
@@ -260,7 +260,7 @@
                      <graphic>
                         <ImageView fitHeight="25.0" fitWidth="60.0" mouseTransparent="true" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../icons/pdf-file.png" />
+                              <Image url="@../icons/home_pdf-file.png" />
                            </image>
                         </ImageView>
                      </graphic>
@@ -322,7 +322,7 @@
             </Label>
             <ImageView fitHeight="20.0" fitWidth="200.0" onMouseClicked="#exit" pickOnBounds="true" preserveRatio="true" styleClass="glow">
                <image>
-                  <Image url="@../icons/unlog.png" />
+                  <Image url="@../icons/global_unlog.png" />
                </image>
                <cursor>
                   <Cursor fx:constant="HAND" />

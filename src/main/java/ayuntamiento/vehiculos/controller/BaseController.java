@@ -58,7 +58,6 @@ public abstract class BaseController {
 
     @FXML
     public static <T> void Refresh(final TableView<T> table, final List<T> tableList) {
-        //Wierd JavaFX bug 
         table.setItems(null);
         table.layout();
         table.setItems(FXCollections.observableList(tableList));

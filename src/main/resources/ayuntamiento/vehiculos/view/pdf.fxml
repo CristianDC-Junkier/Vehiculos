@@ -168,7 +168,7 @@
                                               <Insets right="18.0" />
                                           </HBox.margin>
                                       </ImageView>
-                                      <TextField fx:id="namePDF" onMouseClicked="#nameChangePDF" prefWidth="275.0" promptText="Nombre" styleClass="field">
+                                      <TextField fx:id="namePDF" onMouseClicked="#nameChangePDF" prefWidth="275.0" promptText="Nombre">
                                           <HBox.margin>
                                               <Insets />
                                           </HBox.margin>
@@ -201,7 +201,7 @@
                                               <Insets right="10.0" />
                                           </HBox.margin>
                                       </Button>
-                                      <TextField fx:id="dirPDF" onMouseClicked="#dirChangePDF" prefWidth="273.0" promptText="Carpeta" styleClass="field" HBox.hgrow="NEVER" />
+                                      <TextField fx:id="dirPDF" onMouseClicked="#dirChangePDF" prefWidth="273.0" promptText="Carpeta" HBox.hgrow="NEVER" />
                                   </children>
                            <VBox.margin>
                               <Insets right="27.0" />

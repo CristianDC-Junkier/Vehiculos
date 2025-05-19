@@ -152,7 +152,7 @@
                     </HBox.margin>
                 </Label>
                 <Pane HBox.hgrow="ALWAYS" />
-                <Label fx:id="users" focusTraversable="false" onMouseClicked="#userspanel" style="-fx-cursor: hand;" styleClass="privacity" stylesheets="@../styles/global.css" text="Administración de Usuarios" visible="false">
+                <Label fx:id="users" onMouseClicked="#userspanel" style="-fx-cursor: hand;" styleClass="privacity" stylesheets="@../styles/global.css">
                     <font>
                         <Font name="Trebuchet MS Bold" size="12.0" />
                     </font>

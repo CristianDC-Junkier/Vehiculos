@@ -16,7 +16,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="father" prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ayuntamiento.vehiculos.controller.PdfController">
+<BorderPane fx:id="father" prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ayuntamiento.vehiculos.controller.ProfileController">
 
     <!-- Top: Logo -->
     <top>
@@ -59,17 +59,17 @@
                     </HBox.margin>
                 </Label>
                 <Pane HBox.hgrow="ALWAYS" />
-                <Label fx:id="users" focusTraversable="false" onMouseClicked="#userspanel" style="-fx-cursor: hand;" styleClass="privacity" stylesheets="@../styles/global.css" text="Administración de Usuarios" visible="false">
-                    <font>
-                        <Font name="Trebuchet MS Bold" size="12.0" />
-                    </font>
-                    <padding>
-                        <Insets right="20.0" />
-                    </padding>
-                    <HBox.margin>
-                        <Insets bottom="3.0" />
-                    </HBox.margin>
-                </Label>
+            <Label fx:id="users" focusTraversable="false" onMouseClicked="#privacity" style="-fx-cursor: hand;" styleClass="privacity" stylesheets="@../styles/global.css" visible="false">
+               <font>
+                  <Font name="Trebuchet MS Bold" size="12.0" />
+               </font>
+               <HBox.margin>
+                  <Insets bottom="3.0" />
+               </HBox.margin>
+               <padding>
+                  <Insets right="20.0" />
+               </padding>
+            </Label>
                 <Label onMouseClicked="#privacity" style="-fx-cursor: hand;" styleClass="privacity" stylesheets="@../styles/global.css" text="Terminos de Privacidad">
                     <HBox.margin>
                         <Insets bottom="3.0" right="25.0" />
@@ -148,7 +148,7 @@
                                               <Insets right="18.0" />
                                           </HBox.margin>
                                       </ImageView>
-                                      <TextField fx:id="namePDF" onMouseClicked="#nameChangePDF" prefWidth="275.0" promptText="Nombre">
+                                      <TextField fx:id="nameProfile" prefWidth="275.0" promptText="Nombre">
                                           <HBox.margin>
                                               <Insets />
                                           </HBox.margin>
@@ -165,26 +165,18 @@
                         </Label>
                               <HBox alignment="CENTER">
                                   <children>
-                                      <Button mnemonicParsing="false" onAction="#choosefolderPDF" style="-fx-background-color: transparent;">
-                                          <graphic>
-                                              <Label>
-                                                  <graphic>
-                                                      <ImageView fitHeight="30.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true" styleClass="glow">
-                                                          <image>
-                                                              <Image url="@../icons/lock.png" />
-                                                          </image>
-                                                      </ImageView>
-                                                  </graphic>
-                                              </Label>
-                                          </graphic>
-                                          <HBox.margin>
-                                              <Insets right="10.0" />
-                                          </HBox.margin>
-                                      </Button>
-                              <PasswordField prefWidth="273.0" promptText="Contraseña" />
+                                          <ImageView fitHeight="31.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+                                              <image>
+                                                  <Image url="@../icons/lock.png" />
+                                              </image>
+                                 <HBox.margin>
+                                    <Insets right="18.0" />
+                                 </HBox.margin>
+                                          </ImageView>
+                              <PasswordField fx:id="passwordProfile" prefWidth="273.0" promptText="Contraseña" />
                                   </children>
                            <VBox.margin>
-                              <Insets right="27.0" />
+                              <Insets right="18.0" />
                            </VBox.margin>
                               </HBox>
                      </children>
@@ -197,7 +189,7 @@
                                   <Insets bottom="15.0" top="10.0" />
                               </VBox.margin>
                           </Line>
-                          <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#printPDF" prefHeight="30.0" prefWidth="160.0" text="Modificar" textAlignment="CENTER" textFill="WHITE">
+                          <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#modify" prefHeight="30.0" prefWidth="160.0" text="Modificar" textAlignment="CENTER" textFill="WHITE">
                               <padding>
                                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                               </padding>
@@ -219,9 +211,9 @@
          </padding>
         </HBox>
     </center>
-    <stylesheets>
-        <URL value="@../styles/pdf.css" />
-        <URL value="@../styles/global.css" />
-    </stylesheets>
+   <stylesheets>
+      <URL value="@../styles/global.css" />
+      <URL value="@../styles/profile.css" />
+   </stylesheets>
 
 </BorderPane>

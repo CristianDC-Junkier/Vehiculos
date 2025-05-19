@@ -55,7 +55,7 @@
                </HBox.margin>
             </Label>
             <Pane HBox.hgrow="ALWAYS" />
-            <Label fx:id="users" focusTraversable="false" style="-fx-cursor: hand;" styleClass="privacity" stylesheets="@../styles/global.css" text="Administración de Usuarios" textAlignment="CENTER" visible="false">
+            <Label fx:id="users" style="-fx-cursor: hand;" styleClass="privacity" stylesheets="@../styles/global.css" textAlignment="CENTER">
                <font>
                   <Font name="Trebuchet MS Bold" size="12.0" />
                </font>

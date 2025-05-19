@@ -37,8 +37,9 @@ public class LoginController extends BaseController implements Initializable {
     public void login() {
 
         if (!blankAlert()) {
-            try {            
-                User userlog = usuarioS.findBycredentials(userField.getText(), passField.getText());
+            try {
+                usuarioS.rechargeList();
+                User userlog = usuarioS.findByCredentials(userField.getText(), passField.getText());
                 rememberUser(userlog);
                 App.setRoot("home", "Inicio");
             } catch (LoginException ex) {

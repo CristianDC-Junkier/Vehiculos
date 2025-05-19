@@ -3,6 +3,7 @@ package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.app.App;
 import ayuntamiento.vehiculos.service.NotificationService;
+import ayuntamiento.vehiculos.service.UserService;
 
 import java.io.IOException;
 import java.net.URL;
@@ -25,17 +26,17 @@ public class HomeController extends BaseController implements Initializable {
     private StackPane notificationsAlert;
     @FXML
     private Label notificationsCount;
+    @FXML
+    private Label welcomeLabel;
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();
         setNotifications();
+        welcomeLabel.setText("¡ Bienvenido a la aplicación, " + UserService.getUsuarioLog().getUsername() + " !");
     }
     
-    @FXML
-    private void userspanel() throws IOException {
-        App.setRoot("user","Usuarios");
-    }
+    
     @FXML
     private void vehiclespanel() throws IOException {
         App.setRoot("vehicle","Vehículos");

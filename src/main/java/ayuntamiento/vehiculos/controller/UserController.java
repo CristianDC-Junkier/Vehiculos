@@ -1,5 +1,6 @@
 package ayuntamiento.vehiculos.controller;
 
+import ayuntamiento.vehiculos.app.App;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -14,6 +15,10 @@ import javafx.scene.control.Button;
 
 import ayuntamiento.vehiculos.service.UserService;
 import ayuntamiento.vehiculos.model.User;
+import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javafx.collections.FXCollections;
 
 
 
@@ -25,7 +30,7 @@ import ayuntamiento.vehiculos.model.User;
  */
 public class UserController extends BaseController implements Initializable {
 
-    UserService users = new UserService();
+    private final UserService userS;
     
     @FXML private TableView<User> userTable;
     @FXML private TableColumn idColumn;
@@ -44,18 +49,34 @@ public class UserController extends BaseController implements Initializable {
     @FXML private TextField delUserNameTF;
     @FXML private Button delButton;
     
+    
+    public UserController(){
+        userS = new UserService();
+    }
+    
+    
     @FXML
     private void add(){
         if(addUserNameTF.getText().isBlank()){
             addUserNameTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
         }else if(addUserPassTF.getText().isBlank()){
             addUserPassTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        }else if(addUserNameTF.getText().length() > 16){
+            addUserPassTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+            error("El nombre no debe contener más de 16 carácteres");
+        }else if(addUserPassTF.getText().length() > 16){
+            addUserPassTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+            error("La contraseña no debe contener más de 16 carácteres");
         }else{
             User u = new User(0, addUserNameTF.getText(), addUserPassTF.getText());
              if(addUserAdminCheck.isSelected()) u.setTipo(1);
-             users.save(u);
-             Refresh(userTable, users.findAll());
-             reset();
+             if(userS.save(u) == null){
+                 error("El nombre de usuario ya existe");
+             }
+             else{
+                 Refresh(userTable, userS.findAll());
+                 reset();
+             }
         }
     }
     
@@ -68,12 +89,35 @@ public class UserController extends BaseController implements Initializable {
             modUserNameTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
         }else if(modUserPassTF.getText().isBlank()){
             modUserPassTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+        }else if(modUserNameTF.getText().length() > 16){
+            modUserNameTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+            error("El nombre no debe contener más de 16 carácteres");
+        }else if(modUserPassTF.getText().length() > 16){
+            modUserPassTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+            error("La contraseña no debe contener más de 16 carácteres");
         }else{
             User u = new User(0, modUserNameTF.getText(), modUserPassTF.getText());
+            u.setId(userTable.getSelectionModel().getSelectedItem().getId());
              if(modUserAdminCheck.isSelected()) u.setTipo(1);
-             users.save(u);
-             Refresh(userTable, users.findAll());
-             reset();
+             User userMod = userS.modify(u);
+             if(userMod == null){
+                 error("El nombre de usuario ya existe");
+             }
+             else{
+                 // NO FUNCIONA BIEN
+                if(UserService.getUsuarioLog().getId() == userMod.getId() 
+                        && userMod.getType().ordinal() == 0){
+                    try {
+                        App.setRoot("profile", "Mi Perfil");
+                    } catch (IOException ex) {
+                        //Mostrar error
+                    }
+                }
+                else{
+                    Refresh(userTable, userS.findAll());
+                    reset();
+                }
+             }
         }
     }
     @FXML
@@ -82,9 +126,13 @@ public class UserController extends BaseController implements Initializable {
             error("Debe seleccionar un usuario de la tabla");
             delUserNameTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
         }else{
-            users.delete(userTable.getSelectionModel().getSelectedItem());
-            Refresh(userTable, users.findAll());
-            reset();
+            if(userS.delete(userTable.getSelectionModel().getSelectedItem())){
+               Refresh(userTable, userS.findAll());
+                reset(); 
+            }
+            else{
+                error("Ocurrio un error al intentar borrar el usuario seleccionado");
+            }
         }
     }
     
@@ -131,6 +179,18 @@ public class UserController extends BaseController implements Initializable {
         resetStyle();
     }
     
+
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        showUserOption();
+        
+        idColumn.setCellValueFactory(new PropertyValueFactory<User, Long>("id"));
+        typeColumn.setCellValueFactory(new PropertyValueFactory<User, User.UserType>("type"));
+        userColumn.setCellValueFactory(new PropertyValueFactory<User, String>("username"));
+        
+        userTable.setItems(FXCollections.observableList(userS.findAll()));
+    }   
+    
     private void reset(){
         addUserNameTF.setText("");
         addUserPassTF.setText("");
@@ -150,20 +210,5 @@ public class UserController extends BaseController implements Initializable {
         modUserPassTF.setStyle("");
         delUserNameTF.setStyle("");
     }
-    
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-        showUserOption();
-        
-        idColumn.setCellValueFactory(new PropertyValueFactory<User, Long>("id"));
-        typeColumn.setCellValueFactory(new PropertyValueFactory<User, User.UserType>("type"));
-        userColumn.setCellValueFactory(new PropertyValueFactory<User, String>("username"));
-        
-        
-        for(User user:users.findAll()){
-            userTable.getItems().add(user);
-        }
-        
-    }    
     
 }

@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
  * Lo unico realizado de esta clase es save y findbycredentials
  *
  * @author Cristian
- * @version 1.0
+ * @version 1.5
  * @since 2025-05-09
  */
 public class UserService {
@@ -24,7 +24,6 @@ public class UserService {
 
     static {
         userDAO = new UserDAO();
-        usersList = new UserDAO().findAll();
     }
 
     public static User getUsuarioLog() {
@@ -36,6 +35,7 @@ public class UserService {
     }
 
     public User save(User entity) {
+        User result;
         boolean userExists = usersList.stream()
                 .anyMatch(user -> user.getUsername().equals(entity.getUsername()));
         if (userExists) {
@@ -43,26 +43,46 @@ public class UserService {
         }
         //Hash de contraseña
         entity.setContraseña(SecurityUtil.hashPassword(entity.getPassword()));
-        usersList.add(entity);
-        userDAO.save(entity);
-        return entity;
+        result = userDAO.save(entity);
+        usersList.add(result);
+        return result;
     }
 
     public User modify(User entity) {
+        User result;
         boolean userExists = usersList.stream()
-                .anyMatch(user -> user.getUsername().equals(entity.getUsername()));
+                .anyMatch(user -> user.getUsername().equals(entity.getUsername())
+                && user.getId() != entity.getId());
         if (userExists) {
             return null;
         }
         //Hash de contraseña
         entity.setContraseña(SecurityUtil.hashPassword(entity.getPassword()));
-        userDAO.modify(entity);
+        result = userDAO.modify(entity);
         for (int i = 0; i < usersList.size(); i++) {
             if (usersList.get(i).getId() == entity.getId()) {
                 usersList.set(i, entity);
             }
         }
-        return entity;
+        if(result.getId() == userLog.getId()){
+            userLog = result;
+        }
+        return result;
+    }
+
+    public User modifyProfile(User entity) {
+        User result;
+        boolean userExists = userDAO.findAll().stream()
+                .anyMatch(user -> user.getUsername().equals(entity.getUsername())
+                && user.getId() != entity.getId());
+        if (userExists) {
+            return null;
+        }
+        //Hash de contraseña
+        entity.setContraseña(SecurityUtil.hashPassword(entity.getPassword()));
+        result = userDAO.modify(entity);
+        userLog = result;
+        return result;
     }
 
     public boolean delete(User entity) {
@@ -74,15 +94,15 @@ public class UserService {
     }
 
     //REALIZADO
-    public User findBycredentials(String usuario, String contrasena) throws LoginException {
+    public User findByCredentials(String user, String password) throws LoginException {
         User credential = usersList.stream()
-                .filter(user -> user.getUsername().equals(usuario))
+                .filter(userF -> userF.getUsername().equals(user))
                 .findFirst()
                 .orElse(null);
         if (credential == null) {
             throw new LoginException("El Nombre de Usuario no ha sido encontrado", 1000);
         } else {
-            if (!SecurityUtil.verifyPassword(contrasena, credential.getPassword())) {
+            if (!SecurityUtil.verifyPassword(password, credential.getPassword())) {
                 throw new LoginException("La Contraseña no es valida", 2000);
             } else {
                 userLog = credential;
@@ -105,8 +125,8 @@ public class UserService {
     public List<User> findAll() {
         return usersList;
     }
-    
-    public void rechargeList(){
+
+    public void rechargeList() {
         usersList = userDAO.findAll();
     }
 

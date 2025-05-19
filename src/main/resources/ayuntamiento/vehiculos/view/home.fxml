@@ -47,7 +47,7 @@
     <center>
         <VBox alignment="CENTER" spacing="20.0">
             <children>
-                <Label text="¡ Bienvenido a la Applicación ! " wrapText="true">
+                <Label fx:id="welcomeLabel" text="¡ Bienvenido a la Applicación ! " wrapText="true">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin>
@@ -301,7 +301,7 @@
                   <Insets bottom="3.0" />
                </HBox.margin></Label>
                 <Pane HBox.hgrow="ALWAYS" />
-            <Label fx:id="users" focusTraversable="false" onMouseClicked="#userspanel" style="-fx-cursor: hand;" styleClass="privacity" stylesheets="@../styles/global.css" text="Administración de Usuarios" visible="false">
+            <Label fx:id="users" onMouseClicked="#userspanel" style="-fx-cursor: hand;" styleClass="privacity" stylesheets="@../styles/global.css">
                <font>
                   <Font name="Trebuchet MS Bold" size="12.0" />
                </font>

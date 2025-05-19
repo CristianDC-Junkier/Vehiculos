@@ -1,5 +1,6 @@
 package ayuntamiento.vehiculos.model;
 
+import ayuntamiento.vehiculos.model.Vehicle.VehicleStatus;
 
 /**
  *
@@ -10,16 +11,16 @@ public class Notification {
     private String numberplate;
     private String brand;
     private String model;
-    private String type;
+    private Vehicle.VehicleStatus type;
     private String warning;
 
     public Notification() {}
 
-    public Notification(String numberplate, String brand, String model, String type, String warning) {
+    public Notification(String numberplate, String brand, String model, int type, String warning) {
         this.numberplate = numberplate;
         this.brand = brand;
         this.model = model;
-        this.type = type;
+        this.type = VehicleStatus.values()[type];
         this.warning = warning;
     }
 
@@ -33,8 +34,8 @@ public class Notification {
     public String getModel() { return model; }
     public void setModel(String modelo) { this.model = modelo; }
 
-    public String getType() { return type; }
-    public void setType(String type) { this.type = type; }
+    public VehicleStatus getType() { return type; }
+    public void setType(int type) { this.type = VehicleStatus.values()[type]; }
 
     public String getWarning() { return warning; }
     public void setWarning(String warning) { this.warning = warning; }

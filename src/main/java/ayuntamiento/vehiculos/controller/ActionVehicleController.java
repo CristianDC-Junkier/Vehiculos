@@ -6,6 +6,7 @@ package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.common.LoggerUtil;
 import ayuntamiento.vehiculos.model.Vehicle;
+import ayuntamiento.vehiculos.model.Vehicle.VehicleStatus;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -14,6 +15,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
@@ -59,6 +61,7 @@ public class ActionVehicleController implements Initializable {
     @FXML private TextField itvTF;
     @FXML private TextField insuranceTF;
     @FXML private Button actionButton;
+    @FXML private ComboBox<VehicleStatus> typeCB;
     
     private void exit() {
         actionStage.close();
@@ -94,7 +97,7 @@ public class ActionVehicleController implements Initializable {
         result.setItv(itvTF.getText());
         result.setBrand(brandTF.getText());
         result.setModel(modelTF.getText());
-        result.setType(typeTF.getText());
+        result.setType(typeCB.getValue().ordinal());//typeTF.getText());
         result.setInsurance(insuranceTF.getText());
         if(mode == "Mod") result.setId(selected.getId());
         
@@ -106,6 +109,8 @@ public class ActionVehicleController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        typeCB.getItems().setAll(VehicleStatus.values());
+        
         if (mode == "Add"){
             actionButton.setText("Añadir");
         }
@@ -115,7 +120,8 @@ public class ActionVehicleController implements Initializable {
             numplateTF.setText(selected.getNameplate());
             brandTF.setText(selected.getBrand());
             modelTF.setText(selected.getModel());
-            typeTF.setText(selected.getType());
+            //typeTF.setText(selected.getType());
+            typeCB.setValue(selected.getType());
             itvTF.setText(selected.getItv());
             insuranceTF.setText(selected.getInsurance());
             

@@ -68,15 +68,25 @@ public class PDFService {
     public void printType(String name, String dir, String type) {
         own = 0;
         rent = 0;
+        
+        switch(type){
+            case "Propio" -> 
+                vehiclesList = vehicleS.findByType(0);
+            case "Alquilado" -> 
+                vehiclesList = vehicleS.findByType(1);
+            case "Prestado" -> 
+                vehiclesList = vehicleS.findByType(2);
+            default -> {
+            }
+        }
 
-        vehiclesList = vehicleS.findByType(type);
         firstPageVehicles = vehiclesList.stream().limit(22).toList();
         remainingVehicles = vehiclesList.stream().skip(22).toList();
 
         total = vehiclesList.size();
 
         vehiclesList.forEach(v -> {
-            if ("Propio".equals(v.getType())) {
+            if ("Propio".equals(v.getType().toString())) {
                 own++;
             } else {
                 rent++;
@@ -96,7 +106,7 @@ public class PDFService {
         total = vehiclesList.size();
 
         vehiclesList.forEach(v -> {
-            if ("Propio".equals(v.getType())) {
+            if ("Propio".equals(v.getType().toString())) {
                 own++;
             } else {
                 rent++;
@@ -259,7 +269,7 @@ public class PDFService {
             canvas.showText(v.getModel());
 
             canvas.moveText(columnX[3] - columnX[2], 0);
-            canvas.showText(v.getType());
+            canvas.showText(v.getType().toString());
 
             wType = getWarningType(v.getItvDate(), v.getInsuranceDate());
             canvas.moveText(columnX[4] - columnX[3], 0);
@@ -313,7 +323,7 @@ public class PDFService {
             canvas.showText(v.getModel());
 
             canvas.moveText(columnX[3] - columnX[2], 0);
-            canvas.showText(v.getType());
+            canvas.showText(v.getType().toString());
 
             wType = getWarningType(v.getItvDate(), v.getInsuranceDate());
             canvas.moveText(columnX[4] - columnX[3], 0);

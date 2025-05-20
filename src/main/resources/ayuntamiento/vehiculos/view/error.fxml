@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
@@ -10,7 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="250.0" prefWidth="350.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ayuntamiento.vehiculos.controller.ErrorController">
+<AnchorPane prefHeight="250.0" prefWidth="350.0" stylesheets="@../styles/global.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ayuntamiento.vehiculos.controller.ErrorController">
     <VBox alignment="CENTER" prefHeight="200.0" prefWidth="300.0" spacing="25.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="0.0">
         <Label fx:id="errorMessageLabel" alignment="CENTER" contentDisplay="CENTER" maxHeight="1.7976931348623157E308" prefHeight="200.0" prefWidth="310.0" text="Error" textAlignment="CENTER" wrapText="true">
          <font>
@@ -31,10 +30,6 @@
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>
-               <stylesheets>
-                  <URL value="@../styles/error.css" />
-                  <URL value="@../styles/global.css" />
-               </stylesheets>
             </Button>
          </children>
          <VBox.margin>
@@ -42,7 +37,4 @@
          </VBox.margin>
       </StackPane>
     </VBox>
-    <stylesheets>
-        <URL value="@/ayuntamiento/vehiculos/styles/error.css" />
-    </stylesheets>
 </AnchorPane>

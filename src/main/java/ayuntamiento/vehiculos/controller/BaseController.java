@@ -1,9 +1,9 @@
 package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.app.App;
-import ayuntamiento.vehiculos.common.LoggerUtil;
 import ayuntamiento.vehiculos.controller.InfoController.DialogResult;
 import ayuntamiento.vehiculos.service.UserService;
+
 import java.io.IOException;
 import java.util.List;
 import javafx.collections.FXCollections;
@@ -14,8 +14,12 @@ import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 
 /**
+ * Clase Base que se encarga del control de algunas funciones que están en
+ * prácticamente todos los controladores
  *
- * @author Cristian
+ * @author Cristian Delgado Cruz
+ * @since 2025-05-09
+ * @version 1.2
  */
 public abstract class BaseController {
 
@@ -24,20 +28,35 @@ public abstract class BaseController {
     @FXML
     private Label users;
 
+    /**
+     * Muestra un dialogo de error modal
+     *
+     * @param error El mensaje de error a mostrar
+     */
     public void error(String error) {
         Stage parentStage = (Stage) father.getScene().getWindow();
         ErrorController.showErrorDialog(parentStage, error);
     }
-    
+
+    /**
+     * Muestra un dialogo de información
+     * o para pedir confirmación
+     *
+     * @param info El mensaje a mostrar
+     * @param needConfirmation true si se pide confirmación
+     * 
+     * @return la confirmación, el rechazo, o indicando que no se necesitaba.
+     */
     public DialogResult info(String info, boolean needConfirmation) {
         Stage parentStage = (Stage) father.getScene().getWindow();
         return InfoController.showInfoDialog(parentStage, info, needConfirmation);
     }
-    
-    public void log(String msg) {
-         LoggerUtil.log(msg);
-    }
 
+    
+    /**
+     * Cambiar el texto del menú de usuarios/perfil segun
+     * el usuario
+     */
     public void showUserOption() {
         if (UserService.getUsuarioLog().getType().ordinal() == 1) {
             users.setText("Administración de Usuarios");
@@ -52,6 +71,10 @@ public abstract class BaseController {
         System.out.println("Términos de privacidad clickeados");
     }
 
+    /**
+     * Cambiar la dirección del menú de usuarios/perfil segun
+     * el usuario
+     */
     @FXML
     private void userspanel() throws IOException {
         if (UserService.getUsuarioLog().getType().ordinal() == 1) {
@@ -73,7 +96,7 @@ public abstract class BaseController {
     }
 
     @FXML
-    public static <T> void Refresh(final TableView<T> table, final List<T> tableList) {
+    public static <T> void refreshTable(final TableView<T> table, final List<T> tableList) {
         table.setItems(null);
         table.layout();
         table.setItems(FXCollections.observableList(tableList));

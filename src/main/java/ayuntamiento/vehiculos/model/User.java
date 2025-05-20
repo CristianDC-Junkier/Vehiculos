@@ -1,8 +1,11 @@
 package ayuntamiento.vehiculos.model;
 
 /**
- *
- * @author Cristian
+ * Clase entidad que se encarga de los usuarios
+ * 
+ * @author Cristian Delgado Cruz
+ * @since 2025-05-08
+ * @version 1.0
  */
 public class User {
 
@@ -11,13 +14,11 @@ public class User {
     private String username;
     private String password;
 
-    //Enumerado
     public enum UserType {
         TRABAJADOR,
         ADMINISTRADOR
     }
 
-    // Constructores
     public User() {
     }
 
@@ -27,7 +28,6 @@ public class User {
         this.password = contrasena;
     }
 
-    // Getters y setters
     public long getId() {
         return id;
     }

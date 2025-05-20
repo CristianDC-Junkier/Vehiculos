@@ -271,7 +271,7 @@ public class PDFService {
             canvas.moveText(columnX[3] - columnX[2], 0);
             canvas.showText(v.getType().toString());
 
-            wType = getWarningType(v.getItvDate(), v.getInsuranceDate());
+            wType = getWarningType(v.getItv_RentDate(), v.getInsuranceDate());
             canvas.moveText(columnX[4] - columnX[3], 0);
             canvas.showText(getWarning(wType));
 
@@ -279,7 +279,7 @@ public class PDFService {
                 canvas.setFillColor(ColorConstants.RED);
             }
             canvas.moveText(columnX[5] - columnX[4], 0);
-            canvas.showText(v.getItv());
+            canvas.showText(v.getItv_Rent());
 
             if (wType == 3 || wType == 1) {
                 canvas.setFillColor(ColorConstants.RED);
@@ -325,7 +325,7 @@ public class PDFService {
             canvas.moveText(columnX[3] - columnX[2], 0);
             canvas.showText(v.getType().toString());
 
-            wType = getWarningType(v.getItvDate(), v.getInsuranceDate());
+            wType = getWarningType(v.getItv_RentDate(), v.getInsuranceDate());
             canvas.moveText(columnX[4] - columnX[3], 0);
             canvas.showText(getWarning(wType));
 
@@ -333,7 +333,7 @@ public class PDFService {
                 canvas.setFillColor(ColorConstants.RED);
             }
             canvas.moveText(columnX[5] - columnX[4], 0);
-            canvas.showText(v.getItv());
+            canvas.showText(v.getItv_Rent());
 
             if (wType == 3 || wType == 1) {
                 canvas.setFillColor(ColorConstants.RED);

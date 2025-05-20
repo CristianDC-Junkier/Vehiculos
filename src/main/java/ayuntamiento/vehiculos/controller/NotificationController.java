@@ -78,13 +78,13 @@ public class NotificationController extends BaseController implements Initializa
         String selectedType = (String) type.getValue();
 
         if (selectedType.equals("Todos")) {
-            Refresh(notificationTable, notifications);
+            refreshTable(notificationTable, notifications);
         } else {
             List<Notification> filtered = notifications.stream()
                     .filter(n -> n.getType().toString().toLowerCase().equals(selectedType.toLowerCase()))
                     .collect(Collectors.toList());
 
-            Refresh(notificationTable, filtered);
+            refreshTable(notificationTable, filtered);
         }
     }
 
@@ -95,7 +95,7 @@ public class NotificationController extends BaseController implements Initializa
                 .filter(n -> n.getNumberplate().toLowerCase().contains(plateText))
                 .collect(Collectors.toList());
 
-        Refresh(notificationTable, filtered);
+        refreshTable(notificationTable, filtered);
     }
 
 }

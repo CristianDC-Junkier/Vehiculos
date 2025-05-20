@@ -13,8 +13,8 @@ import java.util.stream.Collectors;
  * Lo unico realizado de esta clase es save y findbycredentials
  *
  * @author Cristian
- * @version 1.5
  * @since 2025-05-09
+ * @version 1.5
  */
 public class UserService {
 
@@ -100,9 +100,11 @@ public class UserService {
                 .findFirst()
                 .orElse(null);
         if (credential == null) {
-            throw new LoginException("El Nombre de Usuario no ha sido encontrado", 1000);
+            LoggerUtil.log("Error en el login, el usuario no fue encontrado");
+            throw new LoginException("El nombre de usuario no ha sido encontrado", 1000);
         } else {
             if (!SecurityUtil.verifyPassword(password, credential.getPassword())) {
+                LoggerUtil.log("Error en el login, la contraseña no es valida");
                 throw new LoginException("La Contraseña no es valida", 2000);
             } else {
                 userLog = credential;

@@ -12,9 +12,10 @@ import ayuntamiento.vehiculos.model.User;
 import javafx.scene.control.PasswordField;
 
 /**
- * FXML Controller class
- *
- * @author Cristian Delgado Cruz
+ * 
+ * @author Cristian
+ * @since 2025-05-19
+ * @version 1.0
  */
 public class ProfileController extends BaseController implements Initializable {
 

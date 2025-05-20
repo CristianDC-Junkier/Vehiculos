@@ -5,15 +5,19 @@ import java.io.InputStream;
 import java.util.Properties;
 
 /**
+ * Clase que se encarga de controlar los datos
+ * definidos en el archivo de propiedades en la 
+ * configuración del proyecto
  *
- * @author Cristian
+ * @author Cristian Delgado Cruz
+ * @since 2025-05-14
+ * @version 1.0
  */
 public class PropertiesUtil {
 
     private static final Properties properties = new Properties();
 
     static {
-        // Para cargar el archivo desde los recursos del JAR empaquetado
         try  {
             InputStream input = 
                     PropertiesUtil.class.getClassLoader().getResourceAsStream("ayuntamiento/vehiculos/config/app.properties");
@@ -28,7 +32,6 @@ public class PropertiesUtil {
 
     }
 
-    // Método para obtener propiedades
     public static String getProperty(String key) {
         return properties.getProperty(key);
     }

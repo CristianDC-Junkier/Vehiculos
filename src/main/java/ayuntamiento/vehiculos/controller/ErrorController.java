@@ -11,16 +11,19 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 /**
- * FXML Controller class
- *
+ * Controlador que controla el dialog de errores, 
+ * mostrandole al usuario su error.
+ * 
  * @author Cristian
+ * @since 2025-05-12
+ * @version 1.1
  */
 public class ErrorController {
 
     @FXML
-    private Label errorMessageLabel; // Etiqueta que mostrará el mensaje de error
+    private Label errorMessageLabel; 
 
-    private Stage dialogStage; // El escenario para el cuadro de diálogo
+    private Stage dialogStage; 
 
     private void setErrorMessageLabel(String errorMessageLabel) {
         this.errorMessageLabel.setText(errorMessageLabel);
@@ -35,8 +38,6 @@ public class ErrorController {
     }
     
     
-
-    // Método que maneja el cierre del cuadro de diálogo
     @FXML
     private void exitErrorDialog() {
         dialogStage.close();

@@ -93,7 +93,7 @@ public class StadisticsController extends BaseController implements Initializabl
                 continue;
             }
 
-            String cat = getCategoryByDate(v.getItvDate());
+            String cat = getCategoryByDate(v.getItv_RentDate());
 
             dataMap
                     .computeIfAbsent(type, k -> new HashMap<>())
@@ -185,7 +185,7 @@ public class StadisticsController extends BaseController implements Initializabl
             }
 
             // Agrupar por fecha de ITV
-            String cat = getCategoryByDate(v.getItvDate());
+            String cat = getCategoryByDate(v.getItv_RentDate());
 
             dataMap
                     .computeIfAbsent(type, k -> new HashMap<>())
@@ -359,13 +359,13 @@ public class StadisticsController extends BaseController implements Initializabl
             }
 
             if (selectedType == null || v.getModel().equals(selectedType)) {
-                LocalDate itvDate = v.getItvDate();
+                LocalDate itvDate = v.getItv_RentDate();
                 String itvCategory = getCategoryByDate(itvDate);
                 if (itvCategory.equals("1 año - 6 meses") || itvCategory.equals("< 6 meses")) {
                     itvYearCount++;
                 }
 
-                LocalDate insuranceDate = v.getItvDate();
+                LocalDate insuranceDate = v.getItv_RentDate();
                 String insuranceCategory = getCategoryByDate(insuranceDate);
                 if (insuranceCategory.equals("1 año - 6 meses") || insuranceCategory.equals("< 6 meses")) {
                     insuranceYearCount++;

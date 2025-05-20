@@ -2,19 +2,21 @@
 package ayuntamiento.vehiculos.exception;
 
 /**
- *
+ * Controlador que crea una Excepcion para el login
+ * siendo 1000 fallo de usuario y 2000 fallo de contraseña
+ * 
  * @author Cristian
+ * @since 2025-05-12
+ * @version 1.0
  */
 public class LoginException extends Exception {
-     private int errorCode;
+     private final int errorCode;
 
-    // Constructor que recibe un mensaje y un código de error
     public LoginException(String message, int errorCode) {
         super(message);  
         this.errorCode = errorCode;
     }
 
-    // Método para obtener el código de error
     public int getErrorCode() {
         return errorCode;
     }

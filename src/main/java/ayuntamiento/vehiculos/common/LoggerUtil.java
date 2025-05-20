@@ -18,8 +18,8 @@ import java.util.List;
  * registrar los movimientos de cada usuario y sus fallos.
  *
  * @author Cristian Delgado Cruz
- * @version 1.0
  * @since 2025-05-09
+ * @version 1.0
  */
 public class LoggerUtil {
 
@@ -33,18 +33,14 @@ public class LoggerUtil {
 
     static {
         try {
-            Files.createDirectories(Paths.get(LOG_PATH));  // Crear directorio si no existe
+            Files.createDirectories(Paths.get(LOG_PATH));  
 
-            // Obtener fecha actual
             String fechaHoy = new SimpleDateFormat(DATE_FORMAT).format(new Date());
-            // Archivo de log con fecha
             FULLPATH = LOG_PATH + File.separator + "log_" + fechaHoy + ".txt";
-
-            // Limpiar logs antiguos
             clearOldLogs();
 
         } catch (IOException e) {
-            System.err.println("Error al inicializar el log: " + e.getMessage());
+            System.err.println("Error al recoger el directorio del log: " + e.getMessage());
         }
     }
 

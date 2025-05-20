@@ -30,7 +30,7 @@ public class NotificationService {
         notificationsList = new ArrayList<>();
         vehiclesList = vehicleS.findByWarning();
         for (Vehicle vehicle : vehiclesList) {
-            String warning = getWarning(vehicle.getItvDate(), vehicle.getInsuranceDate());
+            String warning = getWarning(vehicle.getItv_RentDate(), vehicle.getInsuranceDate());
             notificationsList.add(new Notification(vehicle.getNameplate(), 
                     vehicle.getBrand(),
                     vehicle.getModel(),

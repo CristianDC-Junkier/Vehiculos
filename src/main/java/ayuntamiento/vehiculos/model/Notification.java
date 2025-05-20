@@ -3,8 +3,13 @@ package ayuntamiento.vehiculos.model;
 import ayuntamiento.vehiculos.model.Vehicle.VehicleStatus;
 
 /**
- *
+ * Clase entidad que se utiliza para guardar 
+ * las notificaciones sobre los coches sin ITV
+ * Alquiler o Seguro
+ * 
  * @author Ramón Iglesias
+ * @since 2025-05-12
+ * @version 1.1
  */
 public class Notification {
     

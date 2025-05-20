@@ -12,9 +12,13 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 /**
- * FXML Controller class
- *
+ * Controlador que controla el dialog de información, 
+ * mostrandole al usuario la información o pidiendole
+ * confirmación sobre algo.
+ * 
  * @author Cristian
+ * @since 2025-05-20
+ * @version 1.0
  */
 public class InfoController {
 
@@ -61,7 +65,13 @@ public class InfoController {
     private void setDialogStage(Stage dialogStage) {
         this.dialogStage = dialogStage;
     }
-
+    /**
+    * Si la visibilidad es true, se considera un metodo de pedir
+    * confirmación, si no, se considera que solo da información, 
+    * colocando el result en NOMATTER.
+    * 
+    * @param visibilityButtons pide información o no
+    */
     private void setVisibility(boolean visibilityButtons) {
         if(visibilityButtons == true){
             result = DialogResult.REJECT;
@@ -90,17 +100,18 @@ public class InfoController {
      * @param parentStage El escenario principal (o la ventana que invoca este
      * diálogo)
      * @param infoMessage El mensaje de información que se quiere mostrar
-     * @param type
+     * @param needConfirmation true para pedir confirmación, false para mostrar 
+     * información
      * @return Booleano de 3 estados para controlar que se decidió
      */
-    public static DialogResult showInfoDialog(Stage parentStage, String infoMessage, boolean type){
+    public static DialogResult showInfoDialog(Stage parentStage, String infoMessage, boolean needConfirmation){
         try {
             // Cargar el FXML del cuadro de diálogo de error
             FXMLLoader loader = new FXMLLoader(InfoController.class.getResource("/ayuntamiento/vehiculos/view/info.fxml"));
             AnchorPane page = loader.load();
 
             InfoController infoController = loader.getController();
-            infoController.setVisibility(type);
+            infoController.setVisibility(needConfirmation);
             infoController.setInfoMessageLabel(infoMessage);
 
             infoController.setDialogStage(new Stage());

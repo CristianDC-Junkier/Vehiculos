@@ -113,7 +113,7 @@ public class ActionVehicleController implements Initializable {
             result.setBrand(brandTF.getText());
             result.setModel(modelTF.getText());
             result.setType(typeCB.getValue().ordinal());
-            result.setItv(itvTF.getText());
+            result.setItv_Rent(itvTF.getText());
             result.setInsurance(insuranceTF.getText());
             if(mode == "Mod") result.setId(selected.getId());
 
@@ -138,7 +138,7 @@ public class ActionVehicleController implements Initializable {
             brandTF.setText(selected.getBrand());
             modelTF.setText(selected.getModel());
             typeCB.setValue(selected.getType());
-            itvTF.setText(selected.getItv());
+            itvTF.setText(selected.getItv_Rent());
             insuranceTF.setText(selected.getInsurance());
             
         }

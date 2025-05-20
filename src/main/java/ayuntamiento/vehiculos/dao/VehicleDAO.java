@@ -14,12 +14,12 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- *Clase que se encarga de hacer la conexión con la base de datos para el manejo
+ * Clase que se encarga de hacer la conexión con la base de datos para el manejo
  * de los datos de los vehiculos
  * 
- * @author Ramon
- * @version 1.0
+ * @author Ramón Iglesias
  * @since 2025-05-09
+ * @version 1.0
  */
 public class VehicleDAO implements IDao<Vehicle>{
       
@@ -34,7 +34,7 @@ public class VehicleDAO implements IDao<Vehicle>{
             stmt.setString(2, vehiculo.getBrand());
             stmt.setString(3, vehiculo.getModel());
             stmt.setInt(4, vehiculo.getType().ordinal());
-            stmt.setString(5, vehiculo.getItv());
+            stmt.setString(5, vehiculo.getItv_Rent());
             stmt.setString(6, vehiculo.getInsurance());
             int affectedRows = stmt.executeUpdate();
 
@@ -66,7 +66,7 @@ public class VehicleDAO implements IDao<Vehicle>{
             stmt.setString(2, vehiculo.getBrand());
             stmt.setString(3, vehiculo.getModel());
             stmt.setInt(4, vehiculo.getType().ordinal());
-            stmt.setString(5, vehiculo.getItv());
+            stmt.setString(5, vehiculo.getItv_Rent());
             stmt.setString(6, vehiculo.getInsurance());
             stmt.setLong(7, vehiculo.getId());
             
@@ -137,7 +137,7 @@ public class VehicleDAO implements IDao<Vehicle>{
                 v.setBrand(rs.getString("brand"));
                 v.setModel(rs.getString("model"));
                 v.setType(rs.getInt("type"));
-                v.setItv(rs.getString("itv"));
+                v.setItv_Rent(rs.getString("itv"));
                 v.setInsurance(rs.getString("insurance"));
                 lista.add(v);
             }

@@ -1,5 +1,7 @@
 package ayuntamiento.vehiculos.common;
 
+import static ayuntamiento.vehiculos.common.LoggerUtil.log;
+
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -12,8 +14,12 @@ import java.util.Comparator;
 import java.util.Date;
 
 /**
- *
- * @author Cristian
+ * Clase que controla la creación de los BackUps 
+ * de SQLite
+ * 
+ * @author Cristian Delgado Cruz
+ * @since 2025-05-14
+ * @version 1.1
  */
 public class BackupUtil {
 
@@ -26,11 +32,8 @@ public class BackupUtil {
 
     static {
         createBackupDir();
-        // Obtener fecha actual
         String fechaHoy = new SimpleDateFormat(DATE_FORMAT).format(new Date());
-        // Archivo de backup con fecha
         FULLPATH = BUP_PATH + File.separator + "backup_" + fechaHoy + ".db";
-        // Limpiar backup antiguos
         clearOldBackUps();
     }
 
@@ -38,12 +41,10 @@ public class BackupUtil {
         Path source = Paths.get(DB_URL);
         Path target = Paths.get(FULLPATH);
 
-        // Copiar archivo
         try {
             Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
-            System.err.println("Error al copiar la Base de datos");
-            e.printStackTrace();
+            log("Error al copiar la Base de datos");
         }
     }
 
@@ -52,8 +53,7 @@ public class BackupUtil {
         try {
             Files.createDirectories(backupDir);
         } catch (IOException e) {
-            System.err.println("Error al crear el directorio de Backups");
-            e.printStackTrace();
+            log("Error al crear el directorio de Backups");
         }
     }
 
@@ -64,7 +64,6 @@ public class BackupUtil {
         File logDir = new File(BUP_PATH);
         File[] archivos = logDir.listFiles((dir, name) -> name.startsWith("backup_") && name.endsWith(".db"));
         if (archivos != null && archivos.length > MAX_BUP) {
-            // Ordenar archivos por fecha (más antiguos primero)
             Arrays.sort(archivos, Comparator.comparingLong(File::lastModified));
             archivos[0].delete();
         }

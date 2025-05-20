@@ -1,7 +1,9 @@
 package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.app.App;
+import ayuntamiento.vehiculos.common.LoggerUtil;
 import ayuntamiento.vehiculos.common.PreferencesUtil;
+import ayuntamiento.vehiculos.common.SecurityUtil;
 import ayuntamiento.vehiculos.exception.LoginException;
 import ayuntamiento.vehiculos.model.User;
 import ayuntamiento.vehiculos.service.UserService;
@@ -16,9 +18,12 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.CheckBox;
 
 /**
- * FXML Controller class
+ * Clase que controla la creación el log de los usuarios y actua como vista
+ * principal
  *
- * @author Cristian
+ * @author Cristian Delgado Cruz
+ * @since 2025-05-14
+ * @version 1.2
  */
 public class LoginController extends BaseController implements Initializable {
 
@@ -35,21 +40,27 @@ public class LoginController extends BaseController implements Initializable {
 
     @FXML
     public void login() {
-
-        if (!blankAlert()) {
-            try {
-                usuarioS.rechargeList();
+        try {
+            usuarioS.rechargeList();
+            if (SecurityUtil.checkBadString(userField.getText())) {
+                LoggerUtil.log("Error en el login, el usuario no fue encontrado");
+                wrongUser(1000, "El nombre no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
+            } else if (SecurityUtil.checkBadString(passField.getText())) {
+                LoggerUtil.log("Error en el login, la contraseña no es valida");
+                wrongUser(2000, "La contaseña no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
+            } else {
                 User userlog = usuarioS.findByCredentials(userField.getText(), passField.getText());
                 rememberUser(userlog);
                 App.setRoot("home", "Inicio");
                 setdirReturn("home");
                 setTitle("Inicio");
-            } catch (LoginException ex) {
-                wrongUser(ex.getErrorCode(), ex.getMessage());
-            } catch (IOException ex) {
-                System.out.println("Fallo al entrar en home " + ex.getMessage() + " " + ex.getCause());
             }
+        } catch (LoginException ex) {
+            wrongUser(ex.getErrorCode(), ex.getMessage());
+        } catch (IOException ex) {
+            System.out.println("Fallo al entrar en home " + ex.getMessage() + " " + ex.getCause());
         }
+
     }
 
     @FXML
@@ -81,20 +92,6 @@ public class LoginController extends BaseController implements Initializable {
         userField.setText("");
         passField.setText("");
         errorlabel.setText(msg);
-    }
-
-    public boolean blankAlert() {
-        boolean alert = false;
-        if (userField.getText().isBlank()) {
-            errorlabel.setText("Introduce un usuario valido");
-            userField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-            alert = true;
-        } else if (passField.getText().isBlank()) {
-            errorlabel.setText("Introduce una contraseña valida");
-            passField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-            alert = true;
-        }
-        return alert;
     }
 
     public void rememberUser(User userlog) {

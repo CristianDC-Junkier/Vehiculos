@@ -3,8 +3,12 @@ package ayuntamiento.vehiculos.common;
 import org.mindrot.jbcrypt.BCrypt;
 
 /**
- *
- * @author Cristian
+ * Clase que Controla la transformación de las contraseñas en hash
+ * y además la comprobaciones de strings
+ * 
+ * @author Cristian Delgado Cruz
+ * @since 2025-05-13
+ * @version 1.1
  */
 public class SecurityUtil {
 
@@ -16,11 +20,12 @@ public class SecurityUtil {
         return BCrypt.checkpw(passwordFlat, hash);
     }
 
-    public static boolean checkString(String string) {
-        boolean ret = false;
-        if (string != null) {
-
-            String lowered = string.toLowerCase();
+    public static boolean checkBadString(String string) {
+        boolean check = false;
+        if (string == null || string.isBlank()) {
+           check = true;
+        }else{
+             String lowered = string.toLowerCase();
 
             // Lista de caracteres sospechosos
             String[] dangerousPatterns = {
@@ -31,13 +36,13 @@ public class SecurityUtil {
 
             for (String pattern : dangerousPatterns) {
                 if (lowered.contains(pattern)) {
-                    ret = false;
+                    check = true;
                     break;
                 }
             }
         }
 
-        return ret;
+        return check;
     }
 
 }

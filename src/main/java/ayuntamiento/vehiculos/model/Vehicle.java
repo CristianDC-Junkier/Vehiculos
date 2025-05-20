@@ -5,6 +5,14 @@ import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 
+/**
+ * Clase entidad que se utiliza para guardar 
+ * los datos de los vehiculos
+ * 
+ * @author Ramón Iglesias
+ * @since 2025-05-09
+ * @version 1.0
+ */
 public class Vehicle {
 
     private long id;
@@ -12,7 +20,7 @@ public class Vehicle {
     private String brand;
     private String model;
     private VehicleStatus type;
-    private LocalDate itv;
+    private LocalDate itv_rent;
     private LocalDate insurance;
     
     public enum VehicleStatus {
@@ -21,8 +29,8 @@ public class Vehicle {
         Prestado
     }
 
-    private static final String ITV_DATE_FORMAT = PropertiesUtil.getProperty("ITV_DATE_FORMAT");
-    private static final DateTimeFormatter formatter_ITV = DateTimeFormatter.ofPattern(ITV_DATE_FORMAT);
+    private static final String ITV_RENT_DATE_FORMAT = PropertiesUtil.getProperty("ITV_RENT_DATE_FORMAT");
+    private static final DateTimeFormatter formatter_ITV_Rent = DateTimeFormatter.ofPattern(ITV_RENT_DATE_FORMAT);
     private static final String INSURANCE_DATE_FORMAT = PropertiesUtil.getProperty("INSURANCE_DATE_FORMAT");
     private static final DateTimeFormatter formatter_INSURANCE = DateTimeFormatter.ofPattern(INSURANCE_DATE_FORMAT);
 
@@ -30,12 +38,12 @@ public class Vehicle {
     public Vehicle() {
     }
 
-    public Vehicle(String nameplate, String brand, String model, int type, String itvString, String insuranceString) {
+    public Vehicle(String nameplate, String brand, String model, int type, String itv_rentString, String insuranceString) {
         this.nameplate = nameplate;
         this.brand = brand;
         this.model = model;
         this.type = VehicleStatus.values()[type];
-        this.itv = parseITV(itvString);
+        this.itv_rent = parseITV_Rent(itv_rentString);
         this.insurance = parseInsurance(insuranceString);
     }
 
@@ -54,11 +62,11 @@ public class Vehicle {
     public String getModel() { return model; }
     public void setModel(String model) { this.model = model; }
 
-    public LocalDate getItvDate() { return itv; }
-    public void setItvDate(LocalDate itv) { this.itv = itv; }
+    public LocalDate getItv_RentDate() { return itv_rent; }
+    public void setItv_RentDate(LocalDate itv) { this.itv_rent = itv; }
 
-    public String getItv() { return itv.format(formatter_ITV); }
-    public void setItv(String itvString) { this.itv = parseITV(itvString); }
+    public String getItv_Rent() { return itv_rent.format(formatter_ITV_Rent); }
+    public void setItv_Rent(String itvString) { this.itv_rent = parseITV_Rent(itvString); }
     
     public LocalDate getInsuranceDate() { return this.insurance; }
     public void setInsuranceDate(LocalDate insurance) { this.insurance = insurance; }
@@ -67,8 +75,8 @@ public class Vehicle {
     public void setInsurance(String dateString) { this.insurance = parseInsurance(dateString); }
 
     
-    private LocalDate parseITV(String itvString) {
-        YearMonth ym = YearMonth.parse(itvString, formatter_ITV);
+    private LocalDate parseITV_Rent(String dateString) {
+        YearMonth ym = YearMonth.parse(dateString, formatter_ITV_Rent);
         return ym.atEndOfMonth();
     }
 

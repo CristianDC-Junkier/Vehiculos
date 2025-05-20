@@ -15,8 +15,8 @@ import java.util.Optional;
  * de los datos de los usarios
  *
  * @author Cristian
- * @version 1.0
  * @since 2025-05-09
+ * @version 1.2
  */
 public class UserDAO implements IDao<User> {
 

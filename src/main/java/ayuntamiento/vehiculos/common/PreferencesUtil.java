@@ -1,5 +1,6 @@
 package ayuntamiento.vehiculos.common;
 
+import ayuntamiento.vehiculos.model.Preferences;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;
@@ -8,8 +9,13 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 /**
+ * Clase que se encarga de controlar las preferencias
+ * de todos los datos sobre algunas
+ * opciones elegida por el usuario
  *
- * @author Cristian
+ * @author Cristian Delgado Cruz
+ * @since 2025-05-14
+ * @version 1.0
  */
 public class PreferencesUtil {
 

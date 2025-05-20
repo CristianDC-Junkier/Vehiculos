@@ -57,12 +57,12 @@ public class VehicleController extends BaseController implements Initializable {
     
     public void anadir(Vehicle vehicle){
         vehicles.save(vehicle);
-        Refresh(vehicleTable, vehicles.findAll());
+        refreshTable(vehicleTable, vehicles.findAll());
     }
     
     public void modificar(Vehicle vehicle){
         vehicles.modify(vehicle);
-        Refresh(vehicleTable, vehicles.findAll());
+        refreshTable(vehicleTable, vehicles.findAll());
     }
     
     public void eliminar(){
@@ -70,7 +70,7 @@ public class VehicleController extends BaseController implements Initializable {
             error("Debe seleccionar un vehiculo de la tabla");
         } else {
             vehicles.delete(vehicleTable.getSelectionModel().getSelectedItem());
-            Refresh(vehicleTable, vehicles.findAll());
+            refreshTable(vehicleTable, vehicles.findAll());
         }
         
     }

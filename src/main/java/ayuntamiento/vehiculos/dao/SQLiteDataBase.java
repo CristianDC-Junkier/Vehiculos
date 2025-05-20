@@ -1,5 +1,6 @@
 package ayuntamiento.vehiculos.dao;
 
+import ayuntamiento.vehiculos.common.LoggerUtil;
 import ayuntamiento.vehiculos.common.PropertiesUtil;
 import ayuntamiento.vehiculos.common.SecurityUtil;
 import java.io.File;
@@ -13,33 +14,37 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 /**
- *
+ * Controlador que controla el acceso a la 
+ * base de datos SQLite y su creación
+ * 
  * @author Cristian
+ * @since 2025-05-08
+ * @version 1.2
  */
 public class SQLiteDataBase {
 
     private static final String DB_PATH = System.getenv("APPDATA") + File.separator + PropertiesUtil.getProperty("DB_URL");
     private static final String DB_URL = "jdbc:sqlite:" + DB_PATH + File.separator + "data.db";
 
-    public static boolean online = false;
 
     public static void create() {
         try {
-            // Crear el directorio de la base de datos si no existe
             Files.createDirectories(Paths.get(DB_PATH));
         } catch (IOException e) {
-            System.err.println("Error creando el directorio de la base de datos:");
-            e.printStackTrace();
+            LoggerUtil.log("Error creando el directorio de la base de datos:");
         }
     }
 
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(DB_URL);
     }
-
+    
+    /**
+     * Inicializa la Base de datos, creando las tablas si no existen
+     * y añadiendo el usuario administador por defecto
+     */
     public static void initialize() {
         try (Connection conn = getConnection(); Statement stmt = conn.createStatement()) {
-            // Crear tabla de vehículos si no existe
             String sql = """
                 CREATE TABLE IF NOT EXISTS vehiculos (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -52,8 +57,7 @@ public class SQLiteDataBase {
                 );
             """;
             stmt.execute(sql);
-
-            // Aquí puedes añadir más sentencias para otras tablas si las necesitas
+            
             sql = """
                 CREATE TABLE IF NOT EXISTS usuarios (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -65,8 +69,7 @@ public class SQLiteDataBase {
             stmt.execute(sql);
 
         } catch (SQLException e) {
-            System.err.println("Error inicializando la base de datos:");
-            e.printStackTrace();
+            LoggerUtil.log("Error inicializando la base de datos, no se pudieron crear las tablas");
         }
 
         //Usuario Administrador
@@ -82,10 +85,9 @@ public class SQLiteDataBase {
             pstmt.executeUpdate();
 
         } catch (SQLException e) {
-            System.err.println("Error insertando usuario:");
+            LoggerUtil.log("Error iniciando la base de datos, no se pudo añadir el adiminstrador principal");
             e.printStackTrace();
         }
 
-        online = true;
     }
 }

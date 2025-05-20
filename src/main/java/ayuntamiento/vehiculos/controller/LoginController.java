@@ -42,6 +42,8 @@ public class LoginController extends BaseController implements Initializable {
                 User userlog = usuarioS.findByCredentials(userField.getText(), passField.getText());
                 rememberUser(userlog);
                 App.setRoot("home", "Inicio");
+                setdirReturn("home");
+                setTitle("Inicio");
             } catch (LoginException ex) {
                 wrongUser(ex.getErrorCode(), ex.getMessage());
             } catch (IOException ex) {

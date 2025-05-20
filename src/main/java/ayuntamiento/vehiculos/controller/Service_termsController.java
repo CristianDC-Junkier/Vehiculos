@@ -4,8 +4,11 @@
  */
 package ayuntamiento.vehiculos.controller;
 
+import ayuntamiento.vehiculos.app.App;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 
 /**
@@ -15,6 +18,11 @@ import javafx.fxml.Initializable;
  */
 public class Service_termsController extends BaseController implements Initializable {
 
+    @FXML
+    private void back() throws IOException{
+        App.setRoot(getdirReturn(), getTitle());
+    }
+    
     /**
      * Initializes the controller class.
      */

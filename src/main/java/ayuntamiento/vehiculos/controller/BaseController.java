@@ -1,6 +1,8 @@
 package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.app.App;
+import ayuntamiento.vehiculos.common.LoggerUtil;
+import ayuntamiento.vehiculos.controller.InfoController.DialogResult;
 import ayuntamiento.vehiculos.service.UserService;
 import java.io.IOException;
 import java.util.List;
@@ -25,6 +27,15 @@ public abstract class BaseController {
     public void error(String error) {
         Stage parentStage = (Stage) father.getScene().getWindow();
         ErrorController.showErrorDialog(parentStage, error);
+    }
+    
+    public DialogResult info(String info, boolean needConfirmation) {
+        Stage parentStage = (Stage) father.getScene().getWindow();
+        return InfoController.showInfoDialog(parentStage, info, needConfirmation);
+    }
+    
+    public void log(String msg) {
+         LoggerUtil.log(msg);
     }
 
     public void showUserOption() {

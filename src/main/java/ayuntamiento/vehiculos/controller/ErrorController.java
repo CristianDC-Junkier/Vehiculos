@@ -62,7 +62,7 @@ public class ErrorController {
             errorController.getDialogStage().setTitle("Error");
             errorController.getDialogStage().initModality(javafx.stage.Modality.APPLICATION_MODAL);
             errorController.getDialogStage().initOwner(parentStage);
-            errorController.getDialogStage().getIcons().add(new Image(ErrorController.class.getResourceAsStream("/ayuntamiento/vehiculos/icons/error.png")));
+            errorController.getDialogStage().getIcons().add(new Image(ErrorController.class.getResourceAsStream("/ayuntamiento/vehiculos/icons/icon-error.png")));
 
             // Establecer la escena y mostrar el diálogo
             Scene scene = new Scene(page, 350, 250);

@@ -17,7 +17,7 @@ import java.util.List;
  * Clase que se se encarga de escribir los diferentes logs de la aplicación para
  * registrar los movimientos de cada usuario y sus fallos.
  *
- * @author Cristian
+ * @author Cristian Delgado Cruz
  * @version 1.0
  * @since 2025-05-09
  */
@@ -113,14 +113,16 @@ public class LoggerUtil {
     }
     /**
      * Escribe un mensaje en el archivo de log cuando
-     * aun no se inicio sesión
+     * se inicio sesión
      *
      * @param mensaje mensaje que se escribe en el log 
+     * @param user el usuario que esta conectado
+     * 
      */
     public static void log(String mensaje, User user) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(FULLPATH, true))) {
             String timestamp = new SimpleDateFormat(TIME_FORMAT).format(new Date());
-            writer.write("User: " + user.getUsername() + "with Type: " + user.getType().name() + " - "  + timestamp + " - " + mensaje + "\n");
+            writer.write("User: " + user.getUsername() + " with Type: " + user.getType().name() + " - "  + timestamp + " - " + mensaje + "\n");
         } catch (IOException e) {
             System.err.println("Error al escribir en el log: " + e.getMessage());
         }

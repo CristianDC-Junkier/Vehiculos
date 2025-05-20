@@ -70,7 +70,7 @@
                         <Insets bottom="3.0" />
                     </HBox.margin>
                 </Label>
-                <Label onMouseClicked="#privacity" style="-fx-cursor: hand;" styleClass="privacity" stylesheets="@../styles/global.css" text="Terminos de Privacidad">
+                <Label onMouseClicked="#serviceterms" style="-fx-cursor: hand;" styleClass="privacity" stylesheets="@../styles/global.css" text="Términos de Servicio">
                     <HBox.margin>
                         <Insets bottom="3.0" right="25.0" />
                     </HBox.margin>

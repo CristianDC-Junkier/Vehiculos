@@ -66,16 +66,6 @@ public abstract class BaseController {
     }
 
     @FXML
-    public void privacity() {
-        //SIN HACER
-        System.out.println("Términos de privacidad clickeados");
-    }
-
-    /**
-     * Cambiar la dirección del menú de usuarios/perfil segun
-     * el usuario
-     */
-    @FXML
     private void userspanel() throws IOException {
         if (UserService.getUsuarioLog().getType().ordinal() == 1) {
             App.setRoot("user", "Usuarios");
@@ -93,6 +83,11 @@ public abstract class BaseController {
     private void exit() throws IOException {
         UserService.setUsuarioLog(null);
         App.setRoot("login", "Login");
+    }
+    
+    @FXML 
+    private void serviceterms() throws IOException{
+        App.setRoot("service_terms", "Terminos de Servicio");
     }
 
     @FXML

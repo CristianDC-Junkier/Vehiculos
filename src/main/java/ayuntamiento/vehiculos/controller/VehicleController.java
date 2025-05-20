@@ -97,9 +97,6 @@ public class VehicleController extends BaseController implements Initializable {
             vehicleTable.getItems().add(vehicle);
         }
         
-        vehicleTable.setPlaceholder(new Label("Lista vacia"));
-        
-        
-    }    
-    
+        vehicleTable.setPlaceholder(new Label("Lista vacia")); 
+    }      
 }

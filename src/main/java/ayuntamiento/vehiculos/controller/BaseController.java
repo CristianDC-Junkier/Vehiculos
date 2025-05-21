@@ -28,6 +28,21 @@ public abstract class BaseController {
     @FXML
     private Label users;
     
+    private static String dirReturn = "login";
+    private static String title = "Login";
+    
+    public static void setdirReturn(String dir){
+        BaseController.dirReturn = dir;
+    }
+    public static String getdirReturn() {
+        return BaseController.dirReturn;
+    }
+    public static void setTitle(String title){
+        BaseController.title = title;
+    }
+    public static String getTitle() {
+        return BaseController.title;
+    }
 
     /**
      * Muestra un dialogo de error modal
@@ -70,8 +85,13 @@ public abstract class BaseController {
     private void userspanel() throws IOException {
         if (UserService.getUsuarioLog().getType().ordinal() == 1) {
             App.setRoot("user", "Usuarios");
+            setdirReturn("user");
+            setTitle("Usuarios");
+            
         } else {
             App.setRoot("profile", "Mi Perfil");
+            setdirReturn("profile");
+            setTitle("Mi Perfil");
         }
     }
 
@@ -84,11 +104,14 @@ public abstract class BaseController {
     private void exit() throws IOException {
         UserService.setUsuarioLog(null);
         App.setRoot("login", "Login");
+        setdirReturn("login");
+        setTitle("Login");
     }
     
     @FXML 
     private void serviceterms() throws IOException{
         App.setRoot("service_terms", "Terminos de Servicio");
+        
     }
 
     @FXML

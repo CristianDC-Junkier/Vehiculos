@@ -1,6 +1,7 @@
 package ayuntamiento.vehiculos.common;
 
 import ayuntamiento.vehiculos.model.User;
+import ayuntamiento.vehiculos.service.UserService;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -19,7 +20,7 @@ import java.util.List;
  *
  * @author Cristian Delgado Cruz
  * @since 2025-05-09
- * @version 1.0
+ * @version 1.2
  */
 public class LoggerUtil {
 
@@ -33,7 +34,7 @@ public class LoggerUtil {
 
     static {
         try {
-            Files.createDirectories(Paths.get(LOG_PATH));  
+            Files.createDirectories(Paths.get(LOG_PATH));
 
             String fechaHoy = new SimpleDateFormat(DATE_FORMAT).format(new Date());
             FULLPATH = LOG_PATH + File.separator + "log_" + fechaHoy + ".txt";
@@ -53,7 +54,7 @@ public class LoggerUtil {
             File logFile = new File(FULLPATH);
             String fechaActual = new SimpleDateFormat(DATE_FORMAT).format(new Date());
             String horaActual = new SimpleDateFormat(TIME_FORMAT).format(new Date());
-            
+
             if (!logFile.exists()) {
                 // Si el log no existe, crearlo y agregar "Conexión 1"
                 try (BufferedWriter writer = new BufferedWriter(new FileWriter(logFile, true))) {
@@ -94,33 +95,26 @@ public class LoggerUtil {
     }
 
     /**
-     * Escribe un mensaje en el archivo de log cuando
-     * aun no se inicio sesión
+     * Escribe un mensaje en el archivo de log 
      *
-     * @param mensaje mensaje que se escribe en el log 
+     * @param mensaje mensaje que se escribe en el log
      */
     public static void log(String mensaje) {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(FULLPATH, true))) {
-            String timestamp = new SimpleDateFormat(TIME_FORMAT).format(new Date());
-            writer.write("Not Login - " + timestamp + " - " + mensaje + "\n");
-        } catch (IOException e) {
-            System.err.println("Error al escribir en el log: " + e.getMessage());
-        }
-    }
-    /**
-     * Escribe un mensaje en el archivo de log cuando
-     * se inicio sesión
-     *
-     * @param mensaje mensaje que se escribe en el log 
-     * @param user el usuario que esta conectado
-     * 
-     */
-    public static void log(String mensaje, User user) {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(FULLPATH, true))) {
-            String timestamp = new SimpleDateFormat(TIME_FORMAT).format(new Date());
-            writer.write("User: " + user.getUsername() + " with Type: " + user.getType().name() + " - "  + timestamp + " - " + mensaje + "\n");
-        } catch (IOException e) {
-            System.err.println("Error al escribir en el log: " + e.getMessage());
+        User user = UserService.getUsuarioLog();
+        if (UserService.getUsuarioLog() == null) {
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(FULLPATH, true))) {
+                String timestamp = new SimpleDateFormat(TIME_FORMAT).format(new Date());
+                writer.write("Not Login - " + timestamp + " - " + mensaje + "\n");
+            } catch (IOException e) {
+                System.err.println("Error al escribir en el log sin usuario: " + e.getMessage());
+            }
+        } else {
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(FULLPATH, true))) {
+                String timestamp = new SimpleDateFormat(TIME_FORMAT).format(new Date());
+                writer.write("User: " + user.getUsername() + " with Type: " + user.getType().name() + " - " + timestamp + " - " + mensaje + "\n");
+            } catch (IOException e) {
+                System.err.println("Error al escribir en el log con usuario, " + user.getUsername() + " en: " + e.getMessage());
+            }
         }
     }
 }

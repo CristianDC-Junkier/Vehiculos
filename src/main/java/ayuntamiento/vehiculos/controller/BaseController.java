@@ -24,9 +24,10 @@ import javafx.stage.Stage;
 public abstract class BaseController {
 
     @FXML
-    private Node father;
+    protected Node father;
     @FXML
     private Label users;
+    
 
     /**
      * Muestra un dialogo de error modal

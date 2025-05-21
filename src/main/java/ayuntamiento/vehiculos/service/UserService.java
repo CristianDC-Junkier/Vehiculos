@@ -93,7 +93,6 @@ public class UserService {
         return deleted;
     }
 
-    //REALIZADO
     public User findByCredentials(String user, String password) throws LoginException {
         User credential = usersList.stream()
                 .filter(userF -> userF.getUsername().equals(user))
@@ -111,7 +110,7 @@ public class UserService {
                 if (userLog.getType().ordinal() == 0) {
                     usersList = null;
                 }
-                LoggerUtil.log("Conectado", userLog);
+                LoggerUtil.log("Usuario conectado Conectado");
                 BackupUtil.createBackup();
             }
         }

@@ -3,19 +3,24 @@ package ayuntamiento.vehiculos.controller;
 import ayuntamiento.vehiculos.model.Vehicle;
 import ayuntamiento.vehiculos.service.VehicleService;
 import java.net.URL;
+
 import java.time.LocalDate;
 import java.time.Period;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
+
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+
 import javafx.scene.Node;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.CategoryAxis;
@@ -88,7 +93,7 @@ public class StadisticsController extends BaseController implements Initializabl
         Map<String, Map<String, Integer>> dataMap = new HashMap<>();
 
         for (Vehicle v : list) {
-            String type = v.getModel();
+            String type = v.getType().name();
             if (!TYPES.contains(type)) {
                 continue;
             }
@@ -179,7 +184,7 @@ public class StadisticsController extends BaseController implements Initializabl
 
         // Contabilizar los datos según el criterio ITV
         for (Vehicle v : list) {
-            String type = v.getModel();
+            String type = v.getType().name();
             if (!TYPES.contains(type)) {
                 continue;
             }
@@ -267,7 +272,7 @@ public class StadisticsController extends BaseController implements Initializabl
         int propioCount = 0;
 
         for (Vehicle v : list) {
-            String type = v.getModel();
+            String type = v.getType().name();
             switch (type) {
                 case "Alquilado" ->
                     alquiladoCount++;
@@ -345,20 +350,20 @@ public class StadisticsController extends BaseController implements Initializabl
             totalVehiclesCount++;
 
             if (selectedType == null) {
-                if (v.getModel().equals("Propio")) {
+                if (v.getType().name().equals("Propio")) {
                     typeUseCount++;
                 } else {
                     typeNotCount++;
                 }
             } else {
-                if (v.getModel().equals(selectedType)) {
+                if (v.getType().name().equals(selectedType)) {
                     typeUseCount++;
                 } else {
                     typeNotCount++;
                 }
             }
 
-            if (selectedType == null || v.getModel().equals(selectedType)) {
+            if (selectedType == null || v.getType().name().equals(selectedType)) {
                 LocalDate itvDate = v.getItv_RentDate();
                 String itvCategory = getCategoryByDate(itvDate);
                 if (itvCategory.equals("1 año - 6 meses") || itvCategory.equals("< 6 meses")) {
@@ -406,7 +411,7 @@ public class StadisticsController extends BaseController implements Initializabl
             selectedType = vehicleType;
             List<Vehicle> filtered = new ArrayList<>();
             for (Vehicle v : listVehicles) {
-                if (v.getModel().equals(vehicleType)) {
+                if (v.getType().name().equals(vehicleType)) {
                     filtered.add(v);
                 }
             }

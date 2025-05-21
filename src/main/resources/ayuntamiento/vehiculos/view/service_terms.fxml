@@ -22,7 +22,7 @@
                </image>
             </ImageView>
             <Pane HBox.hgrow="ALWAYS" />
-            <ImageView fitHeight="30.0" fitWidth="160.0" onMouseClicked="#back" pickOnBounds="true" preserveRatio="true" styleClass="glow">
+            <ImageView fitHeight="30.0" fitWidth="160.0" onMouseClicked="#backpanel" pickOnBounds="true" preserveRatio="true" styleClass="glow">
                <image>
                   <Image url="@../icons/global_return.png" />
                </image>

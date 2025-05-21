@@ -1,6 +1,6 @@
 package ayuntamiento.vehiculos.controller;
 
-import ayuntamiento.vehiculos.app.App;
+import ayuntamiento.vehiculos.common.ManagerUtil;
 import ayuntamiento.vehiculos.controller.InfoController.DialogResult;
 import ayuntamiento.vehiculos.service.UserService;
 
@@ -28,21 +28,7 @@ public abstract class BaseController {
     @FXML
     private Label users;
     
-    private static String dirReturn = "login";
-    private static String title = "Login";
     
-    public static void setdirReturn(String dir){
-        BaseController.dirReturn = dir;
-    }
-    public static String getdirReturn() {
-        return BaseController.dirReturn;
-    }
-    public static void setTitle(String title){
-        BaseController.title = title;
-    }
-    public static String getTitle() {
-        return BaseController.title;
-    }
 
     /**
      * Muestra un dialogo de error modal
@@ -84,33 +70,29 @@ public abstract class BaseController {
     @FXML
     private void userspanel() throws IOException {
         if (UserService.getUsuarioLog().getType().ordinal() == 1) {
-            App.setRoot("user", "Usuarios");
-            setdirReturn("user");
-            setTitle("Usuarios");
+            ManagerUtil.moveTo("user");
             
         } else {
-            App.setRoot("profile", "Mi Perfil");
-            setdirReturn("profile");
-            setTitle("Mi Perfil");
+            ManagerUtil.moveTo("profile");
+            
         }
     }
 
     @FXML
     private void backpanel() throws IOException {
-        App.setRoot("home", "Inicio");
+        ManagerUtil.goBack();
     }
 
     @FXML
     private void exit() throws IOException {
         UserService.setUsuarioLog(null);
-        App.setRoot("login", "Login");
-        setdirReturn("login");
-        setTitle("Login");
+        ManagerUtil.moveTo("login");
+        
     }
     
     @FXML 
     private void serviceterms() throws IOException{
-        App.setRoot("service_terms", "Terminos de Servicio");
+        ManagerUtil.moveTo("service_terms");
         
     }
 

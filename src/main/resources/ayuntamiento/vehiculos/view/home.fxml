@@ -64,7 +64,7 @@
             </Label>
                 <HBox alignment="CENTER" spacing="50.0">
                     <children>
-                        <VBox alignment="CENTER" onMouseClicked="#vehiclespanel" spacing="10.0" styleClass="glow" stylesheets="@../styles/global.css">
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="glow" stylesheets="@../styles/global.css">
                             <children>
                         <StackPane onMouseClicked="#vehiclespanel" prefHeight="120.0" prefWidth="100.0" stylesheets="@../styles/home.css">
                            <children>
@@ -147,7 +147,10 @@
                               </ImageView>
                               <StackPane fx:id="notificationsAlert" prefHeight="150.0" prefWidth="200.0" visible="false">
                                  <children>
-                                    <Circle radius="20.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0">
+                                    <Circle fx:id="notificationsCircle" radius="20.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0">
+                                       <StackPane.margin>
+                                          <Insets bottom="75.0" left="75.0" />
+                                       </StackPane.margin>
                                        <fill>
                                           <RadialGradient centerX="0.5" centerY="0.4848484992980957" focusAngle="90.0" radius="0.5">
                                              <stops>
@@ -156,12 +159,17 @@
                                                       <Color red="1.0" green="1.0" blue="1.0" />
                                                    </color>
                                                 </Stop>
-                                                <Stop offset="0.41559596888028094">
+                                                <Stop offset="0.006729475100942127">
                                                    <color>
                                                       <Color red="1.0" green="1.0" blue="1.0" />
                                                    </color>
                                                 </Stop>
-                                                <Stop offset="0.5531628532974425">
+                                                <Stop offset="0.1410333847618421">
+                                                   <color>
+                                                      <Color red="1.0" green="1.0" blue="1.0" />
+                                                   </color>
+                                                </Stop>
+                                                <Stop offset="0.7065948855989231">
                                                    <color>
                                                       <Color red="1.0" blue="0.0833333358168602" />
                                                    </color>
@@ -174,11 +182,8 @@
                                              </stops>
                                           </RadialGradient>
                                        </fill>
-                                       <StackPane.margin>
-                                          <Insets bottom="75.0" left="75.0" />
-                                       </StackPane.margin>
                                     </Circle>
-                                    <Label fx:id="notificationsCount" text="5">
+                                    <Label fx:id="notificationsCount" text="0">
                                        <StackPane.margin>
                                           <Insets bottom="75.0" left="75.0" />
                                        </StackPane.margin>

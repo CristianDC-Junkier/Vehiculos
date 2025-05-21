@@ -279,7 +279,7 @@ public class PDFService {
                 canvas.setFillColor(ColorConstants.RED);
             }
             canvas.moveText(columnX[5] - columnX[4], 0);
-            canvas.showText(v.getItv_Rent());
+            canvas.showText(v.getItv_rent());
 
             if (wType == 3 || wType == 1) {
                 canvas.setFillColor(ColorConstants.RED);
@@ -333,7 +333,7 @@ public class PDFService {
                 canvas.setFillColor(ColorConstants.RED);
             }
             canvas.moveText(columnX[5] - columnX[4], 0);
-            canvas.showText(v.getItv_Rent());
+            canvas.showText(v.getItv_rent());
 
             if (wType == 3 || wType == 1) {
                 canvas.setFillColor(ColorConstants.RED);

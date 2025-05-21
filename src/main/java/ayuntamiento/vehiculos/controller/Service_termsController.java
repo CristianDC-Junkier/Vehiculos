@@ -18,11 +18,7 @@ import javafx.fxml.Initializable;
  */
 public class Service_termsController extends BaseController implements Initializable {
 
-    @FXML
-    private void back() throws IOException{
-        App.setRoot(getdirReturn(), getTitle());
-    }
-    
+        
     /**
      * Initializes the controller class.
      */

@@ -65,7 +65,7 @@ public class Vehicle {
     public LocalDate getItv_RentDate() { return itv_rent; }
     public void setItv_RentDate(LocalDate itv) { this.itv_rent = itv; }
 
-    public String getItv_Rent() { return itv_rent.format(formatter_ITV_Rent); }
+    public String getItv_rent() { return itv_rent.format(formatter_ITV_Rent); }
     public void setItv_Rent(String itvString) { this.itv_rent = parseITV_Rent(itvString); }
     
     public LocalDate getInsuranceDate() { return this.insurance; }

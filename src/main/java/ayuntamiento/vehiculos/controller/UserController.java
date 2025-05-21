@@ -1,7 +1,7 @@
 package ayuntamiento.vehiculos.controller;
 
-import ayuntamiento.vehiculos.app.App;
 import ayuntamiento.vehiculos.common.LoggerUtil;
+import ayuntamiento.vehiculos.common.ManagerUtil;
 import ayuntamiento.vehiculos.common.SecurityUtil;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -139,7 +139,7 @@ public class UserController extends BaseController implements Initializable {
                 if(UserService.getUsuarioLog().getId() == userMod.getId() 
                         && userMod.getType().ordinal() == 0){
                     try {
-                        App.setRoot("profile", "Mi Perfil");
+                        ManagerUtil.moveTo("profile", "Mi Perfil");
                     } catch (IOException ex) {
                         LoggerUtil.log("Error al pasar a la vista de perfil desde el modificar el propio usuario"
                                 + ", después de eliminar el estatus de administrador.");

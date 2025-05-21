@@ -138,7 +138,7 @@ public class ActionVehicleController implements Initializable {
             brandTF.setText(selected.getBrand());
             modelTF.setText(selected.getModel());
             typeCB.setValue(selected.getType());
-            itvTF.setText(selected.getItv_Rent());
+            itvTF.setText(selected.getItv_rent());
             insuranceTF.setText(selected.getInsurance());
             
         }

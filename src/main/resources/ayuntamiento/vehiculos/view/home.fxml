@@ -64,7 +64,7 @@
             </Label>
                 <HBox alignment="CENTER" spacing="50.0">
                     <children>
-                        <VBox alignment="CENTER" onMouseClicked="#vehiclespanel" spacing="10.0" styleClass="glow" stylesheets="@../styles/global.css">
+                        <VBox alignment="CENTER" spacing="10.0" styleClass="glow" stylesheets="@../styles/global.css">
                             <children>
                         <StackPane onMouseClicked="#vehiclespanel" prefHeight="120.0" prefWidth="100.0" stylesheets="@../styles/home.css">
                            <children>

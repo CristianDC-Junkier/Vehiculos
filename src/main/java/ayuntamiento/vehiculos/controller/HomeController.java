@@ -1,7 +1,7 @@
 
 package ayuntamiento.vehiculos.controller;
 
-import ayuntamiento.vehiculos.app.App;
+import ayuntamiento.vehiculos.common.ManagerUtil;
 import ayuntamiento.vehiculos.service.NotificationService;
 import ayuntamiento.vehiculos.service.UserService;
 
@@ -39,19 +39,19 @@ public class HomeController extends BaseController implements Initializable {
     
     @FXML
     private void vehiclespanel() throws IOException {
-        App.setRoot("vehicle","Vehículos");
+        ManagerUtil.moveTo("vehicle","Vehículos");
     }
     @FXML
     private void notificationspanel() throws IOException {
-        App.setRoot("notification","Notificaciones");
+        ManagerUtil.moveTo("notification","Notificaciones");
     }
     @FXML
     private void stadisticspanel() throws IOException {
-        App.setRoot("stadistics","Estadísticas");
+        ManagerUtil.moveTo("stadistics","Estadísticas");
     }
     @FXML
     private void pdfspanel() throws IOException {
-        App.setRoot("pdf","Generador de PDFs");
+        ManagerUtil.moveTo("pdf","Generador de PDFs");
     }
     
     private void setNotifications(){

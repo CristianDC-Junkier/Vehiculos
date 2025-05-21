@@ -1,7 +1,7 @@
 package ayuntamiento.vehiculos.controller;
 
-import ayuntamiento.vehiculos.app.App;
 import ayuntamiento.vehiculos.common.LoggerUtil;
+import ayuntamiento.vehiculos.common.ManagerUtil;
 import ayuntamiento.vehiculos.common.PreferencesUtil;
 import ayuntamiento.vehiculos.common.SecurityUtil;
 import ayuntamiento.vehiculos.exception.LoginException;
@@ -51,9 +51,7 @@ public class LoginController extends BaseController implements Initializable {
             } else {
                 User userlog = usuarioS.findByCredentials(userField.getText(), passField.getText());
                 rememberUser(userlog);
-                App.setRoot("home", "Inicio");
-                setdirReturn("home");
-                setTitle("Inicio");
+                ManagerUtil.moveTo("home", "Inicio");
             }
         } catch (LoginException ex) {
             wrongUser(ex.getErrorCode(), ex.getMessage());

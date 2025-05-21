@@ -34,7 +34,7 @@ public class VehicleDAO implements IDao<Vehicle>{
             stmt.setString(2, vehiculo.getBrand());
             stmt.setString(3, vehiculo.getModel());
             stmt.setInt(4, vehiculo.getType().ordinal());
-            stmt.setString(5, vehiculo.getItv_Rent());
+            stmt.setString(5, vehiculo.getItv_rent());
             stmt.setString(6, vehiculo.getInsurance());
             int affectedRows = stmt.executeUpdate();
 
@@ -66,7 +66,7 @@ public class VehicleDAO implements IDao<Vehicle>{
             stmt.setString(2, vehiculo.getBrand());
             stmt.setString(3, vehiculo.getModel());
             stmt.setInt(4, vehiculo.getType().ordinal());
-            stmt.setString(5, vehiculo.getItv_Rent());
+            stmt.setString(5, vehiculo.getItv_rent());
             stmt.setString(6, vehiculo.getInsurance());
             stmt.setLong(7, vehiculo.getId());
             

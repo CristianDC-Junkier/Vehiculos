@@ -30,11 +30,11 @@ public class VehicleDAO implements IDao<Vehicle>{
         try (Connection conn = SQLiteDataBase.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            stmt.setString(1, vehiculo.getNameplate());
+            stmt.setString(1, vehiculo.getNumplate());
             stmt.setString(2, vehiculo.getBrand());
             stmt.setString(3, vehiculo.getModel());
             stmt.setInt(4, vehiculo.getType().ordinal());
-            stmt.setString(5, vehiculo.getItv_Rent());
+            stmt.setString(5, vehiculo.getItv_rent());
             stmt.setString(6, vehiculo.getInsurance());
             int affectedRows = stmt.executeUpdate();
 
@@ -62,11 +62,11 @@ public class VehicleDAO implements IDao<Vehicle>{
         try( Connection conn = SQLiteDataBase.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)){
             
-            stmt.setString(1, vehiculo.getNameplate());
+            stmt.setString(1, vehiculo.getNumplate());
             stmt.setString(2, vehiculo.getBrand());
             stmt.setString(3, vehiculo.getModel());
             stmt.setInt(4, vehiculo.getType().ordinal());
-            stmt.setString(5, vehiculo.getItv_Rent());
+            stmt.setString(5, vehiculo.getItv_rent());
             stmt.setString(6, vehiculo.getInsurance());
             stmt.setLong(7, vehiculo.getId());
             
@@ -133,11 +133,11 @@ public class VehicleDAO implements IDao<Vehicle>{
             while (rs.next()) {
                 Vehicle v = new Vehicle();
                 v.setId(rs.getInt("id"));
-                v.setNameplate(rs.getString("nameplate"));
+                v.setNumplate(rs.getString("nameplate"));
                 v.setBrand(rs.getString("brand"));
                 v.setModel(rs.getString("model"));
                 v.setType(rs.getInt("type"));
-                v.setItv_Rent(rs.getString("itv"));
+                v.setItv_rent(rs.getString("itv"));
                 v.setInsurance(rs.getString("insurance"));
                 lista.add(v);
             }

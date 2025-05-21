@@ -16,7 +16,7 @@ import java.time.format.DateTimeFormatter;
 public class Vehicle {
 
     private long id;
-    private String nameplate;
+    private String numplate;
     private String brand;
     private String model;
     private VehicleStatus type;
@@ -39,7 +39,7 @@ public class Vehicle {
     }
 
     public Vehicle(String nameplate, String brand, String model, int type, String itv_rentString, String insuranceString) {
-        this.nameplate = nameplate;
+        this.numplate = nameplate;
         this.brand = brand;
         this.model = model;
         this.type = VehicleStatus.values()[type];
@@ -53,8 +53,8 @@ public class Vehicle {
     public long getId() { return id; }
     public void setId(long id) { this.id = id; }
 
-    public String getNameplate() { return nameplate; }
-    public void setNameplate(String nameplate) { this.nameplate = nameplate; }
+    public String getNumplate() { return numplate; }
+    public void setNumplate(String numplate) { this.numplate = numplate; }
 
     public String getBrand() { return brand; }
     public void setBrand(String brand) { this.brand = brand; }
@@ -65,8 +65,8 @@ public class Vehicle {
     public LocalDate getItv_RentDate() { return itv_rent; }
     public void setItv_RentDate(LocalDate itv) { this.itv_rent = itv; }
 
-    public String getItv_Rent() { return itv_rent.format(formatter_ITV_Rent); }
-    public void setItv_Rent(String itvString) { this.itv_rent = parseITV_Rent(itvString); }
+    public String getItv_rent() { return itv_rent.format(formatter_ITV_Rent); }
+    public void setItv_rent(String itvString) { this.itv_rent = parseITV_Rent(itvString); }
     
     public LocalDate getInsuranceDate() { return this.insurance; }
     public void setInsuranceDate(LocalDate insurance) { this.insurance = insurance; }

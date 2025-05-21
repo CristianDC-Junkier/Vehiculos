@@ -109,11 +109,11 @@ public class ActionVehicleController implements Initializable {
             insuranceTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
         }else{
             result = new Vehicle();
-            result.setNameplate(numplateTF.getText());
+            result.setNumplate(numplateTF.getText());
             result.setBrand(brandTF.getText());
             result.setModel(modelTF.getText());
             result.setType(typeCB.getValue().ordinal());
-            result.setItv_Rent(itvTF.getText());
+            result.setItv_rent(itvTF.getText());
             result.setInsurance(insuranceTF.getText());
             if(mode == "Mod") result.setId(selected.getId());
 
@@ -134,11 +134,11 @@ public class ActionVehicleController implements Initializable {
         else if (mode == "Mod"){
             actionButton.setText("Modificar");
             
-            numplateTF.setText(selected.getNameplate());
+            numplateTF.setText(selected.getNumplate());
             brandTF.setText(selected.getBrand());
             modelTF.setText(selected.getModel());
             typeCB.setValue(selected.getType());
-            itvTF.setText(selected.getItv_Rent());
+            itvTF.setText(selected.getItv_rent());
             insuranceTF.setText(selected.getInsurance());
             
         }

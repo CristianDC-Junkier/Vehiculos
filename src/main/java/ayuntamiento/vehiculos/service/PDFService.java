@@ -260,7 +260,7 @@ public class PDFService {
             canvas.beginText();
 
             canvas.moveText(columnX[0], y);
-            canvas.showText(v.getNameplate());
+            canvas.showText(v.getNumplate());
 
             canvas.moveText(columnX[1] - columnX[0], 0);
             canvas.showText(v.getBrand());
@@ -279,7 +279,7 @@ public class PDFService {
                 canvas.setFillColor(ColorConstants.RED);
             }
             canvas.moveText(columnX[5] - columnX[4], 0);
-            canvas.showText(v.getItv_Rent());
+            canvas.showText(v.getItv_rent());
 
             if (wType == 3 || wType == 1) {
                 canvas.setFillColor(ColorConstants.RED);
@@ -314,7 +314,7 @@ public class PDFService {
             canvas.beginText();
 
             canvas.moveText(columnX[0], y);
-            canvas.showText(v.getNameplate());
+            canvas.showText(v.getNumplate());
 
             canvas.moveText(columnX[1] - columnX[0], 0);
             canvas.showText(v.getBrand());
@@ -333,7 +333,7 @@ public class PDFService {
                 canvas.setFillColor(ColorConstants.RED);
             }
             canvas.moveText(columnX[5] - columnX[4], 0);
-            canvas.showText(v.getItv_Rent());
+            canvas.showText(v.getItv_rent());
 
             if (wType == 3 || wType == 1) {
                 canvas.setFillColor(ColorConstants.RED);

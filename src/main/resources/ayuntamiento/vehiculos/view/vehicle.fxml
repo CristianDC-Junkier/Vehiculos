@@ -160,9 +160,13 @@
                <columns>
                   <TableColumn fx:id="idColumn" maxWidth="500.0" prefWidth="50.0" text="ID" />
                   <TableColumn fx:id="numplateColumn" maxWidth="500.0" prefWidth="100.0" text="Matricula" />
-                  <TableColumn fx:id="brandColumn" maxWidth="500.0" prefWidth="150.0" text="Marca" />
-                  <TableColumn fx:id="modelColumn" maxWidth="500.0" minWidth="0.0" prefWidth="150.0" text="Modelo" />
-                  <TableColumn fx:id="typeColumn" prefWidth="200.0" text="Propiedad" />
+                  <TableColumn fx:id="vehicleColumn" maxWidth="500.0" prefWidth="150.0" text="Vehiculo" />
+                  <TableColumn fx:id="destinationColumn" maxWidth="500.0" minWidth="0.0" prefWidth="150.0" text="Destino" />
+                  <TableColumn fx:id="typeColumn" prefWidth="200.0" text="Titularidad" />
+                  <TableColumn fx:id="statusColumn" prefWidth="200.0" text="Estado" />
+                  <TableColumn fx:id="allocationColumn" prefWidth="200.0" text="Asignación" />
+                  <TableColumn fx:id="kms_last_checkColumn" prefWidth="200.0" text="Kms Revisión" />
+                  <TableColumn fx:id="last_checkColumn" prefWidth="200.0" text="Última Revisión" />
                   <TableColumn fx:id="itv_rentColumn" maxWidth="500.0" prefWidth="150.0" text="ITV/Alquiler" />
                   <TableColumn fx:id="insuranceColumn" maxWidth="500.0" prefWidth="150.0" text="Seguro" />
                </columns>

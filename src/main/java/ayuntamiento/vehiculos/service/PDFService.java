@@ -263,10 +263,10 @@ public class PDFService {
             canvas.showText(v.getNumplate());
 
             canvas.moveText(columnX[1] - columnX[0], 0);
-            canvas.showText(v.getBrand());
+            canvas.showText(v.getVehicle());
 
-            canvas.moveText(columnX[2] - columnX[1], 0);
-            canvas.showText(v.getModel());
+            /*canvas.moveText(columnX[2] - columnX[1], 0);
+            canvas.showText(v.getModel());*/
 
             canvas.moveText(columnX[3] - columnX[2], 0);
             canvas.showText(v.getType().toString());
@@ -317,10 +317,10 @@ public class PDFService {
             canvas.showText(v.getNumplate());
 
             canvas.moveText(columnX[1] - columnX[0], 0);
-            canvas.showText(v.getBrand());
+            canvas.showText(v.getVehicle());
 
-            canvas.moveText(columnX[2] - columnX[1], 0);
-            canvas.showText(v.getModel());
+            /*canvas.moveText(columnX[2] - columnX[1], 0);
+            canvas.showText(v.getModel());*/
 
             canvas.moveText(columnX[3] - columnX[2], 0);
             canvas.showText(v.getType().toString());

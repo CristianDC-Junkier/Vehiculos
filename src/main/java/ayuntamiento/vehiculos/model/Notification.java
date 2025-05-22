@@ -14,17 +14,15 @@ import ayuntamiento.vehiculos.model.Vehicle.VehicleStatus;
 public class Notification {
     
     private String numberplate;
-    private String brand;
-    private String model;
+    private String vehicle;
     private Vehicle.VehicleStatus type;
     private String warning;
 
     public Notification() {}
 
-    public Notification(String numberplate, String brand, String model, int type, String warning) {
+    public Notification(String numberplate, String vehicle, int type, String warning) {
         this.numberplate = numberplate;
-        this.brand = brand;
-        this.model = model;
+        this.vehicle = vehicle;
         this.type = VehicleStatus.values()[type];
         this.warning = warning;
     }
@@ -33,11 +31,8 @@ public class Notification {
     public String getNumberplate() { return numberplate; }
     public void setNumberplate(String matricula) { this.numberplate = matricula; }
 
-    public String getBrand() { return brand; }
-    public void setBrand(String marca) { this.brand = marca; }
-
-    public String getModel() { return model; }
-    public void setModel(String modelo) { this.model = modelo; }
+    public String getVehicle() { return vehicle; }
+    public void setVehicle(String vehicle) { this.vehicle = vehicle; }
 
     public VehicleStatus getType() { return type; }
     public void setType(int type) { this.type = VehicleStatus.values()[type]; }

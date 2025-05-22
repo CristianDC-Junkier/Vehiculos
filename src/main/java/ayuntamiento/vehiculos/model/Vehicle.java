@@ -17,16 +17,19 @@ public class Vehicle {
 
     private long id;
     private String numplate;
-    private String brand;
-    private String model;
+    private String vehicle;
+    private String destination;
     private VehicleStatus type;
+    private String status;
+    private String allocation;
+    private int kms_last_check;
+    private LocalDate last_check;
     private LocalDate itv_rent;
     private LocalDate insurance;
     
     public enum VehicleStatus {
-        Propio,
-        Alquilado,
-        Prestado
+        Propiedad,
+        Alquiler
     }
 
     private static final String ITV_RENT_DATE_FORMAT = PropertiesUtil.getProperty("ITV_RENT_DATE_FORMAT");
@@ -38,11 +41,16 @@ public class Vehicle {
     public Vehicle() {
     }
 
-    public Vehicle(String nameplate, String brand, String model, int type, String itv_rentString, String insuranceString) {
-        this.numplate = nameplate;
-        this.brand = brand;
-        this.model = model;
+    public Vehicle(String numplate, String vehicle, String destination, int type, String status, 
+                   String allocation, int kms_last_check, String last_check, String itv_rentString, String insuranceString) {
+        this.numplate = numplate;
+        this.vehicle = vehicle;
+        this.destination = destination;
         this.type = VehicleStatus.values()[type];
+        this.status = status;
+        this.allocation = allocation;
+        this.kms_last_check = kms_last_check;
+        this.last_check = parseITV_Rent(last_check);
         this.itv_rent = parseITV_Rent(itv_rentString);
         this.insurance = parseInsurance(insuranceString);
     }
@@ -56,11 +64,26 @@ public class Vehicle {
     public String getNumplate() { return numplate; }
     public void setNumplate(String numplate) { this.numplate = numplate; }
 
-    public String getBrand() { return brand; }
-    public void setBrand(String brand) { this.brand = brand; }
+    public String getVehicle() { return vehicle; }
+    public void setVehicle(String vehicle) { this.vehicle = vehicle; }
 
-    public String getModel() { return model; }
-    public void setModel(String model) { this.model = model; }
+    public String getDestination() { return destination; }
+    public void setDestination(String destination) { this.destination = destination; }
+    
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+    
+    public String getAllocation() { return allocation; }
+    public void setAllocation(String allocation) { this.allocation = allocation; }
+    
+    public int getKmsLastCheck() { return kms_last_check; }
+    public void setKmsLastCheck(int kms_last_check) { this.kms_last_check = kms_last_check; }
+    
+    public LocalDate getLast_CheckDate() { return last_check; }
+    public void setLast_CheckDate(LocalDate last_check) { this.last_check = last_check; }
+
+    public String getLast_Check() { return last_check.format(formatter_ITV_Rent); }
+    public void setLast_Check(String last_checkString) { this.last_check = parseITV_Rent(last_checkString); }
 
     public LocalDate getItv_RentDate() { return itv_rent; }
     public void setItv_RentDate(LocalDate itv) { this.itv_rent = itv; }

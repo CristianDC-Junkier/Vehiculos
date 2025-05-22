@@ -44,27 +44,24 @@ public class VehicleController extends BaseController implements Initializable {
         vehicleS = new VehicleService();
     }
 
-    @FXML
-    private TableView<Vehicle> vehicleTable;
-    @FXML
-    private TableColumn idColumn;
-    @FXML
-    private TableColumn numplateColumn;
-    @FXML
-    private TableColumn brandColumn;
-    @FXML
-    private TableColumn modelColumn;
-    @FXML
-    private TableColumn typeColumn;
-    @FXML
-    private TableColumn itv_rentColumn;
-    @FXML
-    private TableColumn insuranceColumn;
+    @FXML private TableView<Vehicle> vehicleTable;
+    @FXML private TableColumn idColumn;
+    @FXML private TableColumn numplateColumn;
+    @FXML private TableColumn vehicleColumn;
+    @FXML private TableColumn destinationColumn;
+    @FXML private TableColumn typeColumn;
+    @FXML private TableColumn statusColumn;
+    @FXML private TableColumn allocationColumn;
+    @FXML private TableColumn kms_last_checkColumn;
+    @FXML private TableColumn last_checkColumn;
+    @FXML private TableColumn itv_rentColumn;
+    @FXML private TableColumn insuranceColumn;
+    
 
     @FXML
     private Label amount;
     @FXML
-    private TextField brand;
+    private TextField vehicle;
     @FXML
     private TextField numplate;
     @FXML
@@ -124,9 +121,13 @@ public class VehicleController extends BaseController implements Initializable {
 
         idColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, Long>("id"));
         numplateColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("numplate"));
-        brandColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("brand"));
-        modelColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("model"));
+        vehicleColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("vehicle"));
+        destinationColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("destination"));
         typeColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, VehicleStatus>("type"));
+        statusColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("status"));
+        allocationColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("allocation"));
+        kms_last_checkColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, Integer>("kms_last_check"));
+        last_checkColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, LocalDate>("last_check"));
         itv_rentColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, LocalDate>("itv_rent"));
         insuranceColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, LocalDate>("insurance"));
 
@@ -186,7 +187,7 @@ public class VehicleController extends BaseController implements Initializable {
     }
 
     private void applyAllFilters() {
-        String brandText = brand.getText().toLowerCase().trim();
+        String vehicleText = vehicle.getText().toLowerCase().trim();
         String plateText = numplate.getText().toLowerCase().trim();
         String selectedType = type.getValue() == null ? "Todos" : type.getValue().toString();
         LocalDate selectedItvDate = itv_rent.getValue();
@@ -194,7 +195,7 @@ public class VehicleController extends BaseController implements Initializable {
 
         List<Vehicle> filtered = vehicleS.findAll().stream()
                 .filter(v
-                        -> (brandText.isEmpty() || (v.getBrand() != null && v.getBrand().toLowerCase().contains(brandText)))
+                        -> (vehicleText.isEmpty() || (v.getVehicle() != null && v.getVehicle().toLowerCase().contains(vehicleText)))
                 && (plateText.isEmpty() || (v.getNumplate() != null && v.getNumplate().toLowerCase().contains(plateText)))
                 && (selectedType.equals("Todos") || (v.getType() != null && v.getType().toString().equalsIgnoreCase(selectedType)))
                 && (selectedItvDate == null || (v.getItv_rent() != null && v.getItv_RentDate().isBefore(selectedItvDate)))

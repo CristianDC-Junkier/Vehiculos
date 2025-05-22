@@ -66,11 +66,11 @@ public class UserController extends BaseController implements Initializable {
     */
     @FXML
     private void add(){
-        if(SecurityUtil.checkBadString(addUserNameTF.getText())){
+        if(SecurityUtil.checkBadOrEmptyString(addUserNameTF.getText())){
             LoggerUtil.log("Error al añadir un usuario, el nombre esta en blanco o utiliza un patrón sospechoso: " + addUserNameTF.getText());
             error("El nombre no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
             addUserNameTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-        }else if(SecurityUtil.checkBadString(addUserPassTF.getText())){
+        }else if(SecurityUtil.checkBadOrEmptyString(addUserPassTF.getText())){
             LoggerUtil.log("Error al añadir un usuario, la contraseña esta en blanco o utiliza un patrón sospechoso: " + addUserPassTF.getText());
             error("La contaseña no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
             addUserPassTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
@@ -110,11 +110,11 @@ public class UserController extends BaseController implements Initializable {
         if(userTable.getSelectionModel().getSelectedItem() == null){
             error("Debe seleccionar un usuario de la tabla");
         }
-        else if(SecurityUtil.checkBadString(modUserNameTF.getText())){
+        else if(SecurityUtil.checkBadOrEmptyString(modUserNameTF.getText())){
             LoggerUtil.log("Error al modificar un usuario, el nombre esta en blanco o utiliza un patrón sospechoso: " + modUserNameTF.getText());
             error("El nombre no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
             modUserNameTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-        }else if(SecurityUtil.checkBadString(modUserPassTF.getText())){
+        }else if(SecurityUtil.checkBadOrEmptyString(modUserPassTF.getText())){
             LoggerUtil.log("Error al modificar un usuario, la contraseña esta en blanco o utiliza un patrón sospechoso: " + modUserNameTF.getText());
             error("La contraseña no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
             modUserPassTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");

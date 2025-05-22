@@ -4,12 +4,12 @@ import ayuntamiento.vehiculos.common.LoggerUtil;
 import ayuntamiento.vehiculos.common.SecurityUtil;
 import ayuntamiento.vehiculos.model.Vehicle;
 import ayuntamiento.vehiculos.model.Vehicle.VehicleStatus;
+import ayuntamiento.vehiculos.model.Vehicle.VehicleType;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 import java.net.URL;
@@ -26,27 +26,35 @@ public class ActionVehicleController implements Initializable {
     public static Vehicle getvResult() {
         return vResult;
     }
-    private Stage dialogStage; 
+    private Stage dialogStage;
 
     @FXML
     private Label titleLabel;
     @FXML
+    private TextField destinationTF;
+    @FXML
     private TextField numplateTF;
     @FXML
-    private TextField brandTF;
+    private TextField vehicleTF;
     @FXML
-    private TextField modelTF;
+    private TextField allocationTF;
+    @FXML
+    private ChoiceBox<VehicleType> typeCB;
+    @FXML
+    private ChoiceBox<VehicleStatus> statusCB;
     @FXML
     private DatePicker itvrentDP;
     @FXML
     private DatePicker insuranceDP;
     @FXML
+    private TextField km_lastCheckTF;
+    @FXML
+    private DatePicker lastCheckDP;
+    @FXML
     private ImageView imageITVRent;
     @FXML
     private Button actionButton;
-    @FXML
-    private ChoiceBox<VehicleStatus> typeCB;
-    
+
     private void setDialogStage(Stage dialogStage) {
         this.dialogStage = dialogStage;
     }
@@ -54,7 +62,6 @@ public class ActionVehicleController implements Initializable {
     private Stage getDialogStage() {
         return dialogStage;
     }
-
 
     public static void showActionVehicle(Stage parent, Vehicle selected) throws Exception {
         try {
@@ -78,9 +85,9 @@ public class ActionVehicleController implements Initializable {
             }
 
             // Establecer la escena y mostrar el diálogo
-            Scene scene = new Scene(page, 625, 525);
+            Scene scene = new Scene(page, 700, 600);
             controller.getDialogStage().setScene(scene);
-            controller.getDialogStage().showAndWait(); 
+            controller.getDialogStage().showAndWait();
 
         } catch (Exception e) {
             LoggerUtil.log("Error al cargar el diálogo de acción: " + e.getMessage());
@@ -90,7 +97,11 @@ public class ActionVehicleController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        typeCB.getItems().setAll(VehicleStatus.values());
+        statusCB.getItems().setAll(VehicleStatus.values());
+        statusCB.setValue(VehicleStatus.Buen_Estado);
+        typeCB.getItems().setAll(VehicleType.values());
+        typeCB.setValue(VehicleType.Propiedad);
+
         typeCB.valueProperty().addListener((obs, oldType, newType) -> changeType());
 
         if (vSelected == null) {
@@ -102,6 +113,14 @@ public class ActionVehicleController implements Initializable {
             populateFields();
         }
 
+        km_lastCheckTF.setTextFormatter(new TextFormatter<>(change -> {
+            String newText = change.getControlNewText();
+            if (newText.matches("\\d*")) {
+                return change;
+            }
+            return null;
+        }));
+
     }
 
     @FXML
@@ -112,12 +131,16 @@ public class ActionVehicleController implements Initializable {
         }
 
         vResult = new Vehicle();
+        vResult.setDestination(destinationTF.getText().isBlank() ? "-" : destinationTF.getText());
         vResult.setNumplate(numplateTF.getText());
-        vResult.setBrand(brandTF.getText());
-        vResult.setModel(modelTF.getText());
+        vResult.setVehicle(vehicleTF.getText());
+        vResult.setAllocation(allocationTF.getText().isBlank() ? "-" : allocationTF.getText());
         vResult.setType(typeCB.getValue().ordinal());
+        vResult.setStatus(statusCB.getValue().ordinal());
         vResult.setItv_RentDate(itvrentDP.getValue());
         vResult.setInsuranceDate(insuranceDP.getValue());
+        vResult.setKmsLastCheck(km_lastCheckTF.getText().isBlank() ? null : Integer.valueOf(km_lastCheckTF.getText()));
+        vResult.setLast_CheckDate(lastCheckDP.getValue());
 
         if (vSelected != null) {
             vResult.setId(vSelected.getId());
@@ -125,55 +148,66 @@ public class ActionVehicleController implements Initializable {
 
         dialogStage.close();
     }
-    
+
     @FXML
-    private void numplateChange(){
-         numplateTF.setStyle("");
+    private void numplateChange() {
+        numplateTF.setStyle("");
     }
-    
-    private void changeType(){
-        if(typeCB.getValue() == VehicleStatus.Propio){
-            
-        }else if(typeCB.getValue() == VehicleStatus.Alquilado){
-            //
+
+    @FXML
+    private void destinationChange() {
+        destinationTF.setStyle("");
+    }
+
+    @FXML
+    private void vehicleChange() {
+        vehicleTF.setStyle("");
+    }
+
+    @FXML
+    private void allocationChange() {
+        allocationTF.setStyle("");
+    }
+
+    private void changeType() {
+        if (typeCB.getValue() != VehicleType.Alquiler) {
+            insuranceDP.setDisable(false);
+            imageITVRent.setImage(new Image(getClass().getResource("/ayuntamiento/vehiculos/icons/car-itv.png").toExternalForm()));
+        } else {
+            insuranceDP.setDisable(true);
+            imageITVRent.setImage(new Image(getClass().getResource("/ayuntamiento/vehiculos/icons/car-rent.png").toExternalForm()));
         }
     }
 
     private void populateFields() {
+        destinationTF.setText(vSelected.getDestination());
         numplateTF.setText(vSelected.getNumplate());
-        brandTF.setText(vSelected.getBrand());
-        modelTF.setText(vSelected.getModel());
+        vehicleTF.setText(vSelected.getVehicle());
+        allocationTF.setText(vSelected.getAllocation());
         typeCB.setValue(vSelected.getType());
+        statusCB.setValue(vSelected.getStatus());
         itvrentDP.setValue(vSelected.getItv_RentDate());
         insuranceDP.setValue(vSelected.getInsuranceDate());
+        km_lastCheckTF.setText(String.valueOf(vSelected.getKmsLastCheck()));
+        lastCheckDP.setValue(vSelected.getLast_CheckDate());
+
     }
 
     private boolean checkFields() {
         boolean correct = true;
         String errorStyle = "-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);";
 
-        if (SecurityUtil.checkBadString(numplateTF.getText())) {
+        if (SecurityUtil.checkBadString(destinationTF.getText())) {
+            destinationTF.setStyle(errorStyle);
+            correct = false;
+        } else if (SecurityUtil.checkBadOrEmptyString(numplateTF.getText())) {
             numplateTF.setStyle(errorStyle);
             correct = false;
-        }
-        if (SecurityUtil.checkBadString(brandTF.getText())) {
-            brandTF.setStyle(errorStyle);
+        } else if (SecurityUtil.checkBadOrEmptyString(vehicleTF.getText())) {
+            vehicleTF.setStyle(errorStyle);
             correct = false;
-        }
-        if (SecurityUtil.checkBadString(modelTF.getText())) {
-            modelTF.setStyle(errorStyle);
-            correct = false;
-        }
-        if (typeCB.getValue() == null) {
-            typeCB.setStyle(errorStyle);
-            correct = false;
-        }
-        if (itvrentDP.getValue() == null) {
-            itvrentDP.setStyle(errorStyle);
-            correct = false;
-        }
-        if (insuranceDP.getValue() == null) {
-            insuranceDP.setStyle(errorStyle);
+        } else if (SecurityUtil.checkBadString(allocationTF.getText())) {
+            allocationTF.setStyle(errorStyle);
             correct = false;
         }
 

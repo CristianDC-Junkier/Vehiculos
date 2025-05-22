@@ -20,9 +20,34 @@ public class SecurityUtil {
         return BCrypt.checkpw(passwordFlat, hash);
     }
 
-    public static boolean checkBadString(String string) {
+    public static boolean checkBadOrEmptyString(String string) {
         boolean check = false;
         if (string == null || string.isBlank()) {
+           check = true;
+        }else{
+             String lowered = string.toLowerCase();
+
+            // Lista de caracteres sospechosos
+            String[] dangerousPatterns = {
+                "select ", "insert ", "update ", "delete ",
+                "drop ", "alter ", "create ", "--", ";", "'",
+                "\"", "/*", "*/", "xp_", "exec", "union "
+            };
+
+            for (String pattern : dangerousPatterns) {
+                if (lowered.contains(pattern)) {
+                    check = true;
+                    break;
+                }
+            }
+        }
+
+        return check;
+    }
+    
+    public static boolean checkBadString(String string) {
+        boolean check = false;
+        if (string == null ) {
            check = true;
         }else{
              String lowered = string.toLowerCase();

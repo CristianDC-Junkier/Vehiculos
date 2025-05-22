@@ -42,10 +42,10 @@ public class LoginController extends BaseController implements Initializable {
     public void login() {
         try {
             usuarioS.rechargeList();
-            if (SecurityUtil.checkBadString(userField.getText())) {
+            if (SecurityUtil.checkBadOrEmptyString(userField.getText())) {
                 LoggerUtil.log("Error en el login, el usuario no fue encontrado");
                 wrongUser(1000, "El nombre no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
-            } else if (SecurityUtil.checkBadString(passField.getText())) {
+            } else if (SecurityUtil.checkBadOrEmptyString(passField.getText())) {
                 LoggerUtil.log("Error en el login, la contraseña no es valida");
                 wrongUser(2000, "La contaseña no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
             } else {

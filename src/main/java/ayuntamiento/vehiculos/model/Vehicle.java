@@ -6,9 +6,8 @@ import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 
 /**
- * Clase entidad que se utiliza para guardar 
- * los datos de los vehiculos
- * 
+ * Clase entidad que se utiliza para guardar los datos de los vehiculos
+ *
  * @author Ramón Iglesias
  * @since 2025-05-09
  * @version 1.0
@@ -22,23 +21,29 @@ public class Vehicle {
     private VehicleType type;
     private VehicleStatus status;
     private String allocation;
-    private int kms_last_check;
+    private Integer kms_last_check;
     private LocalDate last_check;
     private LocalDate itv_rent;
     private LocalDate insurance;
-    
+
     public enum VehicleType {
         Propiedad,
         Alquiler,
         Otro
     }
+
     public enum VehicleStatus {
         Buen_Estado,
         Mal_Estado,
         Averiado,
         Reparado,
         Fuera_de_Servicio,
-        Otro
+        Otro;
+
+        @Override
+        public String toString() {
+            return name().replace('_', ' ');
+        }
     }
 
     private static final String ITV_RENT_DATE_FORMAT = PropertiesUtil.getProperty("ITV_RENT_DATE_FORMAT");
@@ -50,8 +55,8 @@ public class Vehicle {
     public Vehicle() {
     }
 
-    public Vehicle(String numplate, String vehicle, String destination, int type, int status, 
-                   String allocation, int kms_last_check, String last_check, String itv_rentString, String insuranceString) {
+    public Vehicle(String numplate, String vehicle, String destination, Integer type, Integer status,
+            String allocation, Integer kms_last_check, String last_check, String itv_rentString, String insuranceString) {
         this.numplate = numplate;
         this.vehicle = vehicle;
         this.destination = destination;
@@ -64,49 +69,118 @@ public class Vehicle {
         this.insurance = parseInsurance(insuranceString);
     }
 
-    public VehicleType getType() { return type; }
-    public void setType(int type) { this.type = VehicleType.values()[type]; }
+    public VehicleType getType() {
+        return type;
+    }
 
-    public long getId() { return id; }
-    public void setId(long id) { this.id = id; }
+    public void setType(Integer type) {
+        this.type = VehicleType.values()[type];
+    }
 
-    public String getNumplate() { return numplate; }
-    public void setNumplate(String numplate) { this.numplate = numplate; }
+    public long getId() {
+        return id;
+    }
 
-    public String getVehicle() { return vehicle; }
-    public void setVehicle(String vehicle) { this.vehicle = vehicle; }
+    public void setId(long id) {
+        this.id = id;
+    }
 
-    public String getDestination() { return destination; }
-    public void setDestination(String destination) { this.destination = destination; }
-    
-    public VehicleStatus getStatus() { return status; }
-    public void setStatus(int status) { this.status = VehicleStatus.values()[status]; }
-    
-    public String getAllocation() { return allocation; }
-    public void setAllocation(String allocation) { this.allocation = allocation; }
-    
-    public int getKmsLastCheck() { return kms_last_check; }
-    public void setKmsLastCheck(int kms_last_check) { this.kms_last_check = kms_last_check; }
-    
-    public LocalDate getLast_CheckDate() { return last_check; }
-    public void setLast_CheckDate(LocalDate last_check) { this.last_check = last_check; }
+    public String getNumplate() {
+        return numplate;
+    }
 
-    public String getLast_Check() { return last_check.format(formatter_ITV_Rent); }
-    public void setLast_Check(String last_checkString) { this.last_check = parseITV_Rent(last_checkString); }
+    public void setNumplate(String numplate) {
+        this.numplate = numplate;
+    }
 
-    public LocalDate getItv_RentDate() { return itv_rent; }
-    public void setItv_RentDate(LocalDate itv) { this.itv_rent = itv; }
+    public String getVehicle() {
+        return vehicle;
+    }
 
-    public String getItv_rent() { return itv_rent.format(formatter_ITV_Rent); }
-    public void setItv_rent(String itvString) { this.itv_rent = parseITV_Rent(itvString); }
-    
-    public LocalDate getInsuranceDate() { return this.insurance; }
-    public void setInsuranceDate(LocalDate insurance) { this.insurance = insurance; }
-    
-    public String getInsurance() { return insurance.format(formatter_INSURANCE); }
-    public void setInsurance(String dateString) { this.insurance = parseInsurance(dateString); }
+    public void setVehicle(String vehicle) {
+        this.vehicle = vehicle;
+    }
 
-    
+    public String getDestination() {
+        return destination;
+    }
+
+    public void setDestination(String destination) {
+        this.destination = destination;
+    }
+
+    public VehicleStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(Integer status) {
+        this.status = VehicleStatus.values()[status];
+    }
+
+    public String getAllocation() {
+        return allocation;
+    }
+
+    public void setAllocation(String allocation) {
+        this.allocation = allocation;
+    }
+
+    public Integer getKmsLastCheck() {
+        return kms_last_check;
+    }
+
+    public void setKmsLastCheck(Integer kms_last_check) {
+        this.kms_last_check = kms_last_check;
+    }
+
+    public LocalDate getLast_CheckDate() {
+        return last_check;
+    }
+
+    public void setLast_CheckDate(LocalDate last_check) {
+        this.last_check = last_check;
+    }
+
+    public String getLast_Check() {
+        return last_check.format(formatter_ITV_Rent);
+    }
+
+    public void setLast_Check(String last_checkString) {
+        this.last_check = parseITV_Rent(last_checkString);
+    }
+
+    public LocalDate getItv_RentDate() {
+        return itv_rent;
+    }
+
+    public void setItv_RentDate(LocalDate itv) {
+        this.itv_rent = itv;
+    }
+
+    public String getItv_rent() {
+        return itv_rent.format(formatter_ITV_Rent);
+    }
+
+    public void setItv_rent(String itvString) {
+        this.itv_rent = parseITV_Rent(itvString);
+    }
+
+    public LocalDate getInsuranceDate() {
+        return this.insurance;
+    }
+
+    public void setInsuranceDate(LocalDate insurance) {
+        this.insurance = insurance;
+    }
+
+    public String getInsurance() {
+        return insurance.format(formatter_INSURANCE);
+    }
+
+    public void setInsurance(String dateString) {
+        this.insurance = parseInsurance(dateString);
+    }
+
     private LocalDate parseITV_Rent(String dateString) {
         YearMonth ym = YearMonth.parse(dateString, formatter_ITV_Rent);
         return ym.atEndOfMonth();

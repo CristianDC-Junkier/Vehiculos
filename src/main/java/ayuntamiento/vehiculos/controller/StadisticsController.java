@@ -8,11 +8,13 @@ import java.time.LocalDate;
 import java.time.Period;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
+import java.util.stream.Collectors;
 
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -61,13 +63,15 @@ public class StadisticsController extends BaseController implements Initializabl
     private String selectedType;
 
     private static final List<String> CATEGORIES = List.of("> 2 años", "2 años - 1 año", "1 año - 6 meses", "< 6 meses");
-    private static final List<String> TYPES = List.of("Alquilado", "Prestado", "Propio");
+    private static final List<String> TYPES = Arrays.stream(Vehicle.VehicleType.values())
+            .map(Enum::name)
+            .collect(Collectors.toList());
     private static final Color[] COLORS = {Color.RED, Color.DARKRED, Color.CRIMSON, Color.DARKSALMON};
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();
-        
+
         selectedType = null;
         vehicleS = new VehicleService();
         listVehicles = vehicleS.findAll();

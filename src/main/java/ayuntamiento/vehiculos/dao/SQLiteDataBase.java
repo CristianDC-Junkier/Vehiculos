@@ -50,7 +50,7 @@ public class SQLiteDataBase {
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     numplate TEXT NOT NULL UNIQUE,
                     vehicle TEXT NOT NULL,
-                    destination TEXT NOT NULL,
+                    destination TEXT,
                     type TEXT NOT NULL,
                     status TEXT NOT NULL,
                     allocation TEXT,

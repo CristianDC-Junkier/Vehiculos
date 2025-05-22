@@ -2,7 +2,6 @@ package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.common.PropertiesUtil;
 import static ayuntamiento.vehiculos.controller.BaseController.refreshTable;
-import ayuntamiento.vehiculos.model.Notification;
 import java.net.URL;
 import java.util.ResourceBundle;
 import java.time.LocalDate;
@@ -98,12 +97,12 @@ public class VehicleController extends BaseController implements Initializable {
 
     @FXML
     private void add() {
-        showActionDialog("Add");
+        showActionDialog(0);
     }
 
     @FXML
     private void modify() {
-        showActionDialog("Mod");
+        showActionDialog(1);
     }
 
     @FXML
@@ -134,7 +133,8 @@ public class VehicleController extends BaseController implements Initializable {
         vehicleTable.setPlaceholder(new Label("No existen vehículos"));
 
         // Filtro de tipo
-        type.getItems().addAll("Todos", "Propio", "Alquilado", "Prestado");
+        type.getItems().add("Todos");
+        type.getItems().add(VehicleStatus.values());
         type.getSelectionModel().selectFirst();
         type.valueProperty().addListener((obs, oldType, newType) -> applyAllFilters());
 
@@ -152,18 +152,25 @@ public class VehicleController extends BaseController implements Initializable {
 
     }
 
-    public void showActionDialog(String mode) {
-        ActionVehicleController.setMode(mode);
-        if (mode == "Mod" && vehicleTable.getSelectionModel().getSelectedItem() == null) {
+    public void showActionDialog(int mode) {
+        if (mode == 1 && vehicleTable.getSelectionModel().getSelectedItem() == null) {
             error("Debe seleccionar un vehiculo de la tabla");
         } else {
-            ActionVehicleController.setSelected(vehicleTable.getSelectionModel().getSelectedItem());
-            ActionVehicleController.showActionVehicle((Stage) father.getScene().getWindow());
-
-            if (mode == "Add") {
-                anadir(ActionVehicleController.getResult());
-            } else if (mode == "Mod") {
-                modificar(ActionVehicleController.getResult());
+            try {
+                ActionVehicleController.showActionVehicle((Stage) father.getScene().getWindow(), vehicleTable.getSelectionModel().getSelectedItem());
+                Vehicle vResult = ActionVehicleController.getvResult();
+                if (vResult != null) {
+                    if (mode == 0) {
+                        anadir(ActionVehicleController.getvResult());
+                        info("El Vehículo fue añadido correctamente", false);
+                    } else if (mode == 1) {
+                        modificar(ActionVehicleController.getvResult());
+                        info("El Vehículo fue modificado correctamente", false);
+                    }
+                    refreshTable(vehicleTable, vehicleS.findAll());
+                }
+            } catch (Exception ex) {
+                error(ex.getMessage());
             }
         }
     }

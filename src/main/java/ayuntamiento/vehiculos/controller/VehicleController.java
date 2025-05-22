@@ -17,6 +17,7 @@ import javafx.stage.Stage;
 import ayuntamiento.vehiculos.service.VehicleService;
 import ayuntamiento.vehiculos.model.Vehicle;
 import ayuntamiento.vehiculos.model.Vehicle.VehicleStatus;
+import ayuntamiento.vehiculos.model.Vehicle.VehicleType;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -123,8 +124,8 @@ public class VehicleController extends BaseController implements Initializable {
         numplateColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("numplate"));
         vehicleColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("vehicle"));
         destinationColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("destination"));
-        typeColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, VehicleStatus>("type"));
-        statusColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("status"));
+        typeColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, VehicleType>("type"));
+        statusColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, VehicleStatus>("status"));
         allocationColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("allocation"));
         kms_last_checkColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, Integer>("kms_last_check"));
         last_checkColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, LocalDate>("last_check"));
@@ -135,7 +136,7 @@ public class VehicleController extends BaseController implements Initializable {
 
         // Filtro de tipo
         type.getItems().add("Todos");
-        type.getItems().add(VehicleStatus.values());
+        type.getItems().add(VehicleType.values());
         type.getSelectionModel().selectFirst();
         type.valueProperty().addListener((obs, oldType, newType) -> applyAllFilters());
 

@@ -19,17 +19,26 @@ public class Vehicle {
     private String numplate;
     private String vehicle;
     private String destination;
-    private VehicleStatus type;
-    private String status;
+    private VehicleType type;
+    private VehicleStatus status;
     private String allocation;
     private int kms_last_check;
     private LocalDate last_check;
     private LocalDate itv_rent;
     private LocalDate insurance;
     
-    public enum VehicleStatus {
+    public enum VehicleType {
         Propiedad,
-        Alquiler
+        Alquiler,
+        Otro
+    }
+    public enum VehicleStatus {
+        Buen_Estado,
+        Mal_Estado,
+        Averiado,
+        Reparado,
+        Fuera_de_Servicio,
+        Otro
     }
 
     private static final String ITV_RENT_DATE_FORMAT = PropertiesUtil.getProperty("ITV_RENT_DATE_FORMAT");
@@ -41,13 +50,13 @@ public class Vehicle {
     public Vehicle() {
     }
 
-    public Vehicle(String numplate, String vehicle, String destination, int type, String status, 
+    public Vehicle(String numplate, String vehicle, String destination, int type, int status, 
                    String allocation, int kms_last_check, String last_check, String itv_rentString, String insuranceString) {
         this.numplate = numplate;
         this.vehicle = vehicle;
         this.destination = destination;
-        this.type = VehicleStatus.values()[type];
-        this.status = status;
+        this.type = VehicleType.values()[type];
+        this.status = VehicleStatus.values()[status];
         this.allocation = allocation;
         this.kms_last_check = kms_last_check;
         this.last_check = parseITV_Rent(last_check);
@@ -55,8 +64,8 @@ public class Vehicle {
         this.insurance = parseInsurance(insuranceString);
     }
 
-    public VehicleStatus getType() { return type; }
-    public void setType(int type) { this.type = VehicleStatus.values()[type]; }
+    public VehicleType getType() { return type; }
+    public void setType(int type) { this.type = VehicleType.values()[type]; }
 
     public long getId() { return id; }
     public void setId(long id) { this.id = id; }
@@ -70,8 +79,8 @@ public class Vehicle {
     public String getDestination() { return destination; }
     public void setDestination(String destination) { this.destination = destination; }
     
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
+    public VehicleStatus getStatus() { return status; }
+    public void setStatus(int status) { this.status = VehicleStatus.values()[status]; }
     
     public String getAllocation() { return allocation; }
     public void setAllocation(String allocation) { this.allocation = allocation; }

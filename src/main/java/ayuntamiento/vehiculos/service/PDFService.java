@@ -56,7 +56,7 @@ public class PDFService {
         total = vehiclesList.size();
 
         vehiclesList.forEach(v -> {
-            if ("Propio".equals(v.getType())) {
+            if ("Propiedad".equals(v.getType().toString())) {
                 own++;
             } else {
                 rent++;
@@ -70,11 +70,11 @@ public class PDFService {
         rent = 0;
         
         switch(type){
-            case "Propio" -> 
+            case "Propiedad" -> 
                 vehiclesList = vehicleS.findByType(0);
-            case "Alquilado" -> 
+            case "Alquiler" -> 
                 vehiclesList = vehicleS.findByType(1);
-            case "Prestado" -> 
+            case "Otro" -> 
                 vehiclesList = vehicleS.findByType(2);
             default -> {
             }
@@ -86,7 +86,7 @@ public class PDFService {
         total = vehiclesList.size();
 
         vehiclesList.forEach(v -> {
-            if ("Propio".equals(v.getType().toString())) {
+            if ("Propiedad".equals(v.getType().toString())) {
                 own++;
             } else {
                 rent++;
@@ -106,7 +106,7 @@ public class PDFService {
         total = vehiclesList.size();
 
         vehiclesList.forEach(v -> {
-            if ("Propio".equals(v.getType().toString())) {
+            if ("Propiedad".equals(v.getType().toString())) {
                 own++;
             } else {
                 rent++;
@@ -228,11 +228,11 @@ public class PDFService {
             canvas.showText(String.valueOf("No existen vehículos actualmente."));
         } else {
             switch (type) {
-                case "Propio" ->
+                case "Propiedad" ->
                     canvas.showText(String.valueOf("Solo vehículos propios."));
-                case "Alquilado" ->
+                case "Alquiler" ->
                     canvas.showText(String.valueOf("Solo vehículos alquilados."));
-                case "Notificados" ->
+                case "Otros" ->
                     canvas.showText(String.valueOf("Solo vehículos con notificación"));
                 default -> {
                 }

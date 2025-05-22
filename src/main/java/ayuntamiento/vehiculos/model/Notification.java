@@ -1,6 +1,7 @@
 package ayuntamiento.vehiculos.model;
 
 import ayuntamiento.vehiculos.model.Vehicle.VehicleStatus;
+import ayuntamiento.vehiculos.model.Vehicle.VehicleType;
 
 /**
  * Clase entidad que se utiliza para guardar 
@@ -15,7 +16,7 @@ public class Notification {
     
     private String numberplate;
     private String vehicle;
-    private Vehicle.VehicleStatus type;
+    private Vehicle.VehicleType type;
     private String warning;
 
     public Notification() {}
@@ -23,7 +24,7 @@ public class Notification {
     public Notification(String numberplate, String vehicle, int type, String warning) {
         this.numberplate = numberplate;
         this.vehicle = vehicle;
-        this.type = VehicleStatus.values()[type];
+        this.type = VehicleType.values()[type];
         this.warning = warning;
     }
 
@@ -34,8 +35,8 @@ public class Notification {
     public String getVehicle() { return vehicle; }
     public void setVehicle(String vehicle) { this.vehicle = vehicle; }
 
-    public VehicleStatus getType() { return type; }
-    public void setType(int type) { this.type = VehicleStatus.values()[type]; }
+    public VehicleType getType() { return type; }
+    public void setType(int type) { this.type = VehicleType.values()[type]; }
 
     public String getWarning() { return warning; }
     public void setWarning(String warning) { this.warning = warning; }

@@ -34,7 +34,7 @@ public class VehicleDAO implements IDao<Vehicle>{
             stmt.setString(2, vehiculo.getVehicle());
             stmt.setString(3, vehiculo.getDestination());
             stmt.setInt(4, vehiculo.getType().ordinal());
-            stmt.setString(5, vehiculo.getStatus());
+            stmt.setInt(5, vehiculo.getStatus().ordinal());
             stmt.setString(6, vehiculo.getAllocation());
             stmt.setInt(7, vehiculo.getKmsLastCheck());
             stmt.setString(8, vehiculo.getItv_rent());
@@ -70,7 +70,7 @@ public class VehicleDAO implements IDao<Vehicle>{
             stmt.setString(2, vehiculo.getVehicle());
             stmt.setString(3, vehiculo.getDestination());
             stmt.setInt(4, vehiculo.getType().ordinal());
-            stmt.setString(5, vehiculo.getStatus());
+            stmt.setInt(5, vehiculo.getStatus().ordinal());
             stmt.setString(6, vehiculo.getAllocation());
             stmt.setInt(7, vehiculo.getKmsLastCheck());
             stmt.setString(8, vehiculo.getItv_rent());
@@ -118,7 +118,7 @@ public class VehicleDAO implements IDao<Vehicle>{
                                         rs.getString("vehicle"),
                                         rs.getString("destination"),
                                         rs.getInt("type"),
-                                        rs.getString("status"),
+                                        rs.getInt("status"),
                                         rs.getString("allocation"),
                                         rs.getInt("kms_last_check"),
                                         rs.getString("last_check"),
@@ -149,7 +149,7 @@ public class VehicleDAO implements IDao<Vehicle>{
                 v.setVehicle(rs.getString("vehicle"));
                 v.setDestination(rs.getString("destination"));
                 v.setType(rs.getInt("type"));
-                v.setStatus(rs.getString("status"));
+                v.setStatus(rs.getInt("status"));
                 v.setAllocation(rs.getString("allocation"));
                 v.setKmsLastCheck(rs.getInt("kms_last_check"));
                 v.setLast_Check(rs.getString("last_check"));

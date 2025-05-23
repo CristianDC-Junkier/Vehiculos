@@ -25,6 +25,8 @@ import javafx.collections.FXCollections;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
+import javafx.scene.control.ToggleButton;
 import javafx.util.converter.LocalDateStringConverter;
 
 /**
@@ -37,7 +39,7 @@ public class VehicleController extends BaseController implements Initializable {
     private final VehicleService vehicleS;
 
     private static final String ITV_RENT_DATE_FORMAT = PropertiesUtil.getProperty("ITV_RENT_DATE_FORMAT");
-    private static final DateTimeFormatter dateformatterITV_Rent = DateTimeFormatter.ofPattern(ITV_RENT_DATE_FORMAT);
+    private static final DateTimeFormatter dateformatterITV_Rent_LastCheck = DateTimeFormatter.ofPattern(ITV_RENT_DATE_FORMAT);
     private static final String INSURANCE_DATE_FORMAT = PropertiesUtil.getProperty("INSURANCE_DATE_FORMAT");
     private static final DateTimeFormatter dateformatterInsurance = DateTimeFormatter.ofPattern(INSURANCE_DATE_FORMAT);
 
@@ -45,54 +47,55 @@ public class VehicleController extends BaseController implements Initializable {
         vehicleS = new VehicleService();
     }
 
-    @FXML private TableView<Vehicle> vehicleTable;
-    @FXML private TableColumn idColumn;
-    @FXML private TableColumn numplateColumn;
-    @FXML private TableColumn vehicleColumn;
-    @FXML private TableColumn destinationColumn;
-    @FXML private TableColumn typeColumn;
-    @FXML private TableColumn statusColumn;
-    @FXML private TableColumn allocationColumn;
-    @FXML private TableColumn kms_last_checkColumn;
-    @FXML private TableColumn last_checkColumn;
-    @FXML private TableColumn itv_rentColumn;
-    @FXML private TableColumn insuranceColumn;
-    
+    @FXML
+    private TableView<Vehicle> vehicleTable;
+    @FXML
+    private TableColumn numplateColumn;
+    @FXML
+    private TableColumn vehicleColumn;
+    @FXML
+    private TableColumn destinationColumn;
+    @FXML
+    private TableColumn typeColumn;
+    @FXML
+    private TableColumn statusColumn;
+    @FXML
+    private TableColumn allocationColumn;
+    @FXML
+    private TableColumn kms_last_checkColumn;
+    @FXML
+    private TableColumn last_checkColumn;
+    @FXML
+    private TableColumn itv_rentColumn;
+    @FXML
+    private TableColumn insuranceColumn;
 
     @FXML
     private Label amount;
-    @FXML
-    private TextField vehicle;
-    @FXML
-    private TextField numplate;
-    @FXML
-    private ChoiceBox type;
 
     @FXML
-    private DatePicker itv_rent;
+    private TextField numplateTF;
     @FXML
-    private DatePicker insurance;
+    private TextField vehicleTF;
+    @FXML
+    private TextField destinationTF;
 
     @FXML
-    private void itv_rentChange() {
-        applyAllFilters();
-    }
+    private ChoiceBox statusCB;
+    @FXML
+    private ChoiceBox typeCB;
 
     @FXML
-    private void insuranceChange() {
-        applyAllFilters();
-    }
+    private TextField km_lastCheckTF;
+    @FXML
+    private DatePicker lastCheckDP;
 
     @FXML
-    private void nameplateChange() {
-        applyAllFilters();
-    }
-
+    private DatePicker itv_rentDP;
     @FXML
-    private void brandChange() {
-        applyAllFilters();
-    }
+    private DatePicker insuranceDP;
 
+    // BOTONES
     @FXML
     private void add() {
         showActionDialog(0);
@@ -113,14 +116,38 @@ public class VehicleController extends BaseController implements Initializable {
         }
     }
 
-    /**
-     * Initializes the controller class.
-     */
+    // SWITCHES
+    @FXML
+    private void destinationTBChange() {
+        destinationColumn.setVisible(!destinationColumn.isVisible());
+        allocationColumn.setVisible(!allocationColumn.isVisible());
+        destinationTF.setDisable(!destinationTF.isDisable());
+        if (destinationColumn.isVisible()) {
+             refreshTable(vehicleTable, vehicleS.findAll());
+        }else{
+            destinationTF.setText("");
+        }
+    }
+
+    @FXML
+    private void lastCheckTBChange() {
+        last_checkColumn.setVisible(!last_checkColumn.isVisible());
+        kms_last_checkColumn.setVisible(!kms_last_checkColumn.isVisible());
+        lastCheckDP.setDisable(!lastCheckDP.isDisable());
+        km_lastCheckTF.setDisable(!km_lastCheckTF.isDisable());
+        if (last_checkColumn.isVisible()) {
+             refreshTable(vehicleTable, vehicleS.findAll());
+        }else{
+            lastCheckDP.setValue(null);
+            km_lastCheckTF.setText("");
+        }
+    }
+    
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();
 
-        idColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, Long>("id"));
         numplateColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("numplate"));
         vehicleColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("vehicle"));
         destinationColumn.setCellValueFactory(new PropertyValueFactory<Vehicle, String>("destination"));
@@ -134,18 +161,35 @@ public class VehicleController extends BaseController implements Initializable {
 
         vehicleTable.setPlaceholder(new Label("No existen vehículos"));
 
-        // Filtro de tipo
-        type.getItems().add("Todos");
-        type.getItems().add(VehicleType.values());
-        type.getSelectionModel().selectFirst();
-        type.valueProperty().addListener((obs, oldType, newType) -> applyAllFilters());
+        // Filtro de titularidad
+        typeCB.getItems().add("Todos");
+        typeCB.getItems().add(VehicleType.values());
+        typeCB.getSelectionModel().selectFirst();
+        typeCB.valueProperty().addListener((obs, oldType, newType) -> applyAllFilters());
+
+        // Filtro de estado
+        statusCB.getItems().add("Todos");
+        statusCB.getItems().add(VehicleStatus.values());
+        statusCB.getSelectionModel().selectFirst();
+        statusCB.valueProperty().addListener((obs, oldType, newType) -> applyAllFilters());
 
         // Filtro de DatePicker
-        itv_rent.setShowWeekNumbers(false);
-        itv_rent.setConverter(new LocalDateStringConverter(dateformatterITV_Rent, null));
+        itv_rentDP.setShowWeekNumbers(false);
+        itv_rentDP.setConverter(new LocalDateStringConverter(dateformatterITV_Rent_LastCheck, null));
 
-        insurance.setShowWeekNumbers(false);
-        insurance.setConverter(new LocalDateStringConverter(dateformatterInsurance, null));
+        insuranceDP.setShowWeekNumbers(false);
+        insuranceDP.setConverter(new LocalDateStringConverter(dateformatterInsurance, null));
+
+        lastCheckDP.setShowWeekNumbers(false);
+        lastCheckDP.setConverter(new LocalDateStringConverter(dateformatterITV_Rent_LastCheck, null));
+
+        km_lastCheckTF.setTextFormatter(new TextFormatter<>(change -> {
+            String newText = change.getControlNewText();
+            if (newText.matches("\\d*")) {
+                return change;
+            }
+            return null;
+        }));
 
         vehicleTable.setItems(FXCollections.observableList(vehicleS.findAll()));
 
@@ -187,19 +231,31 @@ public class VehicleController extends BaseController implements Initializable {
         refreshTable(vehicleTable, vehicleS.findAll());
     }
 
+    @FXML
     private void applyAllFilters() {
-        String vehicleText = vehicle.getText().toLowerCase().trim();
-        String plateText = numplate.getText().toLowerCase().trim();
-        String selectedType = type.getValue() == null ? "Todos" : type.getValue().toString();
-        LocalDate selectedItvDate = itv_rent.getValue();
-        LocalDate selectedInsuranceDate = insurance.getValue();
+        String vehicleText = vehicleTF.getText() != null ? vehicleTF.getText().toLowerCase().trim() : "";
+        String plateText = numplateTF.getText() != null ? numplateTF.getText().toLowerCase().trim() : "";
+        String destinationText = destinationTF.getText() != null ? destinationTF.getText().toLowerCase().trim() : "";
+
+        String selectedType = typeCB.getValue().toString();
+        String selectedStatus = statusCB.getValue().toString();
+
+        Integer kms = km_lastCheckTF.getText().isBlank() || km_lastCheckTF.getText() == null ? null : Integer.valueOf(km_lastCheckTF.getText().trim());
+        LocalDate selectedLastCheckDate = lastCheckDP.getValue();
+
+        LocalDate selectedItvDate = itv_rentDP.getValue();
+        LocalDate selectedInsuranceDate = insuranceDP.getValue();
 
         List<Vehicle> filtered = vehicleS.findAll().stream()
                 .filter(v
                         -> (vehicleText.isEmpty() || (v.getVehicle() != null && v.getVehicle().toLowerCase().contains(vehicleText)))
                 && (plateText.isEmpty() || (v.getNumplate() != null && v.getNumplate().toLowerCase().contains(plateText)))
+                && (destinationText.isEmpty() || (v.getDestination() != null && v.getDestination().toLowerCase().contains(destinationText)))
                 && (selectedType.equals("Todos") || (v.getType() != null && v.getType().toString().equalsIgnoreCase(selectedType)))
-                && (selectedItvDate == null || (v.getItv_rent() != null && v.getItv_RentDate().isBefore(selectedItvDate)))
+                && (selectedStatus.equals("Todos") || (v.getStatus() != null && v.getStatus().toString().equalsIgnoreCase(selectedStatus)))
+                && (kms == null || (v.getKms_last_check() != null && v.getKms_last_check() <= kms))
+                && (selectedLastCheckDate == null || (v.getLast_CheckDate() != null && v.getLast_CheckDate().isBefore(selectedLastCheckDate)))
+                && (selectedItvDate == null || (v.getItv_RentDate() != null && v.getItv_RentDate().isBefore(selectedItvDate)))
                 && (selectedInsuranceDate == null || (v.getInsuranceDate() != null && v.getInsuranceDate().isBefore(selectedInsuranceDate)))
                 )
                 .collect(Collectors.toList());

@@ -30,7 +30,7 @@ public class App extends Application {
             SQLiteDataBase.getConnection();
             SQLiteDataBase.initialize();
 
-            scene = new Scene(loadFXML("/ayuntamiento/vehiculos/view/login"), 900, 700);
+            scene = new Scene(loadFXML("/ayuntamiento/vehiculos/view/login"), 1000, 800);
             stage.getIcons().add(new Image(getClass().getResourceAsStream("/ayuntamiento/vehiculos/icons/icon-ayunt.png")));
             stage.setTitle(" Vehiculos - Login");
             stage.setScene(scene);

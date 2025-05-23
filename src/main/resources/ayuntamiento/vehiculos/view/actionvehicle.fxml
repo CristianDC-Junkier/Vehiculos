@@ -46,7 +46,7 @@
                                     <Insets left="10.0" />
                                  </HBox.margin>
                               </ImageView>
-                              <TextField fx:id="destinationTF" alignment="CENTER" prefWidth="170.0" promptText="Destino" styleClass="text-field" />
+                              <TextField fx:id="destinationTF" alignment="CENTER" onKeyTyped="#destinationChange" prefWidth="170.0" promptText="Destino" styleClass="text-field" />
                            </children>
                         </HBox>
                         <StackPane prefHeight="50.0">
@@ -97,7 +97,7 @@
                                           <Insets left="10.0" />
                                        </HBox.margin>
                                     </ImageView>
-                                    <TextField fx:id="vehicleTF" alignment="CENTER" prefWidth="170.0" promptText="Vehículo" styleClass="text-field">
+                                    <TextField fx:id="vehicleTF" alignment="CENTER" onKeyTyped="#vehicleChange" prefWidth="170.0" promptText="Vehículo" styleClass="text-field">
                                        <HBox.margin>
                                           <Insets />
                                        </HBox.margin>
@@ -116,7 +116,7 @@
                                     <Insets left="10.0" />
                                  </HBox.margin>
                               </ImageView>
-                              <TextField fx:id="allocationTF" alignment="CENTER" prefWidth="170.0" promptText="Asignación" styleClass="text-field">
+                              <TextField fx:id="allocationTF" alignment="CENTER" onKeyTyped="#allocationChange" prefWidth="170.0" promptText="Asignación" styleClass="text-field">
                                  <HBox.margin>
                                     <Insets />
                                  </HBox.margin>

@@ -36,8 +36,8 @@ public class VehicleDAO implements IDao<Vehicle>{
             stmt.setInt(4, vehiculo.getType().ordinal());
             stmt.setInt(5, vehiculo.getStatus().ordinal());
             stmt.setString(6, vehiculo.getAllocation());
-            stmt.setInt(7, vehiculo.getKmsLastCheck());
-            stmt.setString(8, vehiculo.getItv_rent());
+            stmt.setInt(7, vehiculo.getKms_last_check());
+            stmt.setString(8, vehiculo.getLast_check());
             stmt.setString(9, vehiculo.getItv_rent());
             stmt.setString(10, vehiculo.getInsurance());
             int affectedRows = stmt.executeUpdate();
@@ -72,8 +72,8 @@ public class VehicleDAO implements IDao<Vehicle>{
             stmt.setInt(4, vehiculo.getType().ordinal());
             stmt.setInt(5, vehiculo.getStatus().ordinal());
             stmt.setString(6, vehiculo.getAllocation());
-            stmt.setInt(7, vehiculo.getKmsLastCheck());
-            stmt.setString(8, vehiculo.getItv_rent());
+            stmt.setInt(7, vehiculo.getKms_last_check());
+            stmt.setString(8, vehiculo.getLast_check());
             stmt.setString(9, vehiculo.getItv_rent());
             stmt.setString(10, vehiculo.getInsurance());
             stmt.setLong(11, vehiculo.getId());
@@ -151,8 +151,8 @@ public class VehicleDAO implements IDao<Vehicle>{
                 v.setType(rs.getInt("type"));
                 v.setStatus(rs.getInt("status"));
                 v.setAllocation(rs.getString("allocation"));
-                v.setKmsLastCheck(rs.getInt("kms_last_check"));
-                v.setLast_Check(rs.getString("last_check"));
+                v.setKms_last_check(rs.getInt("kms_last_check"));
+                v.setLast_check(rs.getString("last_check"));
                 v.setItv_rent(rs.getString("itv_rent"));
                 v.setInsurance(rs.getString("insurance"));
                 lista.add(v);

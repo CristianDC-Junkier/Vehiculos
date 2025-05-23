@@ -139,7 +139,7 @@ public class ActionVehicleController implements Initializable {
         vResult.setStatus(statusCB.getValue().ordinal());
         vResult.setItv_RentDate(itvrentDP.getValue());
         vResult.setInsuranceDate(insuranceDP.getValue());
-        vResult.setKmsLastCheck(km_lastCheckTF.getText().isBlank() ? null : Integer.valueOf(km_lastCheckTF.getText()));
+        vResult.setKms_last_check(km_lastCheckTF.getText().isBlank() ? null : Integer.valueOf(km_lastCheckTF.getText()));
         vResult.setLast_CheckDate(lastCheckDP.getValue());
 
         if (vSelected != null) {
@@ -188,7 +188,7 @@ public class ActionVehicleController implements Initializable {
         statusCB.setValue(vSelected.getStatus());
         itvrentDP.setValue(vSelected.getItv_RentDate());
         insuranceDP.setValue(vSelected.getInsuranceDate());
-        km_lastCheckTF.setText(String.valueOf(vSelected.getKmsLastCheck()));
+        km_lastCheckTF.setText(String.valueOf(vSelected.getKms_last_check()));
         lastCheckDP.setValue(vSelected.getLast_CheckDate());
 
     }

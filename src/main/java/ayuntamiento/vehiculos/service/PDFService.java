@@ -182,7 +182,7 @@ public class PDFService {
                 } catch (Exception ex) {
                     // HAY QUE MANDARLO HACIA ARRIBA
                     System.out.println("FALLO 4 " + ex.getCause() + " " + ex.getMessage());
-                };
+                }
             }
         }
     }
@@ -265,10 +265,10 @@ public class PDFService {
             canvas.moveText(columnX[1] - columnX[0], 0);
             canvas.showText(v.getVehicle());
 
-            /*canvas.moveText(columnX[2] - columnX[1], 0);
-            canvas.showText(v.getModel());*/
+            //canvas.moveText(columnX[2] - columnX[1], 0);
+            //canvas.showText(v.getModel());
 
-            canvas.moveText(columnX[3] - columnX[2], 0);
+            canvas.moveText(columnX[3] - columnX[1], 0);
             canvas.showText(v.getType().toString());
 
             wType = getWarningType(v.getItv_RentDate(), v.getInsuranceDate());

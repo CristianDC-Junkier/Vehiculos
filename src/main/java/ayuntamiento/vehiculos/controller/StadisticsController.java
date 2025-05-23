@@ -278,11 +278,11 @@ public class StadisticsController extends BaseController implements Initializabl
         for (Vehicle v : list) {
             String type = v.getType().name();
             switch (type) {
-                case "Alquilado" ->
+                case "Alquiler" ->
                     alquiladoCount++;
-                case "Prestado" ->
+                case "Otro" ->
                     prestadoCount++;
-                case "Propio" ->
+                case "Propiedad" ->
                     propioCount++;
             }
         }
@@ -290,13 +290,13 @@ public class StadisticsController extends BaseController implements Initializabl
         ObservableList<PieChart.Data> pieChartData = FXCollections.observableArrayList();
 
         if (alquiladoCount > 0) {
-            pieChartData.add(new PieChart.Data("Alquilado", alquiladoCount));
+            pieChartData.add(new PieChart.Data("Alquiler", alquiladoCount));
         }
         if (prestadoCount > 0) {
-            pieChartData.add(new PieChart.Data("Prestado", prestadoCount));
+            pieChartData.add(new PieChart.Data("Otro", prestadoCount));
         }
         if (propioCount > 0) {
-            pieChartData.add(new PieChart.Data("Propio", propioCount));
+            pieChartData.add(new PieChart.Data("Propiedad", propioCount));
         }
 
         pieChart.setData(pieChartData);
@@ -354,7 +354,7 @@ public class StadisticsController extends BaseController implements Initializabl
             totalVehiclesCount++;
 
             if (selectedType == null) {
-                if (v.getType().name().equals("Propio")) {
+                if (v.getType().name().equals("Propiedad")) {
                     typeUseCount++;
                 } else {
                     typeNotCount++;

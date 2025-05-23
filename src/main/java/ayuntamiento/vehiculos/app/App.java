@@ -36,7 +36,7 @@ public class App extends Application {
             stage.setScene(scene);
             stage.show();
         } catch (Exception e) {
-            e.printStackTrace();
+            LoggerUtil.log("Error al iniciar la aplicación");
         }
     }
 
@@ -58,8 +58,8 @@ public class App extends Application {
      */
     public static void setDim(int width, int height) throws IOException {
         Stage stage = (Stage) scene.getWindow();
-        stage.setWidth(width);
-        stage.setHeight(height);
+        stage.setWidth(width + 16);
+        stage.setHeight(height + 40);
     }
 
     private static Parent loadFXML(String fxml) throws IOException {

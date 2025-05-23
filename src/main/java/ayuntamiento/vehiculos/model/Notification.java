@@ -17,14 +17,16 @@ public class Notification {
     private String numberplate;
     private String vehicle;
     private Vehicle.VehicleType type;
+    private Vehicle.VehicleStatus status;
     private String warning;
 
     public Notification() {}
 
-    public Notification(String numberplate, String vehicle, int type, String warning) {
+    public Notification(String numberplate, String vehicle, VehicleType type, String warning, VehicleStatus status) {
         this.numberplate = numberplate;
         this.vehicle = vehicle;
-        this.type = VehicleType.values()[type];
+        this.type = type;
+        this.status = status;
         this.warning = warning;
     }
 
@@ -41,6 +43,15 @@ public class Notification {
     public String getWarning() { return warning; }
     public void setWarning(String warning) { this.warning = warning; }
 
+    public VehicleStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(VehicleStatus status) {
+        this.status = status;
+    }
+
+    
 
 }
 

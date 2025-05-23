@@ -1,6 +1,7 @@
 package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.model.Notification;
+import ayuntamiento.vehiculos.model.Vehicle;
 import ayuntamiento.vehiculos.service.NotificationService;
 import java.net.URL;
 import java.util.List;
@@ -31,20 +32,22 @@ public class NotificationController extends BaseController implements Initializa
     @FXML
     private TableColumn numplateColumn;
     @FXML
-    private TableColumn brandColumn;
-    @FXML
-    private TableColumn modelColumn;
+    private TableColumn vehicleColumn;
     @FXML
     private TableColumn typeColumn;
+    @FXML
+    private TableColumn statusColumn;
     @FXML
     private TableColumn warningColumn;
 
     @FXML
     private Label amount;
     @FXML
-    private TextField numplate;
+    private TextField numplateTF;
     @FXML
-    private ChoiceBox type;
+    private ChoiceBox typeTF;
+    @FXML
+    private ChoiceBox statusTF;
 
     public NotificationController() {
         notificationS = new NotificationService();
@@ -57,8 +60,8 @@ public class NotificationController extends BaseController implements Initializa
 
         // Configurar columnas
         numplateColumn.setCellValueFactory(new PropertyValueFactory<>("numberplate"));
-        brandColumn.setCellValueFactory(new PropertyValueFactory<>("brand"));
-        modelColumn.setCellValueFactory(new PropertyValueFactory<>("model"));
+        vehicleColumn.setCellValueFactory(new PropertyValueFactory<>("vehicle"));
+        statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
         typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
         warningColumn.setCellValueFactory(new PropertyValueFactory<>("warning"));
 
@@ -68,31 +71,38 @@ public class NotificationController extends BaseController implements Initializa
         amount.setText("Total de Notificaciones: " + notificationS.getNumberOfNotifications());
 
         // Filtro de tipo
-        type.getItems().addAll("Todos", "Propio", "Alquilado", "Prestado");
-        type.getSelectionModel().selectFirst();
-
-        type.valueProperty().addListener((obs, oldType, newType) -> typeFilter());
-    }
-
-    private void typeFilter() {
-        String selectedType = (String) type.getValue();
-
-        if (selectedType.equals("Todos")) {
-            refreshTable(notificationTable, notifications);
-        } else {
-            List<Notification> filtered = notifications.stream()
-                    .filter(n -> n.getType().toString().toLowerCase().equals(selectedType.toLowerCase()))
-                    .collect(Collectors.toList());
-
-            refreshTable(notificationTable, filtered);
+        typeTF.getItems().add("Todos");
+        for (Vehicle.VehicleType t : Vehicle.VehicleType.values()) {
+            typeTF.getItems().add(t.toString());
         }
+        typeTF.getSelectionModel().selectFirst();
+        
+        typeTF.valueProperty().addListener((obs, oldType, newType) -> applyAllFilters());
+
+        // Filtro de tipo
+        statusTF.getItems().add("Todos");
+        for (Vehicle.VehicleType t : Vehicle.VehicleType.values()) {
+            statusTF.getItems().add(t.toString());
+        }
+        statusTF.getSelectionModel().selectFirst();
+
+        statusTF.valueProperty().addListener((obs, oldType, newType) -> applyAllFilters());
     }
 
     @FXML
-    private void nameplateChange() {
-        String plateText = numplate.getText().trim().toLowerCase();
+    private void applyAllFilters() {
+        // TextFields y ChoiceBoxes (o ComboBoxes) para filtros
+        String plateText = numplateTF.getText() != null ? numplateTF.getText().toLowerCase().trim() : "";
+        String selectedType = typeTF.getValue() != null ? typeTF.getValue().toString() : "Todos";
+        String selectedStatus = statusTF.getValue() != null ? statusTF.getValue().toString() : "Todos";
+
         List<Notification> filtered = notifications.stream()
-                .filter(n -> n.getNumberplate().toLowerCase().contains(plateText))
+                .filter(n -> plateText.isEmpty()
+                || (n.getNumberplate() != null && n.getNumberplate().toLowerCase().contains(plateText)))
+                .filter(n -> selectedType.equalsIgnoreCase("Todos")
+                || (n.getType() != null && n.getType().toString().equalsIgnoreCase(selectedType)))
+                .filter(n -> selectedStatus.equalsIgnoreCase("Todos")
+                || (n.getStatus()!= null && n.getStatus().toString().equalsIgnoreCase(selectedStatus)))
                 .collect(Collectors.toList());
 
         refreshTable(notificationTable, filtered);

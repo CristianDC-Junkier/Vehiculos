@@ -102,12 +102,13 @@
                      </HBox.margin>
                   </Label>
                   <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-                  <TextField fx:id="numplate" minWidth="-Infinity" onKeyTyped="#nameplateChange" prefWidth="100.0" promptText="Matricula" styleClass="field">
+                  <TextField fx:id="numplateTF" minWidth="-Infinity" onKeyTyped="#applyAllFilters" prefWidth="100.0" promptText="Matricula" styleClass="field">
                      <font>
                         <Font name="Trebuchet MS Bold" size="14.0" />
                      </font>
                   </TextField>
-                  <ChoiceBox fx:id="type" minWidth="-Infinity" prefWidth="100.0" />
+                  <ChoiceBox fx:id="typeTF" minWidth="-Infinity" prefWidth="100.0" />
+                  <ChoiceBox fx:id="statusTF" minWidth="-Infinity" prefHeight="25.0" prefWidth="115.0" />
                   <ImageView fitHeight="24.0" fitWidth="24.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../icons/notification_search.png" />
@@ -123,11 +124,11 @@
             </HBox>
             <TableView fx:id="notificationTable" prefHeight="564.0" prefWidth="980.0" VBox.vgrow="ALWAYS">
                <columns>
-                  <TableColumn fx:id="numplateColumn" editable="false" maxWidth="1.7976931348623157E308" resizable="false" text="Matricula" />
-                  <TableColumn fx:id="brandColumn" editable="false" maxWidth="1.7976931348623157E308" resizable="false" text="Marca" />
-                  <TableColumn fx:id="modelColumn" editable="false" maxWidth="1.7976931348623157E308" prefWidth="100.0" resizable="false" text="Modelo" />
-                  <TableColumn fx:id="typeColumn" editable="false" prefWidth="100.0" resizable="false" text="Tipo" />
-                  <TableColumn fx:id="warningColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="50.0" prefWidth="600.0" sortable="false" text="Aviso" />
+                  <TableColumn fx:id="numplateColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" resizable="false" text="Matricula" />
+                  <TableColumn fx:id="vehicleColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="108.00003814697266" resizable="false" text="Vehiculo" />
+                  <TableColumn fx:id="typeColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="107.20001220703125" resizable="false" text="Titularidad" />
+                  <TableColumn fx:id="statusColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="109.5999755859375" resizable="false" text="Estado" />
+                  <TableColumn fx:id="warningColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="512.0000305175781" sortable="false" text="Aviso" />
                </columns>
                <padding>
                   <Insets bottom="20.0" />

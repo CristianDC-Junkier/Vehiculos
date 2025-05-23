@@ -19,14 +19,15 @@ import ayuntamiento.vehiculos.model.Vehicle;
 import ayuntamiento.vehiculos.model.Vehicle.VehicleStatus;
 import ayuntamiento.vehiculos.model.Vehicle.VehicleType;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 import javafx.collections.FXCollections;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
-import javafx.scene.control.ToggleButton;
 import javafx.util.converter.LocalDateStringConverter;
 
 /**
@@ -122,9 +123,11 @@ public class VehicleController extends BaseController implements Initializable {
         destinationColumn.setVisible(!destinationColumn.isVisible());
         allocationColumn.setVisible(!allocationColumn.isVisible());
         destinationTF.setDisable(!destinationTF.isDisable());
-        if (destinationColumn.isVisible()) {
-             refreshTable(vehicleTable, vehicleS.findAll());
-        }else{
+
+        destinationColumn.setResizable(destinationColumn.isVisible());
+        allocationColumn.setResizable(allocationColumn.isVisible());
+
+        if (!destinationColumn.isVisible()) {
             destinationTF.setText("");
         }
     }
@@ -135,14 +138,15 @@ public class VehicleController extends BaseController implements Initializable {
         kms_last_checkColumn.setVisible(!kms_last_checkColumn.isVisible());
         lastCheckDP.setDisable(!lastCheckDP.isDisable());
         km_lastCheckTF.setDisable(!km_lastCheckTF.isDisable());
-        if (last_checkColumn.isVisible()) {
-             refreshTable(vehicleTable, vehicleS.findAll());
-        }else{
+
+        last_checkColumn.setResizable(last_checkColumn.isVisible());
+        kms_last_checkColumn.setResizable(kms_last_checkColumn.isVisible());
+
+        if (!last_checkColumn.isVisible()) {
             lastCheckDP.setValue(null);
             km_lastCheckTF.setText("");
         }
     }
-    
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -163,13 +167,17 @@ public class VehicleController extends BaseController implements Initializable {
 
         // Filtro de titularidad
         typeCB.getItems().add("Todos");
-        typeCB.getItems().add(VehicleType.values());
+        for (VehicleType type : VehicleType.values()) {
+            typeCB.getItems().add(type.toString()); 
+        }
         typeCB.getSelectionModel().selectFirst();
         typeCB.valueProperty().addListener((obs, oldType, newType) -> applyAllFilters());
 
         // Filtro de estado
         statusCB.getItems().add("Todos");
-        statusCB.getItems().add(VehicleStatus.values());
+        for (VehicleStatus status : VehicleStatus.values()) {
+            statusCB.getItems().add(status.toString()); 
+        }
         statusCB.getSelectionModel().selectFirst();
         statusCB.valueProperty().addListener((obs, oldType, newType) -> applyAllFilters());
 

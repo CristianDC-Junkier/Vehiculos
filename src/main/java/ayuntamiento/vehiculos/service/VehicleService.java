@@ -28,6 +28,7 @@ public class VehicleService {
         vehicleList.add(new Vehicle("5566VWX", "Hyundai i30", "Urbanismo", 1, 4, "Zona H", 112000, "04/2023", "04/2025", "03/07/2026"));
         vehicleList.add(new Vehicle("7788YZA", "Kia Ceed", "Jardinería", 0, 5, "Zona I", 88000, "06/2023", "06/2024", "09/09/2025"));
         vehicleList.add(new Vehicle("9900BCD", "Nissan Micra", "Informática", 1, 1, "Zona J", 103000, "10/2023", "10/2026", "11/11/2029"));
+        
 
     }
 

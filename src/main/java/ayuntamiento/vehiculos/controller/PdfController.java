@@ -27,6 +27,8 @@ public class PdfController extends BaseController implements Initializable {
     @FXML
     private ChoiceBox boxPDF;
     @FXML
+    private ChoiceBox typePDF;
+    @FXML
     private TextField namePDF;
     @FXML
     private TextField dirPDF;
@@ -45,8 +47,12 @@ public class PdfController extends BaseController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();
 
-        boxPDF.getItems().addAll("Todos","Notificados" , "Propio", "Alquilado");
+        boxPDF.getItems().addAll("Todos", "Notificados", "Propiedad", "Alquiler");
         boxPDF.getSelectionModel().selectFirst();
+        
+        typePDF.getItems().addAll("Notificaciones" , "Listado");
+        typePDF.getSelectionModel().selectFirst();
+        typePDF.setOnAction((event) -> {changePDFName();});
 
         String userHome = System.getProperty("user.home");
         File defaultDir = new File(userHome, "Downloads");
@@ -87,9 +93,9 @@ public class PdfController extends BaseController implements Initializable {
         } else {
             String typeSelected = (String) boxPDF.getValue();
             switch (typeSelected) {
-                case "Todos" -> pdf.printAll(namePDF.getText(), dirPDF.getText());
-                case "Notificados" -> pdf.printNotification(namePDF.getText(), dirPDF.getText());
-                default -> pdf.printType(namePDF.getText(), dirPDF.getText(), typeSelected);
+                case "Todos" -> pdf.printAll(namePDF.getText(), dirPDF.getText(), (String) typePDF.getValue());
+                case "Notificados" -> pdf.printNotification(namePDF.getText(), dirPDF.getText(), (String) typePDF.getValue());
+                default -> pdf.printType(namePDF.getText(), dirPDF.getText(), typeSelected, (String) typePDF.getValue());
             }
         }
     }
@@ -102,6 +108,19 @@ public class PdfController extends BaseController implements Initializable {
     @FXML
     private void dirChangePDF() {
         dirPDF.setStyle("");
+    }
+    
+    @FXML
+    private void changePDFName(){
+        if("Notificaciones".equals((String) typePDF.getValue())){
+            namePDF.setText("Informe-Vehiculos-"
+                + LocalDate.now().format(dateformatter));
+        }
+        else{
+            namePDF.setText("Listado-Vehiculos-"
+                + LocalDate.now().format(dateformatter));
+        }
+        
     }
 
     private boolean isNotValidFileName() {

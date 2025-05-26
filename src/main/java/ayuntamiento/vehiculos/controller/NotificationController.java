@@ -81,7 +81,7 @@ public class NotificationController extends BaseController implements Initializa
 
         // Filtro de tipo
         statusTF.getItems().add("Todos");
-        for (Vehicle.VehicleType t : Vehicle.VehicleType.values()) {
+        for (Vehicle.VehicleStatus t : Vehicle.VehicleStatus.values()) {
             statusTF.getItems().add(t.toString());
         }
         statusTF.getSelectionModel().selectFirst();

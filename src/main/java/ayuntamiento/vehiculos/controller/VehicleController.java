@@ -121,8 +121,8 @@ public class VehicleController extends BaseController implements Initializable {
         allocationColumn.setVisible(!allocationColumn.isVisible());
         destinationTF.setDisable(!destinationTF.isDisable());
 
-        destinationColumn.setResizable(!destinationColumn.isVisible());
-        allocationColumn.setResizable(!allocationColumn.isVisible());
+        destinationColumn.setResizable(destinationColumn.isVisible());
+        allocationColumn.setResizable(allocationColumn.isVisible());
 
         if (!destinationColumn.isVisible()) {
             destinationTF.setText("");
@@ -136,8 +136,8 @@ public class VehicleController extends BaseController implements Initializable {
         lastCheckDP.setDisable(!lastCheckDP.isDisable());
         km_lastCheckTF.setDisable(!km_lastCheckTF.isDisable());
 
-        last_checkColumn.setResizable(!last_checkColumn.isVisible());
-        kms_last_checkColumn.setResizable(!kms_last_checkColumn.isVisible());
+        last_checkColumn.setResizable(last_checkColumn.isVisible());
+        kms_last_checkColumn.setResizable(kms_last_checkColumn.isVisible());
 
         if (!last_checkColumn.isVisible()) {
             lastCheckDP.setValue(null);

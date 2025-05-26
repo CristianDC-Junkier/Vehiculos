@@ -125,10 +125,10 @@
             <TableView fx:id="notificationTable" prefHeight="564.0" prefWidth="980.0" VBox.vgrow="ALWAYS">
                <columns>
                   <TableColumn fx:id="numplateColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" resizable="false" text="Matricula" />
-                  <TableColumn fx:id="vehicleColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="108.00003814697266" resizable="false" text="Vehiculo" />
-                  <TableColumn fx:id="typeColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="107.20001220703125" resizable="false" text="Titularidad" />
-                  <TableColumn fx:id="statusColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="109.5999755859375" resizable="false" text="Estado" />
-                  <TableColumn fx:id="warningColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="512.0000305175781" sortable="false" text="Aviso" />
+                  <TableColumn fx:id="vehicleColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="153.60001373291016" resizable="false" text="Vehiculo" />
+                  <TableColumn fx:id="typeColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="111.199951171875" resizable="false" text="Titularidad" />
+                  <TableColumn fx:id="statusColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="163.20004272460938" resizable="false" text="Estado" />
+                  <TableColumn fx:id="warningColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="409.5999755859375" sortable="false" text="Aviso" />
                </columns>
                <padding>
                   <Insets bottom="20.0" />

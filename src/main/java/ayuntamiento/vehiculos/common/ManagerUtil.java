@@ -19,7 +19,7 @@ public class ManagerUtil {
 
     private static final Map<String, Map<String, Object>> PAGE_INFO = new HashMap<>() {
         {
-            put("login", Map.of("title", "Login", "width", 1000, "height", 800));
+            put("login", Map.of("title", "Login", "width", 1200, "height", 800));
             put("home", Map.of("title", "Inicio", "width", 1200, "height", 800));
             put("stadistics", Map.of("title", "Estadísticas", "width", 1200, "height", 800));
             put("vehicle", Map.of("title", "Gestión de Vehículos", "width", 1200, "height", 800));

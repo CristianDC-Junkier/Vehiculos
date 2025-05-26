@@ -34,7 +34,9 @@ public class App extends Application {
             stage.getIcons().add(new Image(getClass().getResourceAsStream("/ayuntamiento/vehiculos/icons/icon-ayunt.png")));
             stage.setTitle(" Vehiculos - Login");
             stage.setScene(scene);
+            setDim(1200, 800);
             stage.show();
+
         } catch (Exception e) {
             LoggerUtil.log("Error al iniciar la aplicación");
         }
@@ -42,13 +44,13 @@ public class App extends Application {
 
     public static void setRoot(String fxml, String title) throws IOException {
         scene.setRoot(loadFXML("/ayuntamiento/vehiculos/view/" + fxml));
-        
+
         // Obtener la ventana actual y actualizar el título
         Stage stage = (Stage) scene.getWindow();
         stage.setTitle(" Vehiculos - " + title);
 
     }
-    
+
     /**
      * Introduce las nuevas dimensiones de la escena
      *
@@ -58,8 +60,10 @@ public class App extends Application {
      */
     public static void setDim(int width, int height) throws IOException {
         Stage stage = (Stage) scene.getWindow();
-        stage.setWidth(width + 16);
-        stage.setHeight(height + 40);
+        if (!stage.isFullScreen() && !stage.isMaximized()) {
+            stage.setWidth(width + 16);
+            stage.setHeight(height + 40);
+        }
     }
 
     private static Parent loadFXML(String fxml) throws IOException {

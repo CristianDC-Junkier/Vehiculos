@@ -202,10 +202,10 @@
                   <TableColumn fx:id="vehicleColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="143.20006561279297" text="Vehiculo" />
                   <TableColumn fx:id="typeColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="141.5999755859375" text="Titularidad" />
                   <TableColumn fx:id="statusColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="111.99996948242188" text="Estado" />
-                  <TableColumn fx:id="destinationColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="162.39993286132812" resizable="false" text="Destino" />
-                  <TableColumn fx:id="allocationColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="120.0" resizable="false" sortable="false" text="Asignación" />
-                  <TableColumn fx:id="kms_last_checkColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="71.20001220703125" resizable="false" text="Kms Rev." />
-                  <TableColumn fx:id="last_checkColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="92.800048828125" resizable="false" text="Ult. Revisión" />
+                  <TableColumn fx:id="destinationColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="162.39993286132812" text="Destino" />
+                  <TableColumn fx:id="allocationColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="120.0" sortable="false" text="Asignación" />
+                  <TableColumn fx:id="kms_last_checkColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="71.20001220703125" text="Kms Rev." />
+                  <TableColumn fx:id="last_checkColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="92.800048828125" text="Ult. Revisión" />
                   <TableColumn fx:id="itv_rentColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="93.59991455078125" text="ITV/Alquiler" />
                   <TableColumn fx:id="insuranceColumn" editable="false" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="99.2000732421875" text="Seguro" />
                </columns>

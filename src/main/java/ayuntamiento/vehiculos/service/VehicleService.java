@@ -24,7 +24,7 @@ public class VehicleService {
         vehicleList.add(new Vehicle("3456JKL", "Renault Clio", "Servicios Sociales", 1, 0, "Zona D", 82000, "07/2023", "07/2025", "20/11/2028"));
         vehicleList.add(new Vehicle("7890MNO", "Volkswagen Golf", "Medio Ambiente", 2, 1, "Zona E", 147000, "11/2023", "05/2026", "10/10/2029"));
         vehicleList.add(new Vehicle("1122PQR", "Seat Ibiza", "Alcaldía", 0, 3, "Zona F", 101000, "12/2022", "12/2023", "05/03/2025"));
-        vehicleList.add(new Vehicle("3344STU", "Citroën C3", "Biblioteca", 0, 0, "Zona G", 76000, "01/2024", "08/2027", "12/12/2031"));
+        vehicleList.add(new Vehicle("3344STU", "Citroën C3", "Biblioteca", 0, 0, "Zona G", 76000, "01/2025", "08/2027", "12/12/2031"));
         vehicleList.add(new Vehicle("5566VWX", "Hyundai i30", "Urbanismo", 1, 4, "Zona H", 112000, "04/2023", "04/2025", "03/07/2026"));
         vehicleList.add(new Vehicle("7788YZA", "Kia Ceed", "Jardinería", 0, 5, "Zona I", 88000, "06/2023", "06/2024", "09/09/2025"));
         vehicleList.add(new Vehicle("9900BCD", "Nissan Micra", "Informática", 1, 1, "Zona J", 103000, "10/2023", "10/2026", "11/11/2029"));

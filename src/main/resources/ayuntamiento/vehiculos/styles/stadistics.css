@@ -45,7 +45,30 @@
     -fx-background-radius: 8;
 }
 
-/* Chart styling (opcional) */
 .chart-plot-background {
     -fx-background-color: white;
+}
+
+.switch {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #d46a6a, #a61616);
+    -fx-background-radius: 20;
+    -fx-padding: 4 20 4 4;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-pref-width: 100;
+    -fx-pref-height: 30;
+    -fx-alignment: center-left;
+    -fx-border-color: #991111;
+    -fx-border-radius: 20;
+    -fx-border-width: 1.5;
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s ease;
+}
+
+.switch:selected {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #b31217, #600000); /* Derecha - rojo oscuro */
+    -fx-padding: 4 4 4 20;
+    -fx-alignment: center-right;
+    -fx-text-fill: white;
 }

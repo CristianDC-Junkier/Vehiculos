@@ -1,19 +1,21 @@
 package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.model.Vehicle;
+import ayuntamiento.vehiculos.model.Vehicle.VehicleStatus;
+import ayuntamiento.vehiculos.model.Vehicle.VehicleType;
 import ayuntamiento.vehiculos.service.VehicleService;
 import java.net.URL;
 
 import java.time.LocalDate;
-import java.time.Period;
+import java.time.temporal.ChronoUnit;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import javafx.application.Platform;
@@ -24,13 +26,11 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 
 import javafx.scene.Node;
-import javafx.scene.chart.BarChart;
-import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.PieChart;
 import javafx.scene.chart.StackedBarChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Label;
-import javafx.scene.layout.BorderPane;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.paint.Color;
 
 /**
@@ -43,102 +43,120 @@ public class StadisticsController extends BaseController implements Initializabl
     @FXML
     private PieChart pieChart;
     @FXML
-    private StackedBarChart<String, Number> stackedBarChart;
+    private StackedBarChart<String, Number> ITV_RentSBC;
     @FXML
-    private BarChart<String, Number> barChart;
+    private StackedBarChart<String, Number> insuranceSBC;
+
     @FXML
-    private BorderPane graphics;
+    private Label chooseVehicles;
+    @FXML
+    private ToggleButton filterTBC;
 
     @FXML
     private Label totalVehicles;
     @FXML
-    private Label typeVehicles;
+    private Label kmVehicles;
     @FXML
-    private Label itvVehicles;
+    private Label lastcheckVehicles;
     @FXML
-    private Label insuranceVehicle;
+    private Label useVehicles;
 
     private VehicleService vehicleS;
     private List<Vehicle> listVehicles;
-    private String selectedType;
 
-    private static final List<String> CATEGORIES = List.of("> 2 años", "2 años - 1 año", "1 año - 6 meses", "< 6 meses");
-    private static final List<String> TYPES = Arrays.stream(Vehicle.VehicleType.values())
-            .map(Enum::name)
-            .collect(Collectors.toList());
-    private static final Color[] COLORS = {Color.RED, Color.DARKRED, Color.CRIMSON, Color.DARKSALMON};
+    private Object selectedValue;
+
+    private VehicleFilter filter;
+
+    private enum VehicleFilter {
+        STATUS,
+        TYPE,
+    }
+
+    private static final List<String> CATEGORIES = List.of("> 2 años", "2 años - 1 año", "1 año - 6 meses", "< 6 meses", "Sin datos");
+    private static final Color[] COLORS = {
+        Color.RED,
+        Color.DARKRED,
+        Color.ORANGERED,
+        Color.CRIMSON,
+        Color.TOMATO,
+        Color.BROWN
+    };
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();
 
-        selectedType = null;
+        selectedValue = null;
         vehicleS = new VehicleService();
         listVehicles = vehicleS.findAll();
 
+        filter = VehicleFilter.STATUS;
+
         pieChartConf(listVehicles);
-        barChartConfig(listVehicles);
-        stackedBarChartConf(listVehicles);
+        insuranceConfig(listVehicles);
+        itv_rentConfig(listVehicles);
         rechargeLabels();
     }
 
-    //************//
-    //**BARCHART**//
-    //************//
-    private void barChartConfig(List<Vehicle> list) {
+    //*****************//
+    //**SEGUROS CHART**//
+    //*****************//
+    private void insuranceConfig(List<Vehicle> list) {
+        insuranceSBC.setAnimated(false);
 
-        barChart.setAnimated(false);
-
-        List<XYChart.Series<String, Number>> seriesList = new ArrayList<>();
-
-        CategoryAxis xAxis = new CategoryAxis();
-        xAxis.getCategories().addAll(CATEGORIES);
+        Function<Vehicle, ?> classifier = getClassifierByFilter(filter);
+        List<String> categories = CATEGORIES;
 
         Map<String, Map<String, Integer>> dataMap = new HashMap<>();
 
         for (Vehicle v : list) {
-            String type = v.getType().name();
-            if (!TYPES.contains(type)) {
+            Object keyObj = classifier.apply(v);
+            if (keyObj == null) {
                 continue;
             }
 
-            String cat = getCategoryByDate(v.getItv_RentDate());
+            String key = keyObj.toString();
+
+            String cat = categories.get(getCategoryByDate(v.getInsuranceDate()));
 
             dataMap
-                    .computeIfAbsent(type, k -> new HashMap<>())
+                    .computeIfAbsent(key, k -> new HashMap<>())
                     .merge(cat, 1, Integer::sum);
         }
 
-        // Agregar las series a la gráfica
-        for (String type : TYPES) {
-            Map<String, Integer> counts = dataMap.getOrDefault(type, Collections.emptyMap());
+        List<XYChart.Series<String, Number>> seriesList = new ArrayList<>();
 
-            if (counts.values().stream().anyMatch(count -> count > 0)) {
-                XYChart.Series<String, Number> series = new XYChart.Series<>();
-                series.setName(type);
+        for (String key : dataMap.keySet()) {
+            Map<String, Integer> counts = dataMap.getOrDefault(key, Collections.emptyMap());
 
-                for (String cat : CATEGORIES) {
-                    int value = counts.getOrDefault(cat, 0);
-                    series.getData().add(new XYChart.Data<>(cat, value));
-                }
-
-                seriesList.add(series);
+            boolean hasData = counts.values().stream().anyMatch(count -> count > 0);
+            if (!hasData) {
+                continue;
             }
+
+            XYChart.Series<String, Number> series = new XYChart.Series<>();
+            series.setName(key);
+
+            for (String cat : categories) {
+                int value = counts.getOrDefault(cat, 0);
+                series.getData().add(new XYChart.Data<>(cat, value));
+            }
+
+            seriesList.add(series);
         }
 
-        // Limpiar y agregar las series actualizadas al gráfico
-        barChart.getData().setAll(seriesList);
+        insuranceSBC.getData().setAll(seriesList);
 
-        barChart.setAnimated(true);
+        insuranceSBC.setAnimated(true);
 
-        // Colorear las series para un gráfico normal de barras
-        colorBarChartSeries();
+        insuranceColor();
     }
 
-    private void colorBarChartSeries() {
+    private void insuranceColor() {
         Platform.runLater(() -> {
             int index = 0;
-            for (XYChart.Series<String, Number> series : barChart.getData()) {
+            for (XYChart.Series<String, Number> series : insuranceSBC.getData()) {
                 Color color = COLORS[index % COLORS.length];
                 String rgb = toRgbString(color);
                 String seriesStyle = "-fx-bar-fill: " + rgb + ";";
@@ -149,18 +167,18 @@ public class StadisticsController extends BaseController implements Initializabl
                         node.setStyle(seriesStyle);
 
                         String type = series.getName();
-                        node.setOnMouseClicked(e -> typeVehicleClick(type));
+                        node.setOnMouseClicked(e -> onFilterValueClick(type));
                     }
                 }
 
-                colorBarChartLegend(series.getName(), rgb);
+                insuranceColorLegend(series.getName(), rgb);
                 index++;
             }
         });
     }
 
-    private void colorBarChartLegend(String label, String rgb) {
-        for (Node legend : barChart.lookupAll("Label.chart-legend-item")) {
+    private void insuranceColorLegend(String label, String rgb) {
+        for (Node legend : insuranceSBC.lookupAll("Label.chart-legend-item")) {
             if (legend instanceof Label labelNode) {
                 if (label.equals(labelNode.getText())) {
                     Node symbol = labelNode.getGraphic();
@@ -175,87 +193,89 @@ public class StadisticsController extends BaseController implements Initializabl
     //******************//
     //**STAKEDBARCHART**//
     //******************//
-    private void stackedBarChartConf(List<Vehicle> list) {
+    private void itv_rentConfig(List<Vehicle> list) {
+        ITV_RentSBC.setAnimated(false);
 
-        stackedBarChart.setAnimated(false);
+        // Obtener función clasificadora según el filtro
+        Function<Vehicle, ?> classifier = getClassifierByFilter(filter);
 
-        List<XYChart.Series<String, Number>> seriesList = new ArrayList<>();
+        // Usamos categorías genéricas (pueden venir de algún lugar, o parametrizar)
+        List<String> categories = CATEGORIES; // o pasa esto como parámetro
 
-        CategoryAxis xAxis = new CategoryAxis();
-        xAxis.getCategories().addAll(CATEGORIES);
-
+        // Map<Clave de agrupación, Map<Categoría, Cuenta>>
         Map<String, Map<String, Integer>> dataMap = new HashMap<>();
 
-        // Contabilizar los datos según el criterio ITV
         for (Vehicle v : list) {
-            String type = v.getType().name();
-            if (!TYPES.contains(type)) {
+            Object keyObj = classifier.apply(v);
+            if (keyObj == null) {
                 continue;
             }
 
-            // Agrupar por fecha de ITV
-            String cat = getCategoryByDate(v.getItv_RentDate());
+            String key = keyObj.toString();
+
+            // Aquí calculamos la categoría según fecha o cualquier criterio
+            String cat = CATEGORIES.get(getCategoryByDate(v.getItv_RentDate()));
 
             dataMap
-                    .computeIfAbsent(type, k -> new HashMap<>())
+                    .computeIfAbsent(key, k -> new HashMap<>())
                     .merge(cat, 1, Integer::sum);
         }
 
-        // Agregar las series a la gráfica
-        for (String type : TYPES) {
-            Map<String, Integer> counts = dataMap.getOrDefault(type, Collections.emptyMap());
+        List<XYChart.Series<String, Number>> seriesList = new ArrayList<>();
 
-            if (counts.values().stream().anyMatch(count -> count > 0)) {
-                XYChart.Series<String, Number> series = new XYChart.Series<>();
-                series.setName(type);
+        // Para cada clave (tipo, estado, etc.) en dataMap, crear series
+        for (String key : dataMap.keySet()) {
+            Map<String, Integer> counts = dataMap.getOrDefault(key, Collections.emptyMap());
 
-                for (String cat : CATEGORIES) {
-                    int value = counts.getOrDefault(cat, 0);
-                    series.getData().add(new XYChart.Data<>(cat, value));
-                }
-
-                seriesList.add(series);
+            boolean hasData = counts.values().stream().anyMatch(count -> count > 0);
+            if (!hasData) {
+                continue;
             }
+
+            XYChart.Series<String, Number> series = new XYChart.Series<>();
+            series.setName(key);
+
+            for (String cat : categories) {
+                int value = counts.getOrDefault(cat, 0);
+                series.getData().add(new XYChart.Data<>(cat, value));
+            }
+
+            seriesList.add(series);
         }
 
-        // Limpiar y agregar las series actualizadas al gráfico
-        stackedBarChart.getData().setAll(seriesList);
+        ITV_RentSBC.getData().setAll(seriesList);
 
-        stackedBarChart.setAnimated(true);
+        ITV_RentSBC.setAnimated(true);
 
-        // Colorear las series para StackedBarChart
-        colorStackedBarChartSeries();
+        itv_rentColor();
     }
 
-    private void colorStackedBarChartSeries() {
+    private void itv_rentColor() {
         Platform.runLater(() -> {
             int index = 0;
-            for (XYChart.Series<String, Number> series : stackedBarChart.getData()) {
+            for (XYChart.Series<String, Number> series : ITV_RentSBC.getData()) {
                 Color color = COLORS[index % COLORS.length];
                 String rgb = toRgbString(color);
                 String seriesStyle = "-fx-bar-fill: " + rgb + ";";
 
-                // Apply color to each bar in the series
                 for (XYChart.Data<String, Number> data : series.getData()) {
                     Node node = data.getNode();
                     if (node != null) {
                         node.setStyle(seriesStyle);
 
-                        // Click event for each bar
                         String type = series.getName();
-                        node.setOnMouseClicked(e -> typeVehicleClick(type));
+                        node.setOnMouseClicked(e -> onFilterValueClick(type));
                     }
                 }
 
-                // Sync the legend color for the series
-                colorStackedBarChartLegend(series.getName(), rgb);
+                itv_rentColorLegend(series.getName(), rgb);
                 index++;
             }
         });
     }
 
-    private void colorStackedBarChartLegend(String label, String rgb) {
-        for (Node legend : stackedBarChart.lookupAll("Label.chart-legend-item")) {
+    private void itv_rentColorLegend(String label, String rgb) {
+        for (Node legend : ITV_RentSBC.lookupAll("Label.chart-legend-item")) {
             if (legend instanceof Label labelNode) {
                 if (label.equals(labelNode.getText())) {
                     Node symbol = labelNode.getGraphic();
@@ -271,32 +291,14 @@ public class StadisticsController extends BaseController implements Initializabl
     //**PIECHART**//
     //************//
     private void pieChartConf(List<Vehicle> list) {
-        int alquiladoCount = 0;
-        int prestadoCount = 0;
-        int propioCount = 0;
-
-        for (Vehicle v : list) {
-            String type = v.getType().name();
-            switch (type) {
-                case "Alquiler" ->
-                    alquiladoCount++;
-                case "Otro" ->
-                    prestadoCount++;
-                case "Propiedad" ->
-                    propioCount++;
-            }
-        }
+        Function<Vehicle, ?> classifier = getClassifierByFilter(filter);
+        Map<?, Integer> counts = countBy(classifier, list);
 
         ObservableList<PieChart.Data> pieChartData = FXCollections.observableArrayList();
 
-        if (alquiladoCount > 0) {
-            pieChartData.add(new PieChart.Data("Alquiler", alquiladoCount));
-        }
-        if (prestadoCount > 0) {
-            pieChartData.add(new PieChart.Data("Otro", prestadoCount));
-        }
-        if (propioCount > 0) {
-            pieChartData.add(new PieChart.Data("Propiedad", propioCount));
+        for (Map.Entry<?, Integer> entry : counts.entrySet()) {
+            String label = entry.getKey().toString();
+            pieChartData.add(new PieChart.Data(label, entry.getValue()));
         }
 
         pieChart.setData(pieChartData);
@@ -317,7 +319,7 @@ public class StadisticsController extends BaseController implements Initializabl
                     data.getNode().setStyle("-fx-pie-color: " + rgb + ";");
 
                     final String type = data.getName();
-                    node.setOnMouseClicked(e -> typeVehicleClick(type));
+                    node.setOnMouseClicked(e -> onFilterValueClick(type));
 
                     colorPieChartLegend(type, rgb);
                     index++;
@@ -343,105 +345,162 @@ public class StadisticsController extends BaseController implements Initializabl
     //***LABELS***//
     //************//
     private void rechargeLabels() {
-        int totalVehiclesCount = 0;
-        int typeUseCount = 0;
-        int typeNotCount = 0;
-        int itvYearCount = 0;
-        int insuranceYearCount = 0;
+        int filteredVehiclesCount = 0;
+        int totalKms = 0;
+        int lastcheckCount = 0;
+        int useVehiclesCount = 0;
 
         for (Vehicle v : listVehicles) {
+            boolean matches = matchesFilter(v);
 
-            totalVehiclesCount++;
-
-            if (selectedType == null) {
-                if (v.getType().name().equals("Propiedad")) {
-                    typeUseCount++;
-                } else {
-                    typeNotCount++;
-                }
-            } else {
-                if (v.getType().name().equals(selectedType)) {
-                    typeUseCount++;
-                } else {
-                    typeNotCount++;
-                }
+            if (matches) {
+                filteredVehiclesCount++;
+                totalKms += v.getKms_last_check();
             }
 
-            if (selectedType == null || v.getType().name().equals(selectedType)) {
-                LocalDate itvDate = v.getItv_RentDate();
-                String itvCategory = getCategoryByDate(itvDate);
-                if (itvCategory.equals("1 año - 6 meses") || itvCategory.equals("< 6 meses")) {
-                    itvYearCount++;
+            if (matches) {
+                LocalDate checkDate = v.getLast_CheckDate();
+                int category = getCategoryByDate(checkDate);
+                if (category == 0 || category == 1) {
+                    lastcheckCount++;
                 }
 
-                LocalDate insuranceDate = v.getItv_RentDate();
-                String insuranceCategory = getCategoryByDate(insuranceDate);
-                if (insuranceCategory.equals("1 año - 6 meses") || insuranceCategory.equals("< 6 meses")) {
-                    insuranceYearCount++;
+                if (!v.getDestination().isBlank() && !v.getAllocation().isBlank()) {
+                    useVehiclesCount++;
                 }
             }
         }
 
-        int percentUse = totalVehiclesCount > 0 ? Math.round((float) typeUseCount / totalVehiclesCount * 100) : 0;
-        int percentNot = totalVehiclesCount > 0 ? Math.round((float) typeNotCount / totalVehiclesCount * 100) : 0;
-        if (selectedType == null) {
-            typeUseCount = totalVehiclesCount;
-        }
-        int percentItv = totalVehiclesCount > 0 ? Math.round((float) itvYearCount / typeUseCount * 100) : 0;
-        int percentInsurance = totalVehiclesCount > 0 ? Math.round((float) insuranceYearCount / typeUseCount * 100) : 0;
+        int averageKms = filteredVehiclesCount > 0 ? totalKms / filteredVehiclesCount : 0;
+        int percentLastCheck = filteredVehiclesCount > 0 ? Math.round((float) lastcheckCount / filteredVehiclesCount * 100) : 0;
+        int percentUse = filteredVehiclesCount > 0 ? Math.round((float) useVehiclesCount / filteredVehiclesCount * 100) : 0;
 
-        if (selectedType == null) {
-            typeVehicles.setText("P " + percentUse + "% - " + percentNot + "% A");
-            totalVehicles.setText(String.valueOf(totalVehiclesCount));
-        } else {
-            typeVehicles.setText(percentUse + "%");
-            totalVehicles.setText(String.valueOf(typeUseCount));
-        }
-
-        itvVehicles.setText(percentItv + "%");
-        insuranceVehicle.setText(percentInsurance + "%");
+        totalVehicles.setText(String.valueOf(filteredVehiclesCount));
+        kmVehicles.setText(String.valueOf(averageKms));
+        lastcheckVehicles.setText(percentLastCheck + "%");
+        useVehicles.setText(percentUse + "%");
     }
 
+    @FXML
     //************//
     //****UTIL****//
     //************//
-    private void typeVehicleClick(String vehicleType) {
-        if (vehicleType.equals(selectedType)) {
-            selectedType = null;
+    private void onFilterValueClick(String valueStr) {
+        // Si ya está seleccionado el mismo valor, se deselecciona y muestra todo
+        if (selectedValue != null && valueStr.equals(selectedValue.toString())) {
+            selectedValue = null;
             pieChartConf(listVehicles);
-            barChartConfig(listVehicles);
-            stackedBarChartConf(listVehicles);
+            insuranceConfig(listVehicles);
+            itv_rentConfig(listVehicles);
+            chooseVehicles.setText("Todos los Vehículos");
         } else {
-            selectedType = vehicleType;
-            List<Vehicle> filtered = new ArrayList<>();
-            for (Vehicle v : listVehicles) {
-                if (v.getType().name().equals(vehicleType)) {
-                    filtered.add(v);
+            // Cambiar el selectedValue según el filtro activo
+            switch (filter) {
+                case TYPE -> {
+                    selectedValue = VehicleType.valueOf(valueStr);
+                    chooseVehicles.setText("Vehículos - " + valueStr);
                 }
+                case STATUS -> {
+                    selectedValue = VehicleStatus.valueOf(valueStr.replace(' ', '_'));
+                    chooseVehicles.setText("Vehículos - " + valueStr);
+                }
+                default -> {
+                    chooseVehicles.setText("Todos los Vehículos");
+                    selectedValue = null;
+                    pieChartConf(listVehicles);
+                    insuranceConfig(listVehicles);
+                    itv_rentConfig(listVehicles);
+                    return;
+                }
+
             }
+
+            // Filtrar la lista según filtro activo y valor seleccionado
+            List<Vehicle> filtered = listVehicles.stream()
+                    .filter(v -> {
+                        return switch (filter) {
+                            case TYPE ->
+                                v.getType().equals(selectedValue);
+                            case STATUS ->
+                                v.getStatus().equals(selectedValue);
+                            default ->
+                                true;
+                        };
+                    })
+                    .collect(Collectors.toList());
+
+            // Actualizar gráficas con la lista filtrada
             pieChartConf(filtered);
-            barChartConfig(filtered);
-            stackedBarChartConf(filtered);
+            insuranceConfig(filtered);
+            itv_rentConfig(filtered);
         }
         rechargeLabels();
     }
 
-    private String getCategoryByDate(LocalDate date) {
-        Period period = Period.between(LocalDate.now(), date);
+    @FXML
+    private void filterTBChange() {
+        if (filterTBC.isSelected()) {
+            filter = VehicleFilter.TYPE;
+            filterTBC.setText("Titularidad");
+            pieChart.setTitle("Distribución por Titularidad");
 
-        int years = period.getYears();
-        int months = period.getMonths();
-        int days = period.getDays();
-
-        if (years > 2 || (years == 2 && (months > 0 || days > 0))) {
-            return "> 2 años";
-        } else if (years == 2 || (years == 1 && (months > 0 || days > 0))) {
-            return "2 años - 1 año";
-        } else if ((years == 1 && months == 0 && days == 0) || (months > 6 || (months == 6 && days > 0))) {
-            return "1 año - 6 meses";
         } else {
-            return "< 6 meses";
+            filter = VehicleFilter.STATUS;
+            filterTBC.setText("Estado");
+            pieChart.setTitle("Distribución por Estado");
         }
+        pieChartConf(listVehicles);
+        insuranceConfig(listVehicles);
+        itv_rentConfig(listVehicles);
+        rechargeLabels();
+    }
+
+    private int getCategoryByDate(LocalDate date) {
+        if (date == null) {
+            return 4;
+        }
+
+        long days = Math.abs(ChronoUnit.DAYS.between(LocalDate.now(), date));
+
+        if (days > 730) {
+            return 0;
+        } else if (days > 365) {
+            return 1;
+        } else if (days > 180) {
+            return 2;
+        } else {
+            return 3;
+        }
+    }
+
+    private Function<Vehicle, ?> getClassifierByFilter(VehicleFilter filter) {
+        return switch (filter) {
+            case STATUS ->
+                Vehicle::getStatus;
+            case TYPE ->
+                Vehicle::getType;
+        };
+    }
+
+    private boolean matchesFilter(Vehicle v) {
+        if (selectedValue == null) {
+            return true;
+        }
+        return switch (filter) {
+            case TYPE ->
+                v.getType().equals(selectedValue);
+            case STATUS ->
+                v.getStatus().equals(selectedValue);
+        };
+    }
+
+    private static <T> Map<T, Integer> countBy(Function<Vehicle, T> classifier, List<Vehicle> list) {
+        Map<T, Integer> countMap = new HashMap<>();
+        for (Vehicle v : list) {
+            T key = classifier.apply(v);
+            countMap.put(key, countMap.getOrDefault(key, 0) + 1);
+        }
+        return countMap;
     }
 
     private String toRgbString(Color color) {
@@ -449,10 +508,6 @@ public class StadisticsController extends BaseController implements Initializabl
                 (int) (color.getRed() * 255),
                 (int) (color.getGreen() * 255),
                 (int) (color.getBlue() * 255));
-    }
-
-    public BorderPane getGraphics() {
-        return graphics;
     }
 
 }

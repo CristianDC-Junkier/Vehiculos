@@ -19,9 +19,7 @@ import ayuntamiento.vehiculos.model.Vehicle;
 import ayuntamiento.vehiculos.model.Vehicle.VehicleStatus;
 import ayuntamiento.vehiculos.model.Vehicle.VehicleType;
 import java.time.format.DateTimeFormatter;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 import javafx.collections.FXCollections;
 import javafx.scene.control.ChoiceBox;
@@ -117,15 +115,14 @@ public class VehicleController extends BaseController implements Initializable {
         }
     }
 
-    // SWITCHES
     @FXML
     private void destinationTBChange() {
         destinationColumn.setVisible(!destinationColumn.isVisible());
         allocationColumn.setVisible(!allocationColumn.isVisible());
         destinationTF.setDisable(!destinationTF.isDisable());
 
-        destinationColumn.setResizable(destinationColumn.isVisible());
-        allocationColumn.setResizable(allocationColumn.isVisible());
+        destinationColumn.setResizable(!destinationColumn.isVisible());
+        allocationColumn.setResizable(!allocationColumn.isVisible());
 
         if (!destinationColumn.isVisible()) {
             destinationTF.setText("");
@@ -139,8 +136,8 @@ public class VehicleController extends BaseController implements Initializable {
         lastCheckDP.setDisable(!lastCheckDP.isDisable());
         km_lastCheckTF.setDisable(!km_lastCheckTF.isDisable());
 
-        last_checkColumn.setResizable(last_checkColumn.isVisible());
-        kms_last_checkColumn.setResizable(kms_last_checkColumn.isVisible());
+        last_checkColumn.setResizable(!last_checkColumn.isVisible());
+        kms_last_checkColumn.setResizable(!kms_last_checkColumn.isVisible());
 
         if (!last_checkColumn.isVisible()) {
             lastCheckDP.setValue(null);

@@ -128,7 +128,32 @@
                   </Line>
                   <VBox alignment="CENTER" spacing="5.0">
                      <children>
-                        <Label contentDisplay="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="22.0" prefWidth="242.0" text="Tipo" textFill="#ef0101">
+                        <Label contentDisplay="CENTER" layoutX="90.0" layoutY="10.0" nodeOrientation="LEFT_TO_RIGHT" prefHeight="22.0" prefWidth="242.0" text="Documento" textFill="#ef0101">
+                           <font>
+                              <Font name="Trebuchet MS Bold" size="18.0" />
+                           </font>
+                        </Label>
+                        <HBox alignment="CENTER" layoutX="10.0" layoutY="37.0">
+                           <children>
+                              <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../icons/pdf_document-type.png" />
+                                 </image>
+                                 <HBox.margin>
+                                    <Insets right="18.0" />
+                                 </HBox.margin>
+                              </ImageView>
+                              <ChoiceBox fx:id="typePDF" prefHeight="28.0" prefWidth="200.0" styleClass="choiceBox">
+                                 <HBox.margin>
+                                    <Insets />
+                                 </HBox.margin>
+                              </ChoiceBox>
+                           </children>
+                           <VBox.margin>
+                              <Insets right="90.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <Label contentDisplay="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="22.0" prefWidth="242.0" text="Titularidad" textFill="#ef0101">
                            <font>
                               <Font name="Trebuchet MS Bold" size="18.0" />
                            </font>

@@ -5,12 +5,12 @@ import ayuntamiento.vehiculos.model.Vehicle.VehicleType;
 
 /**
  * Clase entidad que se utiliza para guardar 
- * las notificaciones sobre los coches sin ITV
- * Alquiler o Seguro
+ * las notificaciones sobre los coches con problemas con 
+ * la ITV/Alquiler, el Seguro y las revisiones 
  * 
- * @author Ramón Iglesias
+ * @author Ramón Iglesias Granados
  * @since 2025-05-12
- * @version 1.1
+ * @version 1.2
  */
 public class Notification {
     

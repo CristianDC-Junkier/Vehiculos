@@ -21,10 +21,11 @@ import java.util.Optional;
 public class UserDAO implements IDao<User> {
 
     @Override
-    public User save(User entity) {
+    public User save(User entity) throws Exception{
         String sql = "INSERT INTO usuarios (tipo, usuario, contrasena) VALUES (?, ?, ?)";
 
-        try (Connection conn = SQLiteDataBase.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (Connection conn = SQLiteDataBase.getConnection(); 
+                PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             pstmt.setInt(1, entity.getType().ordinal());
             pstmt.setString(2, entity.getUsername());
@@ -45,18 +46,19 @@ public class UserDAO implements IDao<User> {
                 }
             }
 
-        } catch (SQLException e) {
-            System.err.println("Las excepciones deben ser manejadas tambien a nivel superior");
+        } catch (SQLException sqlE) {
+            throw new Exception(sqlE.getMessage());
         }
 
         return entity;
     }
 
     @Override
-    public User modify(User entity) {
+    public User modify(User entity) throws Exception{
         String sql = "UPDATE usuarios SET tipo = ?, usuario = ?, contrasena = ? WHERE id = ?";
 
-        try (Connection conn = SQLiteDataBase.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = SQLiteDataBase.getConnection(); 
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setInt(1, entity.getType().ordinal());
             pstmt.setString(2, entity.getUsername());
@@ -69,18 +71,19 @@ public class UserDAO implements IDao<User> {
                 throw new SQLException("No se pudo actualizar el usuario, ninguna fila afectada.");
             }
 
-        } catch (SQLException e) {
-            System.err.println("Las excepciones deben ser manejadas tambien a nivel superior");
+        } catch (SQLException sqlE) {
+            throw new Exception(sqlE.getMessage());
         }
 
         return entity;
     }
 
     @Override
-    public boolean delete(User entity) {
+    public boolean delete(User entity) throws Exception{
         String sql = "DELETE FROM usuarios WHERE id = ?";
 
-        try (Connection conn = SQLiteDataBase.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = SQLiteDataBase.getConnection(); 
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setLong(1, entity.getId());
             int affectedRows = pstmt.executeUpdate();
@@ -95,36 +98,12 @@ public class UserDAO implements IDao<User> {
     }
 
     @Override
-    public Optional<User> findById(Long id) {
-        String sql = "SELECT * FROM usuarios WHERE id = ?";
-
-        try (Connection conn = SQLiteDataBase.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
-
-            pstmt.setLong(1, id);
-
-            try (ResultSet rs = pstmt.executeQuery()) {
-                if (rs.next()) {
-                    User u = new User(rs.getInt("tipo"),
-                            rs.getString("usuario"),
-                            rs.getString("contrasena"));
-                    u.setId(rs.getInt("id"));
-                    return Optional.of(u);
-                }
-            }
-
-        } catch (SQLException e) {
-            System.err.println("Error al buscar usuario por ID: " + e.getMessage());
-        }
-
-        return Optional.empty();
-    }
-
-    @Override
-    public List<User> findAll() {
+    public List<User> findAll() throws Exception{
         List<User> lista = new ArrayList<>();
         String sql = "SELECT * FROM usuarios";
 
-        try (Connection conn = SQLiteDataBase.getConnection(); Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
+        try (Connection conn = SQLiteDataBase.getConnection(); 
+                Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 User u = new User(rs.getInt("tipo"),

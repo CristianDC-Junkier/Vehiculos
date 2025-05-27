@@ -7,6 +7,8 @@ import ayuntamiento.vehiculos.dao.UserDAO;
 import ayuntamiento.vehiculos.exception.LoginException;
 import ayuntamiento.vehiculos.model.User;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 /**
@@ -35,7 +37,7 @@ public class UserService {
     }
 
     public User save(User entity) {
-        User result;
+        User result = null;
         boolean userExists = usersList.stream()
                 .anyMatch(user -> user.getUsername().equals(entity.getUsername()));
         if (userExists) {
@@ -43,13 +45,17 @@ public class UserService {
         }
         //Hash de contraseña
         entity.setContraseña(SecurityUtil.hashPassword(entity.getPassword()));
-        result = userDAO.save(entity);
+        try {
+            result = userDAO.save(entity);
+        } catch (Exception ex) {
+            Logger.getLogger(UserService.class.getName()).log(Level.SEVERE, null, ex);
+        }
         usersList.add(result);
         return result;
     }
 
     public User modify(User entity) {
-        User result;
+        User result = null;
         boolean userExists = usersList.stream()
                 .anyMatch(user -> user.getUsername().equals(entity.getUsername())
                 && user.getId() != entity.getId());
@@ -58,7 +64,11 @@ public class UserService {
         }
         //Hash de contraseña
         entity.setContraseña(SecurityUtil.hashPassword(entity.getPassword()));
-        result = userDAO.modify(entity);
+        try {
+            result = userDAO.modify(entity);
+        } catch (Exception ex) {
+            Logger.getLogger(UserService.class.getName()).log(Level.SEVERE, null, ex);
+        }
         for (int i = 0; i < usersList.size(); i++) {
             if (usersList.get(i).getId() == entity.getId()) {
                 usersList.set(i, entity);
@@ -71,22 +81,36 @@ public class UserService {
     }
 
     public User modifyProfile(User entity) {
-        User result;
-        boolean userExists = userDAO.findAll().stream()
-                .anyMatch(user -> user.getUsername().equals(entity.getUsername())
-                && user.getId() != entity.getId());
+        User result = null;
+        boolean userExists = false;
+        try {
+            userExists = userDAO.findAll().stream()
+                    .anyMatch(user -> user.getUsername().equals(entity.getUsername())
+                            && user.getId() != entity.getId());
+        } catch (Exception ex) {
+            Logger.getLogger(UserService.class.getName()).log(Level.SEVERE, null, ex);
+        }
         if (userExists) {
             return null;
         }
         //Hash de contraseña
         entity.setContraseña(SecurityUtil.hashPassword(entity.getPassword()));
-        result = userDAO.modify(entity);
+        try {
+            result = userDAO.modify(entity);
+        } catch (Exception ex) {
+            Logger.getLogger(UserService.class.getName()).log(Level.SEVERE, null, ex);
+        }
         userLog = result;
         return result;
     }
 
     public boolean delete(User entity) {
-        boolean deleted = userDAO.delete(entity);
+        boolean deleted = false;
+        try {
+            deleted = userDAO.delete(entity);
+        } catch (Exception ex) {
+            Logger.getLogger(UserService.class.getName()).log(Level.SEVERE, null, ex);
+        }
         if (deleted) {
             usersList.remove(entity);
         }
@@ -128,7 +152,11 @@ public class UserService {
     }
 
     public void rechargeList() {
-        usersList = userDAO.findAll();
+        try {
+            usersList = userDAO.findAll();
+        } catch (Exception ex) {
+            Logger.getLogger(UserService.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }
 
 }

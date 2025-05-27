@@ -24,7 +24,9 @@ public class VehicleDAO implements IDao<Vehicle>{
       
     @Override
     public Vehicle save(Vehicle vehiculo) {
-        String sql = "INSERT INTO vehiculos (numplate, vehicle, destination, type, status, allocation, kms_last_check, last_check, itv_rent, insurance) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO vehiculos (numplate, vehicle, destination, type, "
+                + "status, allocation, kms_last_check, last_check, itv_rent, insurance) "
+                + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         
         try (Connection conn = SQLiteDataBase.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -61,7 +63,9 @@ public class VehicleDAO implements IDao<Vehicle>{
 
     @Override
     public Vehicle modify(Vehicle vehiculo) {
-        String sql = "UPDATE vehiculos SET numplate = ?, vehicle = ?, destination = ?, type = ?, status = ?, allocation = ?, kms_last_check = ?, last_check = ?, itv_rent = ?, insurance = ? WHERE id = ?";
+        String sql = "UPDATE vehiculos SET numplate = ?, vehicle = ?, destination = ?, "
+                + "type = ?, status = ?, allocation = ?, kms_last_check = ?, last_check = ?, "
+                + "itv_rent = ?, insurance = ? WHERE id = ?";
         try( Connection conn = SQLiteDataBase.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)){
             
@@ -79,10 +83,12 @@ public class VehicleDAO implements IDao<Vehicle>{
             
             int affectedRows = stmt.executeUpdate();
             if(affectedRows == 0){
-                throw new SQLException("No se pudo actualizar el usuario, ninguna fila afectada.");
+                throw new SQLException("No se pudo actualizar el usuario,"
+                        + " ninguna fila afectada.");
             }
         }catch (SQLException e) {
-            System.err.println("Las excepciones deben ser manejadas tambien a nivel superior VehicleDAO modify");
+            System.err.println("Las excepciones deben ser manejadas tambien a"
+                    + " nivel superior VehicleDAO modify");
         }
         return vehiculo;
     }
@@ -99,38 +105,12 @@ public class VehicleDAO implements IDao<Vehicle>{
             return affectedRows > 0;
             
         }catch (SQLException e) {
-            System.err.println("Las excepciones deben ser manejadas tambien a nivel superior VehicleDAO delete");
+            System.err.println("Las excepciones deben ser manejadas tambien "
+                    + "a nivel superior VehicleDAO delete");
         }
         return false;
     }
 
-    @Override
-    public Optional<Vehicle> findById(Long id) {
-        String sql = "SELECT * FROM vehiculos WHERE id = ? LIMIT 1";
-        try(Connection conn = SQLiteDataBase.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)){
-            
-            stmt.setLong(1, id);
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                Vehicle v = new Vehicle(rs.getString("numplate"),
-                                        rs.getString("vehicle"),
-                                        rs.getString("destination"),
-                                        rs.getInt("type"),
-                                        rs.getInt("status"),
-                                        rs.getString("allocation"),
-                                        rs.getInt("kms_last_check"),
-                                        rs.getString("last_check"),
-                                        rs.getString("itv_rent"),
-                                        rs.getString("insurance"));
-                v.setId(rs.getLong("id"));
-                return Optional.of(v);
-            }
-        }catch(SQLException e) {
-            System.err.println("Las excepciones deben ser manejadas tambien a nivel superior");
-        }
-        return Optional.empty();
-    }
 
     @Override
     public List<Vehicle> findAll() {

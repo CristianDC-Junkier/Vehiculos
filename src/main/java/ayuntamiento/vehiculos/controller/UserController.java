@@ -138,12 +138,7 @@ public class UserController extends BaseController implements Initializable {
              else{
                 if(UserService.getUsuarioLog().getId() == userMod.getId() 
                         && userMod.getType().ordinal() == 0){
-                    try {
-                        ManagerUtil.moveTo("profile");
-                    } catch (IOException ex) {
-                        LoggerUtil.log("Error al pasar a la vista de perfil desde el modificar el propio usuario"
-                                + ", después de eliminar el estatus de administrador.");
-                    }
+                    ManagerUtil.moveTo("profile");
                 }
                 else{
                     info("Usuario, " + userMod.getUsername() + ", modificado con éxito",false);

@@ -1,22 +1,28 @@
 package ayuntamiento.vehiculos.common;
 
 import ayuntamiento.vehiculos.app.App;
+import static ayuntamiento.vehiculos.common.LoggerUtil.log;
+
 import java.io.IOException;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
 /**
+ * Clase que se se encarga del manejo de los nombres de los fxml, sus titulos y
+ * su tamaño de ventana
  *
- * @author Ramón Iglesias
+ * @author Ramón Iglesias Granados
  * @since 2025-05-21
- * @version 1.0
+ * @version 1.3
  */
 public class ManagerUtil {
 
     private static String CURRENT;
     private static String PREVIOUS;
 
+    /*Lista de las diferentes vistas*/
     private static final Map<String, Map<String, Object>> PAGE_INFO = new HashMap<>() {
         {
             put("login", Map.of("title", "Login", "width", 1200, "height", 800));
@@ -31,39 +37,55 @@ public class ManagerUtil {
         }
     };
 
-    private static final Set<String> RESET_TO_HOME = Set.of("user", "profile", "service_terms");
+    /*Lista de las páginas que siempre llevan al home, aunque sean invocadas
+    desde otra parte*/
+    private static final Set<String> RESET_TO_HOME
+            = Set.of("user", "profile", "service_terms");
 
+    /*Valor inicial de las páginas actual y previa*/
     static {
         CURRENT = "login";
         PREVIOUS = "login";
     }
 
-    public static void moveTo(String fxml) throws IOException {
-        PREVIOUS = CURRENT;
-        CURRENT = fxml;
-        
-        Map<String, Object> page = PAGE_INFO.get(fxml);
-        App.setRoot(fxml, (String) page.get("title"));
-        App.setDim((int)page.get("width"), (int) page.get("height"));
-    }
+    /*Funcion para moverse entre páginas*/
+    public static void moveTo(String fxml) {
+        try {
+            PREVIOUS = CURRENT;
+            CURRENT = fxml;
 
-    public static void goBack() throws IOException {
-        String temp = CURRENT;
-        CURRENT = PREVIOUS;
-
-        Map<String, Object> page = PAGE_INFO.get(PREVIOUS);
-        App.setRoot(PREVIOUS, (String) page.get("tittle"));
-        App.setDim((int)page.get("width"), (int) page.get("height"));
-
-        if (RESET_TO_HOME.contains(temp)) {
-            PREVIOUS = "home";
+            Map<String, Object> page = PAGE_INFO.get(fxml);
+            App.setRoot(fxml, (String) page.get("title"));
+            App.setDim((int) page.get("width"), (int) page.get("height"));
+        } catch (IOException ioE) {
+            log("Error al moverse entre páginas - Desde " + PREVIOUS + " a "
+                    + CURRENT
+                    + ": \n" + ioE.getMessage() + "\n"
+                    + ioE.getCause());
         }
     }
 
-    private static String capitalize(String str) {
-        if (str == null || str.isEmpty()) {
-            return str;
+    /**
+     * Funcion para volver atras
+     */
+    public static void goBack() {
+        try {
+            String temp = CURRENT;
+            CURRENT = PREVIOUS;
+
+            Map<String, Object> page = PAGE_INFO.get(PREVIOUS);
+            App.setRoot(PREVIOUS, (String) page.get("title"));
+            App.setDim((int) page.get("width"), (int) page.get("height"));
+
+            if (RESET_TO_HOME.contains(temp)) {
+                PREVIOUS = "home";
+            }
+        } catch (IOException ioE) {
+            log("Error al volver a atras - Desde " + CURRENT + " a "
+                    + PREVIOUS
+                    + ": \n" + ioE.getMessage() + "\n"
+                    + ioE.getCause());
         }
-        return str.substring(0, 1).toUpperCase() + str.substring(1);
     }
+
 }

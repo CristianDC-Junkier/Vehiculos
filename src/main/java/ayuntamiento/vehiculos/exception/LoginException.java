@@ -10,7 +10,8 @@ package ayuntamiento.vehiculos.exception;
  * @version 1.0
  */
 public class LoginException extends Exception {
-     private final int errorCode;
+     
+    private final int errorCode;
 
     public LoginException(String message, int errorCode) {
         super(message);  

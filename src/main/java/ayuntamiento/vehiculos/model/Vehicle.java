@@ -10,7 +10,7 @@ import java.time.format.DateTimeFormatter;
  *
  * @author Ramón Iglesias
  * @since 2025-05-09
- * @version 1.0
+ * @version 1.2
  */
 public class Vehicle {
 

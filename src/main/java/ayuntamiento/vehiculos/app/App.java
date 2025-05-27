@@ -56,7 +56,7 @@ public class App extends Application {
             /*FXML inicial*/
             scene = new Scene(loadFXML("/ayuntamiento/vehiculos/view/login"), 1000, 800);
             stage.getIcons().add(new Image(getClass().getResourceAsStream("/ayuntamiento/vehiculos/icons/icon-ayunt.png")));
-            stage.setTitle(" Vehiculos - Login");
+            stage.setTitle(" Gestor de Flota Almonte - Login");
             stage.setScene(scene);
             setDim(1200, 800);
             stage.show();
@@ -89,7 +89,7 @@ public class App extends Application {
 
         /*Get the actual stage, and change the tittle*/
         Stage stage = (Stage) scene.getWindow();
-        stage.setTitle(" Vehiculos - " + title);
+        stage.setTitle(" Gestor de Flota Almonte  - " + title);
     }
 
     /**

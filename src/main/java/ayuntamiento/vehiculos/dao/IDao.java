@@ -5,18 +5,17 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * SIN HACER
+ * Interfaz que se encarga de proveer metodos a los diferentes DAO
+ * de control
  * 
  * @author Cristian
- * @since 2025-05-08
+ * @since 2025-05-06
  * @version 1.2
  */
 public interface IDao <T> {
-    T save(T entity);
-    T modify(T entity);
-    boolean delete(T entity);
+    T save(T entity) throws Exception;
+    T modify(T entity) throws Exception;
+    boolean delete(T entity) throws Exception;
         
-    Optional<T> findById(Long id);
-
-    List<T> findAll();
+    List<T> findAll() throws Exception;
 }

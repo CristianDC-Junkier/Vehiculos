@@ -5,9 +5,9 @@ import ayuntamiento.vehiculos.common.ManagerUtil;
 import ayuntamiento.vehiculos.common.PreferencesUtil;
 import ayuntamiento.vehiculos.common.SecurityUtil;
 import ayuntamiento.vehiculos.exception.LoginException;
+import ayuntamiento.vehiculos.model.Preferences;
 import ayuntamiento.vehiculos.model.User;
 import ayuntamiento.vehiculos.service.UserService;
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
@@ -55,9 +55,6 @@ public class LoginController extends BaseController implements Initializable {
             }
         } catch (LoginException ex) {
             wrongUser(ex.getErrorCode(), ex.getMessage());
-        } catch (IOException ex) {
-            LoggerUtil.log("Error del login, no se pudo entrar en la vista home");
-            System.out.println("Fallo al entrar en el Home");
         }
 
     }
@@ -75,11 +72,12 @@ public class LoginController extends BaseController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         usuarioS = new UserService();
+        String username = PreferencesUtil.getPreferences().getRemember();
 
-        if (!PreferencesUtil.getRemember().equalsIgnoreCase("")) {
+        if (username != null) {
             rememberCheck.setSelected(true);
+            userField.setText(username);
         }
-        userField.setText(PreferencesUtil.getRemember());
     }
 
     public void wrongUser(int error, String msg) {
@@ -94,11 +92,13 @@ public class LoginController extends BaseController implements Initializable {
     }
 
     public void rememberUser(User userlog) {
+        Preferences pref = new Preferences();
+
         if (rememberCheck.isSelected()) {
-            PreferencesUtil.setRemember(userlog.getUsername());
-        } else {
-            PreferencesUtil.setRemember("");
+            pref.setRemember(userlog.getUsername());
         }
+
+        PreferencesUtil.setPreferences(pref);
     }
 
 }

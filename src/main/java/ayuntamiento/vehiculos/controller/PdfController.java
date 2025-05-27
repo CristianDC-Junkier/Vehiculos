@@ -50,7 +50,7 @@ public class PdfController extends BaseController implements Initializable {
         boxPDF.getItems().addAll("Todos", "Notificados", "Propiedad", "Alquiler");
         boxPDF.getSelectionModel().selectFirst();
         
-        typePDF.getItems().addAll("Notificaciones" , "Listado");
+        typePDF.getItems().addAll("Notificaciones" , "Listado", "Todo");
         typePDF.getSelectionModel().selectFirst();
         typePDF.setOnAction((event) -> {changePDFName();});
 
@@ -112,7 +112,11 @@ public class PdfController extends BaseController implements Initializable {
     
     @FXML
     private void changePDFName(){
-        if("Notificaciones".equals((String) typePDF.getValue())){
+        if("Todo".equals((String) typePDF.getValue())){
+            namePDF.setText("Informe-Completo-Vehiculos-"
+                + LocalDate.now().format(dateformatter));
+        }
+        else if("Notificaciones".equals((String) typePDF.getValue())){
             namePDF.setText("Informe-Vehiculos-"
                 + LocalDate.now().format(dateformatter));
         }

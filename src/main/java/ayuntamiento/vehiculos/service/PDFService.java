@@ -118,17 +118,17 @@ public class PDFService {
     private void print(String name, String dir, String type, String document) {
 
         File templatePDF = null;
-        File addTemplate;
         InputStream inputStream = null;
 
         try {
-            if("Notificaciones".equals(document)){
-                templatePDF = copyResourceToTempFile("ayuntamiento/vehiculos/template/notifications_base.pdf", "plantilla");
-                inputStream = PDFService.class.getClassLoader().getResourceAsStream("ayuntamiento/vehiculos/template/notifications_base.pdf");
-            }
-            else{
+            if("Listado".equals(document)){
                 templatePDF = copyResourceToTempFile("ayuntamiento/vehiculos/template/info_base.pdf", "plantilla");
                 inputStream = PDFService.class.getClassLoader().getResourceAsStream("ayuntamiento/vehiculos/template/info_base.pdf");
+            }
+            else{
+                templatePDF = copyResourceToTempFile("ayuntamiento/vehiculos/template/notifications_base.pdf", "plantilla");
+                inputStream = PDFService.class.getClassLoader().getResourceAsStream("ayuntamiento/vehiculos/template/notifications_base.pdf");
+                
             }
 
             if (inputStream == null) {
@@ -151,35 +151,18 @@ public class PDFService {
 
             writeDate(canvas);
             writeLabels(canvas, type);
-            writeTable(canvas, document);
-
-            // Añadir las diferentes páginas 
-            if("Notificaciones".equals(document)){
-                addTemplate = copyResourceToTempFile("ayuntamiento/vehiculos/template/notifications_add.pdf", "add");
+            if("Todo".equals(document)){
+                writeTable(canvas, "Notificaciones");
+                addPage(type, "add", "Notificaciones", pdfDocument, canvas);
+                addPage(type, "base", "Listado", pdfDocument, canvas);
+                addPage(type, "add", "Listado", pdfDocument, canvas);
             }
-            else addTemplate = copyResourceToTempFile("ayuntamiento/vehiculos/template/info_add.pdf", "add");
+            else{
+                writeTable(canvas, document);
+                addPage(type, "add", document, pdfDocument, canvas);
+            }
             
-
-            for (int i = 0; i < remainingVehicles.size(); i += 27) {
-                List<Vehicle> pageVehicles = remainingVehicles.subList(
-                        i, Math.min(i + 27, remainingVehicles.size())
-                );
-
-                try ( // Abrimos la plantilla de página adicional
-                        PdfDocument tempAddDoc = new PdfDocument(new PdfReader(addTemplate))) {
-                    PdfPage templatePage = tempAddDoc.getPage(1).copyTo(pdfDocument);
-                    pdfDocument.addPage(templatePage);
-                } catch (Exception ex) {
-                    // HAY QUE MANDARLO HACIA ARRIBA
-                    System.out.println("FALLO 2." + i + " " + ex.getCause() + " " + ex.getMessage());
-                }
-
-                // Obtenemos el canvas de la nueva página añadida
-                PdfPage newPage = pdfDocument.getPage(pdfDocument.getNumberOfPages());
-                canvas = new PdfCanvas(newPage);
-                writeAddTable(canvas, pageVehicles, document);
-            }
-        } catch (Exception ex) {
+            } catch (Exception ex) {
             // HAY QUE MANDARLO HACIA ARRIBA
             System.out.println("FALLO 2 " + ex.getCause() + " " + ex.getMessage());
         }
@@ -197,6 +180,57 @@ public class PDFService {
             }
         }
     }
+
+    private void addPage(String type, String template, String document, PdfDocument pdfDocument, PdfCanvas canvas) throws IOException{
+            File addTemplate;
+
+            // Añadir las diferentes páginas 
+            if("Notificaciones".equals(document)){
+                addTemplate = copyResourceToTempFile("ayuntamiento/vehiculos/template/notifications_" + template + ".pdf", template);
+            }
+            else addTemplate = copyResourceToTempFile("ayuntamiento/vehiculos/template/info_" + template + ".pdf", template);//add.pdf", "add");
+            
+            if("add".equals(template)){
+                for (int i = 0; i < remainingVehicles.size(); i += 27) {
+                    List<Vehicle> pageVehicles = remainingVehicles.subList(
+                            i, Math.min(i + 27, remainingVehicles.size())
+                    );
+
+                    try ( // Abrimos la plantilla de página adicional
+                            PdfDocument tempAddDoc = new PdfDocument(new PdfReader(addTemplate))) {
+                        PdfPage templatePage = tempAddDoc.getPage(1).copyTo(pdfDocument);
+                        pdfDocument.addPage(templatePage);
+                    } catch (Exception ex) {
+                        // HAY QUE MANDARLO HACIA ARRIBA
+                        System.out.println("FALLO 2." + i + " " + ex.getCause() + " " + ex.getMessage());
+                    }
+
+                    // Obtenemos el canvas de la nueva página añadida
+                    PdfPage newPage = pdfDocument.getPage(pdfDocument.getNumberOfPages());
+                    canvas = new PdfCanvas(newPage);
+                    writeAddTable(canvas, pageVehicles, document);
+                }
+            }
+            else {
+                //File secondTemplate = copyResourceToTempFile("ayuntamiento/vehiculos/template/info_base.pdf", "add2");
+                try ( // Abrimos la plantilla de página adicional
+                        PdfDocument tempAddDoc = new PdfDocument(new PdfReader(addTemplate))) {
+                    PdfPage templatePage = tempAddDoc.getPage(1).copyTo(pdfDocument);
+                    pdfDocument.addPage(templatePage);
+                } catch (Exception ex) {
+                    // HAY QUE MANDARLO HACIA ARRIBA
+                    System.out.println("FALLO 2." + ex.getCause() + " " + ex.getMessage());
+                }
+
+                // Obtenemos el canvas de la nueva página añadida
+                PdfPage newPage = pdfDocument.getPage(pdfDocument.getNumberOfPages());
+                canvas = new PdfCanvas(newPage);
+                writeDate(canvas);
+                writeLabels(canvas, type);
+                writeTable(canvas, document);
+            }
+    }
+        
 
     private void writeDate(PdfCanvas canvas) throws IOException {
         canvas.beginText();
@@ -340,7 +374,7 @@ public class PDFService {
         canvas.setFillColor(ColorConstants.BLACK);
 
         float startY = 0;
-        if("Notificaciones".equals(document)) startY = 662f;
+        if("Notificaciones".equals(document)) startY = 622f;
         else startY = 642f;
         
         float rowHeight = 20.55f;

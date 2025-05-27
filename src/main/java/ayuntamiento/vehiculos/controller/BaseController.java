@@ -52,8 +52,7 @@ public abstract class BaseController {
                 "Ocurrio un error inesperado, "
                 + "intentelo de nuevo más tarde, "
                 + "o pongase en contacto con los ténicos");
-        log("Error en " + getPage() + ": \n" + ex.getMessage() + "\n"
-                + ex.getCause());
+        log("Error en " + getPage() + ": \n" + ex.getMessage());
     }
 
     /**

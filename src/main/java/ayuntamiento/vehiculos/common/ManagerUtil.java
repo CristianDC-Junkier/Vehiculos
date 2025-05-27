@@ -25,15 +25,15 @@ public class ManagerUtil {
     /*Lista de las diferentes vistas*/
     private static final Map<String, Map<String, Object>> PAGE_INFO = new HashMap<>() {
         {
-            put("login", Map.of("title", "Login", "width", 1200, "height", 800));
-            put("home", Map.of("title", "Inicio", "width", 1200, "height", 800));
-            put("stadistics", Map.of("title", "Estadísticas", "width", 1200, "height", 800));
-            put("vehicle", Map.of("title", "Gestión de Vehículos", "width", 1200, "height", 800));
-            put("pdf", Map.of("title", "Generador de PDFs", "width", 1200, "height", 800));
+            put("login", Map.of("title", "Login", "width", 1000, "height", 800));
+            put("home", Map.of("title", "Inicio", "width", 1000, "height", 800));
+            put("stadistics", Map.of("title", "Estadísticas", "width", 1000, "height", 800));
+            put("vehicle", Map.of("title", "Gestión de Vehículos", "width", 1250, "height", 800));
+            put("pdf", Map.of("title", "Generador de PDFs", "width", 1000, "height", 800));
             put("notification", Map.of("title", "Gestión de Notificaciones", "width", 1200, "height", 800));
-            put("user", Map.of("title", "Gestión de Usuarios", "width", 1200, "height", 800));
-            put("profile", Map.of("title", "Mi Perfil", "width", 1200, "height", 800));
-            put("service_terms", Map.of("title", "Terminos de Servicio", "width", 1200, "height", 800));
+            put("user", Map.of("title", "Gestión de Usuarios", "width", 1000, "height", 800));
+            put("profile", Map.of("title", "Mi Perfil", "width", 1000, "height", 800));
+            put("service_terms", Map.of("title", "Terminos de Servicio", "width", 1000, "height", 800));
         }
     };
 
@@ -51,20 +51,21 @@ public class ManagerUtil {
     public static String getPage() {
         return CURRENT;
     }
-    
+
     /**
      * Funcion para moverse entre páginas
-     * 
+     *
      * @param fxml vista a la que nos movemos
      */
     public static void moveTo(String fxml) {
         try {
-            PREVIOUS = CURRENT;
-            CURRENT = fxml;
 
             Map<String, Object> page = PAGE_INFO.get(fxml);
             App.setRoot(fxml, (String) page.get("title"));
             App.setDim((int) page.get("width"), (int) page.get("height"));
+
+            PREVIOUS = CURRENT;
+            CURRENT = fxml;
         } catch (IOException ioE) {
             log("Error al moverse entre páginas - Desde " + PREVIOUS + " a "
                     + CURRENT
@@ -78,15 +79,18 @@ public class ManagerUtil {
      */
     public static void goBack() {
         try {
-            String temp = CURRENT;
-            CURRENT = PREVIOUS;
 
             Map<String, Object> page = PAGE_INFO.get(PREVIOUS);
             App.setRoot(PREVIOUS, (String) page.get("title"));
             App.setDim((int) page.get("width"), (int) page.get("height"));
 
+            String temp = CURRENT;
+            CURRENT = PREVIOUS;
+
             if (RESET_TO_HOME.contains(temp)) {
                 PREVIOUS = "home";
+            } else{
+                PREVIOUS = temp;
             }
         } catch (IOException ioE) {
             log("Error al volver a atras - Desde " + CURRENT + " a "

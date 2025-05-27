@@ -44,8 +44,8 @@ public class UserDAO implements IDao<User> {
                 }
             }
 
-        } catch (SQLException sqlE) {
-            throw new SQLException(sqlE.getMessage());
+        } catch (Exception ex) {
+            throw new SQLException(ex.getMessage());
         }
 
         return entity;
@@ -69,8 +69,8 @@ public class UserDAO implements IDao<User> {
                 throw new SQLException("No se pudo actualizar el usuario, ninguna fila afectada.");
             }
 
-        } catch (SQLException sqlE) {
-            throw new SQLException(sqlE.getMessage());
+        } catch (Exception ex) {
+            throw new SQLException(ex.getMessage());
         }
 
         return entity;
@@ -108,7 +108,7 @@ public class UserDAO implements IDao<User> {
                 u.setId(rs.getInt("id"));
                 listU.add(u);
             }
-        } catch (SQLException sqlE) {
+        } catch (Exception ex) {
             throw new SQLException("No se pudo recoger la lista de usuarios.");
         }
 

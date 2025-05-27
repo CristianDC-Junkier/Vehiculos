@@ -1,6 +1,7 @@
 package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.common.LoggerUtil;
+import ayuntamiento.vehiculos.common.PropertiesUtil;
 import ayuntamiento.vehiculos.common.SecurityUtil;
 import ayuntamiento.vehiculos.model.Vehicle;
 import ayuntamiento.vehiculos.model.Vehicle.VehicleStatus;
@@ -13,18 +14,19 @@ import javafx.scene.control.*;
 import javafx.stage.Stage;
 
 import java.net.URL;
+import java.time.DateTimeException;
+import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
-
 
 /**
  * SIN HACER
  *
  * @author Ramón Iglesias Granados
  * @since 2025-05-14
- * @version 1.0
+ * @version 1.2
  */
 public class ActionVehicleController implements Initializable {
 
@@ -63,6 +65,13 @@ public class ActionVehicleController implements Initializable {
     @FXML
     private Button actionButton;
 
+    private static int typeAction;
+
+    private static final String ITV_RENT_DATE_FORMAT = PropertiesUtil.getProperty("ITV_RENT_DATE_FORMAT");
+    private static final DateTimeFormatter dateformatterITV_Rent_LastCheck = DateTimeFormatter.ofPattern(ITV_RENT_DATE_FORMAT);
+    private static final String INSURANCE_DATE_FORMAT = PropertiesUtil.getProperty("INSURANCE_DATE_FORMAT");
+    private static final DateTimeFormatter dateformatterInsurance = DateTimeFormatter.ofPattern(INSURANCE_DATE_FORMAT);
+
     private void setDialogStage(Stage dialogStage) {
         this.dialogStage = dialogStage;
     }
@@ -71,8 +80,9 @@ public class ActionVehicleController implements Initializable {
         return dialogStage;
     }
 
-    public static void showActionVehicle(Stage parent, Vehicle selected) throws Exception {
+    public static void showActionVehicle(Stage parent, Vehicle selected, int type) throws Exception {
         try {
+            typeAction = type;
             vResult = null;
             vSelected = selected;
 
@@ -81,12 +91,11 @@ public class ActionVehicleController implements Initializable {
             ActionVehicleController controller = loader.getController();
 
             controller.setDialogStage(new Stage());
-            controller.getDialogStage().setTitle("Error");
             controller.getDialogStage().initModality(javafx.stage.Modality.APPLICATION_MODAL);
             controller.getDialogStage().initOwner(parent);
             controller.getDialogStage().getIcons().add(new Image(ErrorController.class.getResourceAsStream("/ayuntamiento/vehiculos/icons/icon-ayunt.png")));
 
-            if (selected == null) {
+            if (typeAction == 0) {
                 controller.getDialogStage().setTitle("Vehiculos - Añadir Vehículo");
             } else {
                 controller.getDialogStage().setTitle("Vehiculos - Modificar Vehículo");
@@ -112,7 +121,7 @@ public class ActionVehicleController implements Initializable {
 
         typeCB.valueProperty().addListener((obs, oldType, newType) -> changeType());
 
-        if (vSelected == null) {
+        if (typeAction == 0) {
             actionButton.setText("Añadir");
             titleLabel.setText("Añadir Vehiculo");
         } else {
@@ -134,23 +143,25 @@ public class ActionVehicleController implements Initializable {
     @FXML
     private void extractVehicle() {
 
-        if (!checkFields()) {
+        if (!checkFields() && !checkDates()) {
             return;
         }
 
         vResult = new Vehicle();
-        vResult.setDestination(destinationTF.getText().isBlank() ? "-" : destinationTF.getText());
+        vResult.setDestination(destinationTF.getText().isBlank() ? null : destinationTF.getText());
         vResult.setNumplate(numplateTF.getText());
         vResult.setVehicle(vehicleTF.getText());
-        vResult.setAllocation(allocationTF.getText().isBlank() ? "-" : allocationTF.getText());
+        vResult.setAllocation(allocationTF.getText().isBlank() ? null : allocationTF.getText());
         vResult.setType(typeCB.getValue().ordinal());
         vResult.setStatus(statusCB.getValue().ordinal());
+
         vResult.setItv_RentDate(itvrentDP.getValue());
         vResult.setInsuranceDate(insuranceDP.getValue());
-        vResult.setKms_last_check(km_lastCheckTF.getText().isBlank() ? null : Integer.valueOf(km_lastCheckTF.getText()));
         vResult.setLast_CheckDate(lastCheckDP.getValue());
 
-        if (vSelected != null) {
+        vResult.setKms_last_check(km_lastCheckTF.getText().isBlank() ? null : Integer.valueOf(km_lastCheckTF.getText()));
+
+        if (typeAction == 1) {
             vResult.setId(vSelected.getId());
         }
 
@@ -177,6 +188,21 @@ public class ActionVehicleController implements Initializable {
         allocationTF.setStyle("");
     }
 
+    @FXML
+    private void itvrentChange() {
+        itvrentDP.setStyle("");
+    }
+
+    @FXML
+    private void insuranceChange() {
+        insuranceDP.setStyle("");
+    }
+
+    @FXML
+    private void lastCheckChange() {
+        lastCheckDP.setStyle("");
+    }
+
     private void changeType() {
         if (typeCB.getValue() != VehicleType.Alquiler) {
             insuranceDP.setDisable(false);
@@ -196,7 +222,7 @@ public class ActionVehicleController implements Initializable {
         statusCB.setValue(vSelected.getStatus());
         itvrentDP.setValue(vSelected.getItv_RentDate());
         insuranceDP.setValue(vSelected.getInsuranceDate());
-        km_lastCheckTF.setText(String.valueOf(vSelected.getKms_last_check()));
+        km_lastCheckTF.setText(vSelected.getKms_last_check() != null ? String.valueOf(vSelected.getKms_last_check()) : "");
         lastCheckDP.setValue(vSelected.getLast_CheckDate());
 
     }
@@ -220,6 +246,37 @@ public class ActionVehicleController implements Initializable {
         }
 
         return correct;
+    }
+
+    private boolean checkDates() {
+        boolean correct = true;
+        String errorStyle = "-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);";
+
+        if (!isValidDateFormat(itvrentDP, dateformatterITV_Rent_LastCheck, errorStyle)) {
+            correct = false;
+        }
+
+        if (!isValidDateFormat(insuranceDP, dateformatterInsurance, errorStyle)) {
+            correct = false;
+        }
+
+        if (!isValidDateFormat(lastCheckDP, dateformatterITV_Rent_LastCheck, errorStyle)) {
+            correct = false;
+        }
+
+        return correct;
+    }
+
+    private boolean isValidDateFormat(DatePicker datePicker, DateTimeFormatter formatter, String errorStyle) {
+        try {
+            if (datePicker.getValue() != null) {
+                formatter.format(datePicker.getValue());
+            }
+            return true;
+        } catch (DateTimeException e) {
+            datePicker.setStyle(errorStyle);
+            return false;
+        }
     }
 
 }

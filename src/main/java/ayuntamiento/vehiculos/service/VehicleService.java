@@ -15,29 +15,26 @@ import java.util.stream.Collectors;
  *
  * @author Cristian Delgado Cruz
  * @since 2025-05-12
- * @version 1.3
+ * @version 1.4
  */
 public class VehicleService {
 
     private static final VehicleDAO vehicleDAO;
     private static List<Vehicle> vehicleList;
 
-    /* Bloque de inicialización estático para 
-    cargar los vehiculos solo una vez */
     static {
-        
-        
         vehicleDAO = new VehicleDAO();
     }
 
     public Vehicle save(Vehicle entity) throws SQLException {
+        Vehicle result;
         boolean vehicleExists = vehicleList.stream()
                 .anyMatch(vehicle -> vehicle.getNumplate().equalsIgnoreCase(entity.getNumplate()));
         if (vehicleExists) {
             return null;
         }
-        vehicleList.add(entity);
-        vehicleDAO.save(entity);
+        result = vehicleDAO.save(entity);
+        vehicleList.add(result);
         return entity;
     }
 
@@ -76,39 +73,35 @@ public class VehicleService {
                 .collect(Collectors.toList());
     }
 
-    /* FALTA POR EXPLICAR Y HACER LA PARTE DEL LAST CHECK*/
+    /**
+     * Metodo que recoje todos los vehiculos con algun problema
+     * o sobre el que haya que hacer algún aviso
+     * 
+     * @return la lista de vehiculos con algun aviso
+     */
     public List<Vehicle> findByWarning() {
         LocalDate today = LocalDate.now();
 
         return vehicleList.stream()
                 .filter(v -> {
-                    LocalDate itvDate = v.getItv_RentDate();
-                    LocalDate seguroDate = v.getInsuranceDate();
+                    LocalDate itv_rentDate = v.getItv_RentDate();
+                    LocalDate insuranceDate = v.getInsuranceDate();
+                    LocalDate lastcheckDate = v.getInsuranceDate();
 
-                    boolean itvWarning = itvDate != null && ChronoUnit.DAYS.between(today, itvDate) <= 186;
-                    boolean seguroWarning = seguroDate != null && ChronoUnit.DAYS.between(today, seguroDate) <= 186;
-
-                    return itvWarning || seguroWarning;
+                    boolean itv_rentWarning = itv_rentDate != null && 
+                            ChronoUnit.DAYS.between(today, itv_rentDate) <= 186;
+                    boolean insuranceWarning = insuranceDate != null && 
+                            ChronoUnit.DAYS.between(today, insuranceDate) <= 186;
+                    boolean lastcheckWarning = lastcheckDate != null && 
+                            (ChronoUnit.DAYS.between(lastcheckDate,today) >= 365 
+                            || ChronoUnit.DAYS.between(today,lastcheckDate) > 0);
+                    return itv_rentWarning || insuranceWarning || lastcheckWarning;
                 })
                 .collect(Collectors.toList());
     }
 
-    public static void rechargeList() throws SQLException {
+    public void rechargeList() throws SQLException {
         vehicleList = vehicleDAO.findAll();
-        Vehicle v = new Vehicle(
-            "1234ABC",            // numplate
-            "Citroën Berlingo",   // vehicle
-            "Policía Local",      // destination
-            0,                    // type (Propiedad)
-            0,                    // status (Buen_Estado)
-            "Garaje 3",           // allocation
-            103450,               // kms_last_check
-            "05/2022",            // last_check (YearMonth string, e.g., "2025-05")
-            "02/2025",            // itv_rent
-            "31/08/2025"          // insurance (LocalDate string)
-        );
-
-        vehicleList.add(v);
 
     }
 

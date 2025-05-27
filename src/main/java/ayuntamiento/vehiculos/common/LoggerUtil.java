@@ -87,7 +87,7 @@ public class LoggerUtil {
                 }
                 /* Agregar nueva conexión */
                 try (BufferedWriter writer = new BufferedWriter(new FileWriter(logFile, true))) {
-                    writer.write("Log (" + CONNECTIONCOUNT + ") - Fecha: " + fechaActual + " Hora: " + horaActual + "\n");
+                    writer.write("\nLog (" + CONNECTIONCOUNT + ") - Fecha: " + fechaActual + " Hora: " + horaActual + "\n");
                     writer.write("--------------------------\n");
                 }
             }

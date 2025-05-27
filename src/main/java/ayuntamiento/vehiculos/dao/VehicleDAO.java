@@ -14,21 +14,20 @@ import java.util.List;
 /**
  * Clase que se encarga de hacer la conexión con la base de datos para el manejo
  * de los datos de los vehiculos
- * 
+ *
  * @author Ramón Iglesias Granados
  * @since 2025-05-09
- * @version 1.1
+ * @version 1.2
  */
-public class VehicleDAO implements IDao<Vehicle>{
-      
+public class VehicleDAO implements IDao<Vehicle> {
+
     @Override
-    public Vehicle save(Vehicle vehiculo) throws SQLException{
+    public Vehicle save(Vehicle vehiculo) throws SQLException {
         String sql = "INSERT INTO vehiculos (numplate, vehicle, destination, type, "
                 + "status, allocation, kms_last_check, last_check, itv_rent, insurance) "
                 + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        
-        try (Connection conn = SQLiteDataBase.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+        try (Connection conn = SQLiteDataBase.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             stmt.setString(1, vehiculo.getNumplate());
             stmt.setString(2, vehiculo.getVehicle());
@@ -36,7 +35,8 @@ public class VehicleDAO implements IDao<Vehicle>{
             stmt.setInt(4, vehiculo.getType().ordinal());
             stmt.setInt(5, vehiculo.getStatus().ordinal());
             stmt.setString(6, vehiculo.getAllocation());
-            stmt.setInt(7, vehiculo.getKms_last_check());
+            /*Object porque si no, no se come el nulo*/
+            stmt.setObject(7, vehiculo.getKms_last_check());
             stmt.setString(8, vehiculo.getLast_check());
             stmt.setString(9, vehiculo.getItv_rent());
             stmt.setString(10, vehiculo.getInsurance());
@@ -53,68 +53,63 @@ public class VehicleDAO implements IDao<Vehicle>{
                     throw new SQLException("No se pudo obtener el ID del vehículo insertado.");
                 }
             }
-        }catch(SQLException sqlE){
-            throw new SQLException(sqlE.getMessage());
+        } catch (Exception ex) {
+            throw new SQLException(ex.getMessage());
         }
         return vehiculo;
     }
 
     @Override
-    public Vehicle modify(Vehicle vehiculo) throws SQLException{
+    public Vehicle modify(Vehicle vehiculo) throws SQLException {
         String sql = "UPDATE vehiculos SET numplate = ?, vehicle = ?, destination = ?, "
                 + "type = ?, status = ?, allocation = ?, kms_last_check = ?, last_check = ?, "
                 + "itv_rent = ?, insurance = ? WHERE id = ?";
-        try( Connection conn = SQLiteDataBase.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)){
-            
+        try (Connection conn = SQLiteDataBase.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+
             stmt.setString(1, vehiculo.getNumplate());
             stmt.setString(2, vehiculo.getVehicle());
             stmt.setString(3, vehiculo.getDestination());
             stmt.setInt(4, vehiculo.getType().ordinal());
             stmt.setInt(5, vehiculo.getStatus().ordinal());
             stmt.setString(6, vehiculo.getAllocation());
-            stmt.setInt(7, vehiculo.getKms_last_check());
+            stmt.setObject(7, vehiculo.getKms_last_check());
             stmt.setString(8, vehiculo.getLast_check());
             stmt.setString(9, vehiculo.getItv_rent());
             stmt.setString(10, vehiculo.getInsurance());
             stmt.setLong(11, vehiculo.getId());
-            
+
             int affectedRows = stmt.executeUpdate();
-            if(affectedRows == 0){
+            if (affectedRows == 0) {
                 throw new SQLException("No se pudo actualizar el vehículo,"
                         + " ninguna fila afectada.");
             }
-        }catch (SQLException sqlE) {
-            throw new SQLException(sqlE.getMessage());
+        } catch (Exception ex) {
+            throw new SQLException(ex.getMessage());
         }
         return vehiculo;
     }
 
     @Override
-    public boolean delete(Vehicle entity) throws SQLException{
+    public boolean delete(Vehicle entity) throws SQLException {
         String sql = "DELETE FROM vehiculos WHERE id = ?";
-        try(Connection conn = SQLiteDataBase.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)){
-            
+        try (Connection conn = SQLiteDataBase.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+
             stmt.setLong(1, entity.getId());
             int affectedRows = stmt.executeUpdate();
-            
+
             return affectedRows > 0;
-            
-        }catch (SQLException sqlE) {
+
+        } catch (Exception ex) {
             throw new SQLException("No se pudo eliminar el vehiculo " + entity.getNumplate());
         }
     }
 
-
     @Override
-    public List<Vehicle> findAll() throws SQLException{
+    public List<Vehicle> findAll() throws SQLException {
         List<Vehicle> listV = new ArrayList<>();
         String sql = "SELECT * FROM vehiculos";
 
-        try (Connection conn = SQLiteDataBase.getConnection();
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+        try (Connection conn = SQLiteDataBase.getConnection(); Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 Vehicle v = new Vehicle();
@@ -125,14 +120,19 @@ public class VehicleDAO implements IDao<Vehicle>{
                 v.setType(rs.getInt("type"));
                 v.setStatus(rs.getInt("status"));
                 v.setAllocation(rs.getString("allocation"));
-                v.setKms_last_check(rs.getInt("kms_last_check"));
+                int kms = rs.getInt("kms_last_check");
+                if (rs.wasNull()) {
+                    v.setKms_last_check(null);
+                } else {
+                    v.setKms_last_check(kms);
+                }
                 v.setLast_check(rs.getString("last_check"));
                 v.setItv_rent(rs.getString("itv_rent"));
                 v.setInsurance(rs.getString("insurance"));
                 listV.add(v);
             }
-        }catch(SQLException sqlE){
-             throw new SQLException("No se pudo recoger la lista de vehiculos.");
+        } catch (Exception ex) {
+            throw new SQLException("No se pudo recoger la lista de vehiculos.");
         }
 
         return listV;

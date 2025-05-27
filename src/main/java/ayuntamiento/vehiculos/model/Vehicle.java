@@ -14,6 +14,7 @@ import java.time.format.DateTimeFormatter;
  */
 public class Vehicle {
 // SI LA FECHA ESTA MAL FORMATEADA DA ERROR
+
     private long id;
     private String numplate;
     private String vehicle;
@@ -64,9 +65,10 @@ public class Vehicle {
         this.status = VehicleStatus.values()[status];
         this.allocation = allocation;
         this.kms_last_check = kms_last_check;
-        this.last_check = parseITV_Rent_LastCheck(last_check);
-        this.itv_rent = parseITV_Rent_LastCheck(itv_rentString);
-        this.insurance = parseInsurance(insuranceString);
+        this.last_check = (last_check != null && !last_check.isBlank()) ? parseITV_Rent_LastCheck(last_check) : null;
+        this.itv_rent = (itv_rentString != null && !itv_rentString.isBlank()) ? parseITV_Rent_LastCheck(itv_rentString) : null;
+        this.insurance = (insuranceString != null && !insuranceString.isBlank()) ? parseInsurance(insuranceString) : null;
+
     }
 
     public VehicleType getType() {
@@ -124,46 +126,47 @@ public class Vehicle {
     public void setAllocation(String allocation) {
         this.allocation = allocation;
     }
-    
+
     public Integer getKms_last_check() {
         return kms_last_check;
     }
+
     public void setKms_last_check(Integer kms_last_check) {
         this.kms_last_check = kms_last_check;
     }
-    
-    
-    
+
     public String getLast_check() {
-        return last_check.format(formatter_ITV_Rent_LastCheck);
+        return last_check != null ? last_check.format(formatter_ITV_Rent_LastCheck) : null;
     }
+
     public void setLast_check(String last_checkString) {
         this.last_check = parseITV_Rent_LastCheck(last_checkString);
     }
+
     public LocalDate getLast_CheckDate() {
         return last_check;
     }
+
     public void setLast_CheckDate(LocalDate last_check) {
         this.last_check = last_check;
     }
 
-    
-    
     public LocalDate getItv_RentDate() {
         return itv_rent;
     }
+
     public void setItv_RentDate(LocalDate itv) {
         this.itv_rent = itv;
     }
+
     public String getItv_rent() {
-        return itv_rent.format(formatter_ITV_Rent_LastCheck);
+        return itv_rent != null ? itv_rent.format(formatter_ITV_Rent_LastCheck) : null;
     }
+
     public void setItv_rent(String itvString) {
         this.itv_rent = parseITV_Rent_LastCheck(itvString);
     }
 
-    
-    
     public LocalDate getInsuranceDate() {
         return this.insurance;
     }
@@ -173,7 +176,7 @@ public class Vehicle {
     }
 
     public String getInsurance() {
-        return insurance.format(formatter_INSURANCE);
+        return insurance != null ? insurance.format(formatter_INSURANCE) : null;
     }
 
     public void setInsurance(String dateString) {
@@ -181,6 +184,9 @@ public class Vehicle {
     }
 
     private LocalDate parseITV_Rent_LastCheck(String dateString) {
+        if (dateString == null || dateString.isBlank()) {
+            return null;
+        }
         YearMonth ym = YearMonth.parse(dateString, formatter_ITV_Rent_LastCheck);
         return ym.atEndOfMonth();
     }
@@ -191,5 +197,5 @@ public class Vehicle {
         }
         return LocalDate.parse(dateString, formatter_INSURANCE);
     }
-    
+
 }

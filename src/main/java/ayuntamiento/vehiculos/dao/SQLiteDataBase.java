@@ -92,7 +92,7 @@ public class SQLiteDataBase {
             pstmt.executeUpdate();
 
         } catch (SQLException sqlE) {
-            log("Error iniciando la base de datos, no se pudo añadir el adiminstrador principal: \n" + sqlE.getMessage() + "\n"
+            log("Error iniciando la base de datos, no se pudo añadir el administrador principal: \n" + sqlE.getMessage() + "\n"
                     + sqlE.getCause());
 
         }

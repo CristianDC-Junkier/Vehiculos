@@ -26,7 +26,7 @@ import javafx.util.Duration;
 
 /**
  * SIN HACER
- * 
+ *
  * @author Cristian
  * @since 2025-05-09
  * @version 1.1
@@ -83,12 +83,16 @@ public class HomeController extends BaseController implements Initializable {
             setupGlowAnimation();
         }
     }
+
     private void setVehicles() {
         try {
-            VehicleService.rechargeList();
+            VehicleService vS = new VehicleService();
+            if (vS.findAll() == null) {
+                vS.rechargeList();
+            }
         } catch (SQLException ex) {
             log("Error en el controlador del home -"
-                    + " No fue posible recargar los vehículos:" 
+                    + " No fue posible recargar los vehículos: "
                     + ex.getMessage());
         }
     }

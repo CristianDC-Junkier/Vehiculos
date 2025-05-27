@@ -35,7 +35,7 @@ import javafx.util.converter.LocalDateStringConverter;
  *
  * @author Ramón Iglesias Granados
  * @since 2025-05-09
- * @version 1.5
+ * @version 1.6
  */
 public class VehicleController extends BaseController implements Initializable {
 
@@ -97,7 +97,6 @@ public class VehicleController extends BaseController implements Initializable {
     private DatePicker itv_rentDP;
     @FXML
     private DatePicker insuranceDP;
-
 
     @FXML
     private void add() {
@@ -216,40 +215,33 @@ public class VehicleController extends BaseController implements Initializable {
             error("Debe seleccionar un vehiculo de la tabla");
         } else {
             try {
-                ActionVehicleController.showActionVehicle((Stage) father.getScene().getWindow(), vehicleTable.getSelectionModel().getSelectedItem());
+                ActionVehicleController.showActionVehicle((Stage) father.getScene().getWindow(),
+                        vehicleTable.getSelectionModel().getSelectedItem(), mode);
                 Vehicle vResult = ActionVehicleController.getvResult();
                 if (vResult != null) {
                     if (mode == 0) {
-                        anadir(ActionVehicleController.getvResult());
+                        anadir(vResult);
                         info("El Vehículo fue añadido correctamente", false);
-                    } else if (mode == 1) {
-                        modificar(ActionVehicleController.getvResult());
+                    } else {
+                        modificar(vResult);
                         info("El Vehículo fue modificado correctamente", false);
                     }
                     refreshTable(vehicleTable, vehicleS.findAll());
                 }
             } catch (Exception ex) {
-                error(ex.getMessage());
+                error(ex);
             }
         }
     }
 
-    public void anadir(Vehicle vehicle) {
-        try {
-            vehicleS.save(vehicle);
-            refreshTable(vehicleTable, vehicleS.findAll());
-        } catch (Exception ex) {
-            error(ex);
-        }
+    public void anadir(Vehicle vehicle) throws Exception {
+        vehicleS.save(vehicle);
+        refreshTable(vehicleTable, vehicleS.findAll());
     }
 
-    public void modificar(Vehicle vehicle) {
-        try {
-            vehicleS.modify(vehicle);
-            refreshTable(vehicleTable, vehicleS.findAll());
-        } catch (Exception ex) {
-            error(ex);
-        }
+    public void modificar(Vehicle vehicle) throws Exception {
+        vehicleS.modify(vehicle);
+        refreshTable(vehicleTable, vehicleS.findAll());
     }
 
     @FXML

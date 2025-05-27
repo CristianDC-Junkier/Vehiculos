@@ -58,7 +58,7 @@ public class App extends Application {
             stage.getIcons().add(new Image(getClass().getResourceAsStream("/ayuntamiento/vehiculos/icons/icon-ayunt.png")));
             stage.setTitle(" Gestor de Flota Almonte - Login");
             stage.setScene(scene);
-            setDim(1200, 800);
+            setDim(1000, 800);
             stage.show();
 
         } catch (IOException ioE) {

@@ -126,7 +126,7 @@ public class UserService {
                 if (userLog.getType().ordinal() == 0) {
                     usersList = null;
                 }
-                LoggerUtil.log("Usuario conectado Conectado");
+                LoggerUtil.log("Usuario conectado");
                 BackupUtil.createBackup();
             }
         }

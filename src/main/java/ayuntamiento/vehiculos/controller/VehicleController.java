@@ -18,9 +18,11 @@ import ayuntamiento.vehiculos.service.VehicleService;
 import ayuntamiento.vehiculos.model.Vehicle;
 import ayuntamiento.vehiculos.model.Vehicle.VehicleStatus;
 import ayuntamiento.vehiculos.model.Vehicle.VehicleType;
+
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.stream.Collectors;
+
 import javafx.collections.FXCollections;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.DatePicker;
@@ -96,7 +98,7 @@ public class VehicleController extends BaseController implements Initializable {
     @FXML
     private DatePicker insuranceDP;
 
-    // BOTONES
+
     @FXML
     private void add() {
         showActionDialog(0);
@@ -112,8 +114,12 @@ public class VehicleController extends BaseController implements Initializable {
         if (vehicleTable.getSelectionModel().getSelectedItem() == null) {
             error("Debe seleccionar un vehiculo de la tabla");
         } else {
-            vehicleS.delete(vehicleTable.getSelectionModel().getSelectedItem());
-            refreshTable(vehicleTable, vehicleS.findAll());
+            try {
+                vehicleS.delete(vehicleTable.getSelectionModel().getSelectedItem());
+                refreshTable(vehicleTable, vehicleS.findAll());
+            } catch (Exception ex) {
+                error(ex);
+            }
         }
     }
 
@@ -167,7 +173,7 @@ public class VehicleController extends BaseController implements Initializable {
         // Filtro de titularidad
         typeCB.getItems().add("Todos");
         for (VehicleType type : VehicleType.values()) {
-            typeCB.getItems().add(type.toString()); 
+            typeCB.getItems().add(type.toString());
         }
         typeCB.getSelectionModel().selectFirst();
         typeCB.valueProperty().addListener((obs, oldType, newType) -> applyAllFilters());
@@ -175,7 +181,7 @@ public class VehicleController extends BaseController implements Initializable {
         // Filtro de estado
         statusCB.getItems().add("Todos");
         for (VehicleStatus status : VehicleStatus.values()) {
-            statusCB.getItems().add(status.toString()); 
+            statusCB.getItems().add(status.toString());
         }
         statusCB.getSelectionModel().selectFirst();
         statusCB.valueProperty().addListener((obs, oldType, newType) -> applyAllFilters());
@@ -229,13 +235,21 @@ public class VehicleController extends BaseController implements Initializable {
     }
 
     public void anadir(Vehicle vehicle) {
-        vehicleS.save(vehicle);
-        refreshTable(vehicleTable, vehicleS.findAll());
+        try {
+            vehicleS.save(vehicle);
+            refreshTable(vehicleTable, vehicleS.findAll());
+        } catch (Exception ex) {
+            error(ex);
+        }
     }
 
     public void modificar(Vehicle vehicle) {
-        vehicleS.modify(vehicle);
-        refreshTable(vehicleTable, vehicleS.findAll());
+        try {
+            vehicleS.modify(vehicle);
+            refreshTable(vehicleTable, vehicleS.findAll());
+        } catch (Exception ex) {
+            error(ex);
+        }
     }
 
     @FXML

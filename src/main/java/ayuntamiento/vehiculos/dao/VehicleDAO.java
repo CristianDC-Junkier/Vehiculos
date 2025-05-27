@@ -10,20 +10,19 @@ import java.sql.Statement;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 /**
  * Clase que se encarga de hacer la conexión con la base de datos para el manejo
  * de los datos de los vehiculos
  * 
- * @author Ramón Iglesias
+ * @author Ramón Iglesias Granados
  * @since 2025-05-09
- * @version 1.0
+ * @version 1.1
  */
 public class VehicleDAO implements IDao<Vehicle>{
       
     @Override
-    public Vehicle save(Vehicle vehiculo) {
+    public Vehicle save(Vehicle vehiculo) throws SQLException{
         String sql = "INSERT INTO vehiculos (numplate, vehicle, destination, type, "
                 + "status, allocation, kms_last_check, last_check, itv_rent, insurance) "
                 + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
@@ -44,25 +43,24 @@ public class VehicleDAO implements IDao<Vehicle>{
             int affectedRows = stmt.executeUpdate();
 
             if (affectedRows == 0) {
-                throw new SQLException("No se pudo insertar el usuario, ninguna fila afectada.");
+                throw new SQLException("No se pudo insertar el vehículo, ninguna fila afectada.");
             }
 
             try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
-                // Asigna el ID generado al objeto vehiculo
                 if (generatedKeys.next()) {
                     vehiculo.setId(generatedKeys.getLong(1));
                 } else {
-                    throw new SQLException("No se pudo obtener el ID del usuario insertado.");
+                    throw new SQLException("No se pudo obtener el ID del vehículo insertado.");
                 }
             }
-        }catch(SQLException s){
-            System.out.println(s.toString());
+        }catch(SQLException sqlE){
+            throw new SQLException(sqlE.getMessage());
         }
         return vehiculo;
     }
 
     @Override
-    public Vehicle modify(Vehicle vehiculo) {
+    public Vehicle modify(Vehicle vehiculo) throws SQLException{
         String sql = "UPDATE vehiculos SET numplate = ?, vehicle = ?, destination = ?, "
                 + "type = ?, status = ?, allocation = ?, kms_last_check = ?, last_check = ?, "
                 + "itv_rent = ?, insurance = ? WHERE id = ?";
@@ -83,18 +81,17 @@ public class VehicleDAO implements IDao<Vehicle>{
             
             int affectedRows = stmt.executeUpdate();
             if(affectedRows == 0){
-                throw new SQLException("No se pudo actualizar el usuario,"
+                throw new SQLException("No se pudo actualizar el vehículo,"
                         + " ninguna fila afectada.");
             }
-        }catch (SQLException e) {
-            System.err.println("Las excepciones deben ser manejadas tambien a"
-                    + " nivel superior VehicleDAO modify");
+        }catch (SQLException sqlE) {
+            throw new SQLException(sqlE.getMessage());
         }
         return vehiculo;
     }
 
     @Override
-    public boolean delete(Vehicle entity) {
+    public boolean delete(Vehicle entity) throws SQLException{
         String sql = "DELETE FROM vehiculos WHERE id = ?";
         try(Connection conn = SQLiteDataBase.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)){
@@ -104,17 +101,15 @@ public class VehicleDAO implements IDao<Vehicle>{
             
             return affectedRows > 0;
             
-        }catch (SQLException e) {
-            System.err.println("Las excepciones deben ser manejadas tambien "
-                    + "a nivel superior VehicleDAO delete");
+        }catch (SQLException sqlE) {
+            throw new SQLException("No se pudo eliminar el vehiculo " + entity.getNumplate());
         }
-        return false;
     }
 
 
     @Override
-    public List<Vehicle> findAll() {
-        List<Vehicle> lista = new ArrayList<>();
+    public List<Vehicle> findAll() throws SQLException{
+        List<Vehicle> listV = new ArrayList<>();
         String sql = "SELECT * FROM vehiculos";
 
         try (Connection conn = SQLiteDataBase.getConnection();
@@ -134,12 +129,12 @@ public class VehicleDAO implements IDao<Vehicle>{
                 v.setLast_check(rs.getString("last_check"));
                 v.setItv_rent(rs.getString("itv_rent"));
                 v.setInsurance(rs.getString("insurance"));
-                lista.add(v);
+                listV.add(v);
             }
-        }catch(SQLException s){
-            System.out.println("Las excepciones deben ser manejadas tambien a nivel superior VehicleDAO findAll");
+        }catch(SQLException sqlE){
+             throw new SQLException("No se pudo recoger la lista de vehiculos.");
         }
 
-        return lista;
+        return listV;
     }
 }

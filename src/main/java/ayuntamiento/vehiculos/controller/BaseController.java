@@ -1,6 +1,8 @@
 package ayuntamiento.vehiculos.controller;
 
+import static ayuntamiento.vehiculos.common.LoggerUtil.log;
 import ayuntamiento.vehiculos.common.ManagerUtil;
+import static ayuntamiento.vehiculos.common.ManagerUtil.getPage;
 import ayuntamiento.vehiculos.controller.InfoController.DialogResult;
 import ayuntamiento.vehiculos.service.UserService;
 
@@ -27,8 +29,6 @@ public abstract class BaseController {
     protected Node father;
     @FXML
     private Label users;
-    
-    
 
     /**
      * Muestra un dialogo de error modal
@@ -41,12 +41,27 @@ public abstract class BaseController {
     }
 
     /**
-     * Muestra un dialogo de información
-     * o para pedir confirmación
+     * Muestra un dialogo de error, para el usuario, no controlado para el log,
+     * su explicación.
+     *
+     * @param ex La excepción que ocurrió
+     */
+    public void error(Exception ex) {
+        Stage parentStage = (Stage) father.getScene().getWindow();
+        ErrorController.showErrorDialog(parentStage,
+                "Ocurrio un error inesperado, "
+                + "intentelo de nuevo más tarde, "
+                + "o pongase en contacto con los ténicos");
+        log("Error en " + getPage() + ": \n" + ex.getMessage() + "\n"
+                + ex.getCause());
+    }
+
+    /**
+     * Muestra un dialogo de información o para pedir confirmación
      *
      * @param info El mensaje a mostrar
      * @param needConfirmation true si se pide confirmación
-     * 
+     *
      * @return la confirmación, el rechazo, o indicando que no se necesitaba.
      */
     public DialogResult info(String info, boolean needConfirmation) {
@@ -54,10 +69,8 @@ public abstract class BaseController {
         return InfoController.showInfoDialog(parentStage, info, needConfirmation);
     }
 
-    
     /**
-     * Cambiar el texto del menú de usuarios/perfil segun
-     * el usuario
+     * Cambiar el texto del menú de usuarios/perfil segun el usuario
      */
     public void showUserOption() {
         if (UserService.getUsuarioLog().getType().ordinal() == 1) {
@@ -71,10 +84,10 @@ public abstract class BaseController {
     private void userspanel() throws IOException {
         if (UserService.getUsuarioLog().getType().ordinal() == 1) {
             ManagerUtil.moveTo("user");
-            
+
         } else {
             ManagerUtil.moveTo("profile");
-            
+
         }
     }
 
@@ -87,13 +100,13 @@ public abstract class BaseController {
     private void exit() throws IOException {
         UserService.setUsuarioLog(null);
         ManagerUtil.moveTo("login");
-        
+
     }
-    
-    @FXML 
-    private void serviceterms() throws IOException{
+
+    @FXML
+    private void serviceterms() throws IOException {
         ManagerUtil.moveTo("service_terms");
-        
+
     }
 
     @FXML

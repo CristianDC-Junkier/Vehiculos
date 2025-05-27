@@ -1,18 +1,20 @@
 package ayuntamiento.vehiculos.controller;
 
+import static ayuntamiento.vehiculos.common.LoggerUtil.log;
 import ayuntamiento.vehiculos.common.ManagerUtil;
 import ayuntamiento.vehiculos.service.NotificationService;
 import ayuntamiento.vehiculos.service.UserService;
+import ayuntamiento.vehiculos.service.VehicleService;
 
 import java.io.IOException;
 import java.net.URL;
+import java.sql.SQLException;
 import java.util.ResourceBundle;
+
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
@@ -20,7 +22,6 @@ import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.RadialGradient;
 import javafx.scene.paint.Stop;
 import javafx.scene.shape.Circle;
-
 import javafx.util.Duration;
 
 /**
@@ -46,6 +47,7 @@ public class HomeController extends BaseController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();
+        setVehicles();
         setNotifications();
         welcomeLabel.setText("¡ Bienvenido a la aplicación, " + UserService.getUsuarioLog().getUsername() + " !");
     }
@@ -79,6 +81,15 @@ public class HomeController extends BaseController implements Initializable {
             notificationsCount.setText(String.valueOf(n));
             notificationsAlert.setVisible(true);
             setupGlowAnimation();
+        }
+    }
+    private void setVehicles() {
+        try {
+            VehicleService.rechargeList();
+        } catch (SQLException ex) {
+            log("Error en el controlador del home -"
+                    + " No fue posible recargar los vehículos:" 
+                    + ex.getMessage());
         }
     }
 

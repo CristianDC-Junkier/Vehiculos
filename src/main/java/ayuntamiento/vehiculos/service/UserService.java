@@ -6,15 +6,16 @@ import ayuntamiento.vehiculos.common.SecurityUtil;
 import ayuntamiento.vehiculos.dao.UserDAO;
 import ayuntamiento.vehiculos.exception.LoginException;
 import ayuntamiento.vehiculos.model.User;
+
+import java.sql.SQLException;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 /**
- * Lo unico realizado de esta clase es save y findbycredentials
+ * Clase que se encarga de dar a los controladores acceso a los usuarios siendo
+ * el servicio especifico de ello.
  *
- * @author Cristian
+ * @author Cristian Delgado Cruz
  * @since 2025-05-09
  * @version 1.5
  */
@@ -28,95 +29,86 @@ public class UserService {
         userDAO = new UserDAO();
     }
 
+    /**
+     * Funcion para recojer el usuario 
+     * 
+     * @return El usuario logeado
+     */
     public static User getUsuarioLog() {
         return userLog;
     }
 
+    
     public static void setUsuarioLog(User usuarioLog) {
         UserService.userLog = usuarioLog;
     }
 
-    public User save(User entity) {
-        User result = null;
+    public User save(User entity) throws SQLException {
+        User result;
         boolean userExists = usersList.stream()
                 .anyMatch(user -> user.getUsername().equals(entity.getUsername()));
         if (userExists) {
             return null;
         }
-        //Hash de contraseña
         entity.setContraseña(SecurityUtil.hashPassword(entity.getPassword()));
-        try {
-            result = userDAO.save(entity);
-        } catch (Exception ex) {
-            Logger.getLogger(UserService.class.getName()).log(Level.SEVERE, null, ex);
-        }
+        result = userDAO.save(entity);
         usersList.add(result);
         return result;
     }
 
-    public User modify(User entity) {
-        User result = null;
+    public User modify(User entity) throws SQLException {
+        User result;
         boolean userExists = usersList.stream()
                 .anyMatch(user -> user.getUsername().equals(entity.getUsername())
                 && user.getId() != entity.getId());
         if (userExists) {
             return null;
         }
-        //Hash de contraseña
         entity.setContraseña(SecurityUtil.hashPassword(entity.getPassword()));
-        try {
-            result = userDAO.modify(entity);
-        } catch (Exception ex) {
-            Logger.getLogger(UserService.class.getName()).log(Level.SEVERE, null, ex);
-        }
+        result = userDAO.modify(entity);
         for (int i = 0; i < usersList.size(); i++) {
             if (usersList.get(i).getId() == entity.getId()) {
                 usersList.set(i, entity);
             }
         }
-        if(result.getId() == userLog.getId()){
+        if (result.getId() == userLog.getId()) {
             userLog = result;
         }
         return result;
     }
 
-    public User modifyProfile(User entity) {
-        User result = null;
-        boolean userExists = false;
-        try {
-            userExists = userDAO.findAll().stream()
-                    .anyMatch(user -> user.getUsername().equals(entity.getUsername())
-                            && user.getId() != entity.getId());
-        } catch (Exception ex) {
-            Logger.getLogger(UserService.class.getName()).log(Level.SEVERE, null, ex);
-        }
+    public User modifyProfile(User entity) throws SQLException {
+        User result;
+        boolean userExists;
+        userExists = userDAO.findAll().stream()
+                .anyMatch(user -> user.getUsername().equals(entity.getUsername())
+                && user.getId() != entity.getId());
         if (userExists) {
             return null;
         }
-        //Hash de contraseña
         entity.setContraseña(SecurityUtil.hashPassword(entity.getPassword()));
-        try {
-            result = userDAO.modify(entity);
-        } catch (Exception ex) {
-            Logger.getLogger(UserService.class.getName()).log(Level.SEVERE, null, ex);
-        }
+        result = userDAO.modify(entity);
         userLog = result;
         return result;
     }
 
-    public boolean delete(User entity) {
-        boolean deleted = false;
-        try {
-            deleted = userDAO.delete(entity);
-        } catch (Exception ex) {
-            Logger.getLogger(UserService.class.getName()).log(Level.SEVERE, null, ex);
-        }
+    public boolean delete(User entity) throws SQLException {
+        boolean deleted;
+        deleted = userDAO.delete(entity);
         if (deleted) {
             usersList.remove(entity);
         }
         return deleted;
     }
 
+    /**
+     * Funcion para recojer el usuario 
+     * 
+     * @param user el nombre de usuario
+     * @param password la contraseña plana
+     * @exception LoginException Falla si hubiera un problema cuando se crea el usuario
+     * @return El usuario logeado
+     */
     public User findByCredentials(String user, String password) throws LoginException {
         User credential = usersList.stream()
                 .filter(userF -> userF.getUsername().equals(user))
@@ -151,12 +143,9 @@ public class UserService {
         return usersList;
     }
 
-    public void rechargeList() {
-        try {
-            usersList = userDAO.findAll();
-        } catch (Exception ex) {
-            Logger.getLogger(UserService.class.getName()).log(Level.SEVERE, null, ex);
-        }
+    public void rechargeList() throws SQLException {
+        usersList = userDAO.findAll();
+
     }
 
 }

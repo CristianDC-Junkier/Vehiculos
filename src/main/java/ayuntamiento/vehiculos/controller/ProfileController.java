@@ -12,9 +12,10 @@ import ayuntamiento.vehiculos.model.User;
 import javafx.scene.control.PasswordField;
 
 /**
- * SIN HACER
- * 
- * @author Cristian
+ * Clase controladora que se encarga del funcionamiento de la pestaña del
+ * perfil del usuario, no administrador, logeado.
+ *
+ * @author Cristian Delgado Cruz
  * @since 2025-05-19
  * @version 1.0
  */
@@ -31,6 +32,13 @@ public class ProfileController extends BaseController implements Initializable {
         userS = new UserService();
     }
 
+     /**
+     * Metodo FXML que modifica el usuario que lo llama 
+     * Controla que no se envie un nombre o clave de un tamaño superior a 
+     * 16 carácteres, ni tampoco vacio, colocando
+     * el field en rojo si algo falla
+     * además comprueba que el usuario esta de acuerdo antes de eliminarlo.
+     */
     @FXML
     private void modify() {
         if (nameProfile.getText().isBlank()) {
@@ -44,13 +52,24 @@ public class ProfileController extends BaseController implements Initializable {
             passwordProfile.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
             error("La contraseña no debe contener más de 16 carácteres");
         } else {
-            User u = new User(0, nameProfile.getText(), passwordProfile.getText());
-            u.setId(UserService.getUsuarioLog().getId());
-            if (userS.modifyProfile(u) == null) {
-                error("El nombre de usuario ya existe");
-            } else {
+            if (info("¿Está seguro de que quiere modificar su usuario?", true)
+                    == InfoController.DialogResult.REJECT) {
                 reset();
-                //quiza explicarlo al usuario con una pantalla
+            } else {
+                User u = new User(0, nameProfile.getText(),
+                        passwordProfile.getText());
+                u.setId(UserService.getUsuarioLog().getId());
+                try {
+                    if (userS.modifyProfile(u) == null) {
+                        error("El nombre de usuario ya existe");
+                    } else {
+                        reset();
+                        info("Su usuario ha sido modificado", false);
+                    }
+                } catch (Exception ex) {
+                    error(ex);
+                    reset();
+                }
             }
         }
     }
@@ -62,7 +81,7 @@ public class ProfileController extends BaseController implements Initializable {
     }
 
     private void reset() {
-        nameProfile.setText("");;
+        nameProfile.setText("");
         passwordProfile.setText("");
     }
 

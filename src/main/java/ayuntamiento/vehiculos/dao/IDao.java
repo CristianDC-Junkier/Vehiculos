@@ -1,8 +1,8 @@
 
 package ayuntamiento.vehiculos.dao;
 
+import java.sql.SQLException;
 import java.util.List;
-import java.util.Optional;
 
 /**
  * Interfaz que se encarga de proveer metodos a los diferentes DAO
@@ -13,9 +13,9 @@ import java.util.Optional;
  * @version 1.2
  */
 public interface IDao <T> {
-    T save(T entity) throws Exception;
-    T modify(T entity) throws Exception;
-    boolean delete(T entity) throws Exception;
+    T save(T entity) throws SQLException;
+    T modify(T entity) throws SQLException;
+    boolean delete(T entity) throws SQLException;
         
-    List<T> findAll() throws Exception;
+    List<T> findAll() throws SQLException;
 }

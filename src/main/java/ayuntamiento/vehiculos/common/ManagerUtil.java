@@ -48,7 +48,15 @@ public class ManagerUtil {
         PREVIOUS = "login";
     }
 
-    /*Funcion para moverse entre páginas*/
+    public static String getPage() {
+        return CURRENT;
+    }
+    
+    /**
+     * Funcion para moverse entre páginas
+     * 
+     * @param fxml vista a la que nos movemos
+     */
     public static void moveTo(String fxml) {
         try {
             PREVIOUS = CURRENT;

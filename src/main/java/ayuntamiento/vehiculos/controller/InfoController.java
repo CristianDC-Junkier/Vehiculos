@@ -90,7 +90,7 @@ public class InfoController {
         return dialogStage;
     }
 
-    public DialogResult getResult() {
+    private DialogResult getResult() {
         return result;
     }
 

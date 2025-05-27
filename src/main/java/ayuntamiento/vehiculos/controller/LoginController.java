@@ -55,6 +55,8 @@ public class LoginController extends BaseController implements Initializable {
             }
         } catch (LoginException ex) {
             wrongUser(ex.getErrorCode(), ex.getMessage());
+        } catch (Exception ex){
+            error(ex);
         }
 
     }

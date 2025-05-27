@@ -20,7 +20,7 @@ import java.util.List;
 public class UserDAO implements IDao<User> {
 
     @Override
-    public User save(User entity) throws Exception{
+    public User save(User entity) throws SQLException{
         String sql = "INSERT INTO usuarios (tipo, usuario, contrasena) VALUES (?, ?, ?)";
 
         try (Connection conn = SQLiteDataBase.getConnection(); 
@@ -37,7 +37,6 @@ public class UserDAO implements IDao<User> {
             }
 
             try (ResultSet generatedKeys = pstmt.getGeneratedKeys()) {
-                // Asigna el ID generado al objeto User
                 if (generatedKeys.next()) {
                     entity.setId(generatedKeys.getLong(1));
                 } else {
@@ -46,14 +45,14 @@ public class UserDAO implements IDao<User> {
             }
 
         } catch (SQLException sqlE) {
-            throw new Exception(sqlE.getMessage());
+            throw new SQLException(sqlE.getMessage());
         }
 
         return entity;
     }
 
     @Override
-    public User modify(User entity) throws Exception{
+    public User modify(User entity) throws SQLException{
         String sql = "UPDATE usuarios SET tipo = ?, usuario = ?, contrasena = ? WHERE id = ?";
 
         try (Connection conn = SQLiteDataBase.getConnection(); 
@@ -71,14 +70,14 @@ public class UserDAO implements IDao<User> {
             }
 
         } catch (SQLException sqlE) {
-            throw new Exception(sqlE.getMessage());
+            throw new SQLException(sqlE.getMessage());
         }
 
         return entity;
     }
 
     @Override
-    public boolean delete(User entity) throws Exception{
+    public boolean delete(User entity) throws SQLException{
         String sql = "DELETE FROM usuarios WHERE id = ?";
 
         try (Connection conn = SQLiteDataBase.getConnection(); 
@@ -90,13 +89,13 @@ public class UserDAO implements IDao<User> {
             return affectedRows > 0;
 
         } catch (SQLException sqlE) {
-            throw new Exception("No se pudo eliminar el usuario " + entity.getUsername());
+            throw new SQLException("No se pudo eliminar el usuario " + entity.getUsername());
         }
     }
 
     @Override
-    public List<User> findAll() throws Exception{
-        List<User> lista = new ArrayList<>();
+    public List<User> findAll() throws SQLException{
+        List<User> listU = new ArrayList<>();
         String sql = "SELECT * FROM usuarios";
 
         try (Connection conn = SQLiteDataBase.getConnection(); 
@@ -107,13 +106,13 @@ public class UserDAO implements IDao<User> {
                         rs.getString("usuario"),
                         rs.getString("contrasena"));
                 u.setId(rs.getInt("id"));
-                lista.add(u);
+                listU.add(u);
             }
         } catch (SQLException sqlE) {
-            throw new Exception("No se pudo recoger la lista de usuarios");
+            throw new SQLException("No se pudo recoger la lista de usuarios.");
         }
 
-        return lista;
+        return listU;
     }
 
 }

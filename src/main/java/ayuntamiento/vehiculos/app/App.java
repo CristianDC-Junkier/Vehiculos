@@ -2,24 +2,47 @@ package ayuntamiento.vehiculos.app;
 
 import ayuntamiento.vehiculos.common.LoggerUtil;
 import ayuntamiento.vehiculos.dao.SQLiteDataBase;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
-import java.io.IOException;
 import javafx.scene.image.Image;
 
+
+import java.io.IOException;
+import java.sql.SQLException;
+
 /**
- * JavaFX App
+ * Main de la Applicación,
+ * tiene los metodos para iniciar
+ * cambiar el tamaño de pantalla y
+ * cambiar de pantalla
+ *
+ * @author Cristian Delgado Cruz
+ * @since 2025-05-05
+ * @version 1.4
  */
 public class App extends Application {
 
     private static Scene scene;
-
+    
+    
+    /**
+    * Metodo override de Application,
+    * se encarga de iniciar la aplicación
+    * para ello cre el log, y la base de datos
+    * si no existiera, además de inicializarla
+    * comienza con el login y en caso de un
+    * error lo indica en el Log
+    * 
+    * @since 2025-05-05
+    * @param stage el stage es estatico de toda la app, este 
+    * parametro es para poder hacer override
+    */
     @Override
-    public void start(Stage stage) throws IOException {
+    public void start(Stage stage){
 
         try {
             /*Log*/
@@ -30,6 +53,7 @@ public class App extends Application {
             SQLiteDataBase.getConnection();
             SQLiteDataBase.initialize();
 
+            /*FXML inicial*/
             scene = new Scene(loadFXML("/ayuntamiento/vehiculos/view/login"), 1000, 800);
             stage.getIcons().add(new Image(getClass().getResourceAsStream("/ayuntamiento/vehiculos/icons/icon-ayunt.png")));
             stage.setTitle(" Vehiculos - Login");
@@ -37,18 +61,35 @@ public class App extends Application {
             setDim(1200, 800);
             stage.show();
 
-        } catch (Exception e) {
-            LoggerUtil.log("Error al iniciar la aplicación");
+        } catch (IOException ioE) {
+            LoggerUtil.log("Error al iniciar la aplicación - "
+                    + "Error en la busqueda de los FXML, o la creación "
+                    + "de los archivos la BD: \n" + ioE.getMessage() + "\n" 
+                    + ioE.getCause());
+        } catch (SQLException sqE) {
+            LoggerUtil.log("Error al iniciar la aplicación - "
+                    + "Error en la inicialización de la BD: \n" + sqE.getMessage() 
+                    + "\n" + sqE.getCause());
+        } catch (Exception ex){
+            LoggerUtil.log("Error al iniciar la aplicación - "
+                    + "Error no documentado: \n" + ex.getMessage() + "\n" +
+                    ex.getCause());
         }
     }
 
+    /**
+     * Cambia el fxml que se muestra
+     *
+     * @param fxml nueva página fxml
+     * @param title titulo de la ventana
+     * @throws IOException Si hay un error al cargar la vista
+     */
     public static void setRoot(String fxml, String title) throws IOException {
         scene.setRoot(loadFXML("/ayuntamiento/vehiculos/view/" + fxml));
 
-        // Obtener la ventana actual y actualizar el título
+        /*Get the actual stage, and change the tittle*/
         Stage stage = (Stage) scene.getWindow();
         stage.setTitle(" Vehiculos - " + title);
-
     }
 
     /**
@@ -56,7 +97,7 @@ public class App extends Application {
      *
      * @param width el ancho de la ventana
      * @param height la altura de la ventana
-     * @throws IOException Si hay un error al cargar la vista
+     * @throws IOException Si hay un error al modificar la vista
      */
     public static void setDim(int width, int height) throws IOException {
         Stage stage = (Stage) scene.getWindow();
@@ -74,7 +115,6 @@ public class App extends Application {
 
     public static void main(String[] args) {
 
-        // Inicio de la App JavaFX
         launch();
     }
 

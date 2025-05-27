@@ -34,9 +34,11 @@ import javafx.scene.control.ToggleButton;
 import javafx.scene.paint.Color;
 
 /**
- * FXML Controller class
- *
- * @author Cristian
+ * SIN HACER
+ * 
+ * @author Cristian Delgado Cruz
+ * @since 2025-05-14
+ * @version 1.3
  */
 public class StadisticsController extends BaseController implements Initializable {
 

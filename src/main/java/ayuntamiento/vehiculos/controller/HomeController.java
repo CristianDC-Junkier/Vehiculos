@@ -7,9 +7,7 @@ import ayuntamiento.vehiculos.service.UserService;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
-import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
 
 import javafx.fxml.FXML;
@@ -26,9 +24,11 @@ import javafx.scene.shape.Circle;
 import javafx.util.Duration;
 
 /**
- * FXML Controller class
- *
+ * SIN HACER
+ * 
  * @author Cristian
+ * @since 2025-05-09
+ * @version 1.1
  */
 public class HomeController extends BaseController implements Initializable {
 

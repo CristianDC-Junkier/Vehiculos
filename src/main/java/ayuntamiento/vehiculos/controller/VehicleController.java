@@ -31,7 +31,9 @@ import javafx.util.converter.LocalDateStringConverter;
 /**
  * FXML Controller class
  *
- * @author Ramón Iglesias
+ * @author Ramón Iglesias Granados
+ * @since 2025-05-09
+ * @version 1.5
  */
 public class VehicleController extends BaseController implements Initializable {
 

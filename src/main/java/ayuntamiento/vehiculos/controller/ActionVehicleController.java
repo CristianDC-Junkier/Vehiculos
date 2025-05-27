@@ -18,6 +18,14 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 
+
+/**
+ * SIN HACER
+ *
+ * @author Ramón Iglesias Granados
+ * @since 2025-05-14
+ * @version 1.0
+ */
 public class ActionVehicleController implements Initializable {
 
     private static Vehicle vSelected;

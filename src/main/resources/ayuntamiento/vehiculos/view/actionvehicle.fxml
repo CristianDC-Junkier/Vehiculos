@@ -269,7 +269,7 @@
             </Button>
          </children>
          <stylesheets>
-            <URL value="@../styles/addvehicle.css" />
+            <URL value="@../styles/actionvehicle.css" />
             <URL value="@../styles/global.css" />
          </stylesheets>
          <StackPane.margin>

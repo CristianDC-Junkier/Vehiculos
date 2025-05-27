@@ -1,4 +1,3 @@
-
 package ayuntamiento.vehiculos.dao;
 
 import ayuntamiento.vehiculos.model.Vehicle;

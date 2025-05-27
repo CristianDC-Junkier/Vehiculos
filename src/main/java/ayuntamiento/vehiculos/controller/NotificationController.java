@@ -18,9 +18,11 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
- * FXML Controller class
- *
- * @author Ramón Iglesias
+ * SIN HACER
+ * 
+ * @author Ramón Iglesias Granados
+ * @since 
+ * @version 
  */
 public class NotificationController extends BaseController implements Initializable {
 

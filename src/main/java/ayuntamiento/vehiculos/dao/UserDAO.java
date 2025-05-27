@@ -8,7 +8,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 /**
  * Clase que se encarga de hacer la conexión con la base de datos para el manejo
@@ -90,11 +89,9 @@ public class UserDAO implements IDao<User> {
 
             return affectedRows > 0;
 
-        } catch (SQLException e) {
-            System.err.println("Las excepciones deben ser manejadas tambien a nivel superior");
+        } catch (SQLException sqlE) {
+            throw new Exception("No se pudo eliminar el usuario " + entity.getUsername());
         }
-
-        return false;
     }
 
     @Override
@@ -112,8 +109,8 @@ public class UserDAO implements IDao<User> {
                 u.setId(rs.getInt("id"));
                 lista.add(u);
             }
-        } catch (SQLException s) {
-            System.out.println("Las excepciones deben ser manejadas tambien a nivel superior");
+        } catch (SQLException sqlE) {
+            throw new Exception("No se pudo recoger la lista de usuarios");
         }
 
         return lista;

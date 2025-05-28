@@ -4,6 +4,7 @@ import static ayuntamiento.vehiculos.common.LoggerUtil.log;
 import ayuntamiento.vehiculos.common.ManagerUtil;
 import static ayuntamiento.vehiculos.common.ManagerUtil.getPage;
 import ayuntamiento.vehiculos.controller.InfoController.DialogResult;
+import ayuntamiento.vehiculos.exception.ControledException;
 import ayuntamiento.vehiculos.service.UserService;
 
 import java.io.IOException;
@@ -29,20 +30,25 @@ public abstract class BaseController {
     protected Node father;
     @FXML
     private Label users;
+    protected final String errorStyle
+            = "-fx-background-color: "
+            + "linear-gradient"
+            + "(from 0% 0% to 100% 100%, #e52d27, #b31217);";
 
     /**
-     * Muestra un dialogo de error modal
+     * Muestra el error ocurrido para el usuario y para el log
      *
-     * @param error El mensaje de error a mostrar
+     * @param cE La excepción que ocurrió
      */
-    public void error(String error) {
+    public void error(ControledException cE) {
         Stage parentStage = (Stage) father.getScene().getWindow();
-        ErrorController.showErrorDialog(parentStage, error);
+        ErrorController.showErrorDialog(parentStage, cE.getMessage());
+        log("Error - " + cE.getWhere() + ": \n" + cE.getMessage());
     }
 
     /**
-     * Muestra un dialogo de error, para el usuario, no controlado para el log,
-     * su explicación.
+     * Muestra un dialogo de error de una excepcion no controlada para el
+     * usuario un error génerico, para el log, su explicación.
      *
      * @param ex La excepción que ocurrió
      */
@@ -52,7 +58,7 @@ public abstract class BaseController {
                 "Ocurrio un error inesperado, "
                 + "intentelo de nuevo más tarde, "
                 + "o pongase en contacto con los ténicos");
-        log("Error en " + getPage() + ": \n" + ex.getMessage());
+        log("Error No Controlado - " + getPage() + ": \n" + ex.getMessage());
     }
 
     /**
@@ -65,6 +71,9 @@ public abstract class BaseController {
      */
     public DialogResult info(String info, boolean needConfirmation) {
         Stage parentStage = (Stage) father.getScene().getWindow();
+        if (needConfirmation == false) {
+            log("Info - " + info);
+        }
         return InfoController.showInfoDialog(parentStage, info, needConfirmation);
     }
 

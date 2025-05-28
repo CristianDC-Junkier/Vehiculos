@@ -1,6 +1,6 @@
 package ayuntamiento.vehiculos.controller;
 
-import ayuntamiento.vehiculos.common.LoggerUtil;
+import static ayuntamiento.vehiculos.common.LoggerUtil.log;
 import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -71,7 +71,7 @@ public class ErrorController {
             errorController.getDialogStage().showAndWait(); 
 
         } catch (IOException e) {
-            LoggerUtil.log("Error al cargar el diálogo de error con padre: " + parentStage);
+           log("Error al cargar el diálogo de error con padre: " + parentStage);
         }
     }
 

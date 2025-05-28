@@ -2,6 +2,7 @@ package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.common.PropertiesUtil;
 import static ayuntamiento.vehiculos.controller.BaseController.refreshTable;
+import ayuntamiento.vehiculos.exception.ControledException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import java.time.LocalDate;
@@ -35,7 +36,7 @@ import javafx.util.converter.LocalDateStringConverter;
  *
  * @author Ramón Iglesias Granados
  * @since 2025-05-09
- * @version 1.6
+ * @version 1.7
  */
 public class VehicleController extends BaseController implements Initializable {
 
@@ -111,11 +112,16 @@ public class VehicleController extends BaseController implements Initializable {
     @FXML
     private void delete() {
         if (vehicleTable.getSelectionModel().getSelectedItem() == null) {
-            error("Debe seleccionar un vehiculo de la tabla");
+            error(new ControledException("Debe seleccionar un vehículo de la tabla",
+                    "VehicleController - delete"));
         } else {
             try {
-                vehicleS.delete(vehicleTable.getSelectionModel().getSelectedItem());
-                refreshTable(vehicleTable, vehicleS.findAll());
+                if (vehicleS.delete(vehicleTable.getSelectionModel().getSelectedItem())) {
+                    info("El vVehículo fue eliminado con éxito", false);
+                    refreshTable(vehicleTable, vehicleS.findAll());
+                }else{
+                    throw new Exception("El vehículo no pudo ser borrado");
+                }
             } catch (Exception ex) {
                 error(ex);
             }
@@ -205,14 +211,15 @@ public class VehicleController extends BaseController implements Initializable {
 
         vehicleTable.setItems(FXCollections.observableList(vehicleS.findAll()));
 
-        vehicleTable.setPlaceholder(new Label("No existen vehiculos"));
+        vehicleTable.setPlaceholder(new Label("No existen vehículos"));
         amount.setText("Vehículos en Total: " + vehicleS.findAll().size());
 
     }
 
     public void showActionDialog(int mode) {
         if (mode == 1 && vehicleTable.getSelectionModel().getSelectedItem() == null) {
-            error("Debe seleccionar un vehiculo de la tabla");
+            error(new ControledException("Debe seleccionar un vehículo de la tabla",
+                    "VehicleController - showActionDialog"));
         } else {
             try {
                 ActionVehicleController.showActionVehicle((Stage) father.getScene().getWindow(),
@@ -235,12 +242,18 @@ public class VehicleController extends BaseController implements Initializable {
     }
 
     public void anadir(Vehicle vehicle) throws Exception {
-        vehicleS.save(vehicle);
+        if (vehicleS.save(vehicle) == null) {
+            throw new ControledException("La matricula introducida ya existe: " + vehicle.getNumplate(),
+                    "VehicleController - anadir");
+        }
         refreshTable(vehicleTable, vehicleS.findAll());
     }
 
     public void modificar(Vehicle vehicle) throws Exception {
-        vehicleS.modify(vehicle);
+        if (vehicleS.modify(vehicle) == null) {
+            throw new ControledException("La matricula introducida ya existe: " + vehicle.getNumplate(),
+                    "VehicleController - anadir");
+        }
         refreshTable(vehicleTable, vehicleS.findAll());
     }
 

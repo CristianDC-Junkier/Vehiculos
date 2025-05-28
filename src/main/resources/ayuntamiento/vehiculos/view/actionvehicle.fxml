@@ -256,7 +256,7 @@
                   <Insets />
                </VBox.margin>
             </Line>
-            <Button fx:id="actionButton" cache="true" mnemonicParsing="false" onAction="#extractVehicle" prefHeight="30.0" prefWidth="100.0" text="Añadir" textAlignment="CENTER">
+            <Button fx:id="actionButton" cache="true" mnemonicParsing="false" onAction="#extractVehicle" prefHeight="30.0" prefWidth="100.0" text="Añadir" textAlignment="CENTER" textFill="WHITE">
                <font>
                   <Font name="Trebuchet MS Bold" size="16.0" />
                </font>

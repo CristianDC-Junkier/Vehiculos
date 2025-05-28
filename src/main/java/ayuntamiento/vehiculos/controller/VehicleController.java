@@ -222,9 +222,8 @@ public class VehicleController extends BaseController implements Initializable {
                     "VehicleController - showActionDialog"));
         } else {
             try {
-                ActionVehicleController.showActionVehicle((Stage) father.getScene().getWindow(),
+                Vehicle vResult = ActionVehicleController.showActionVehicle((Stage) father.getScene().getWindow(),
                         vehicleTable.getSelectionModel().getSelectedItem(), mode);
-                Vehicle vResult = ActionVehicleController.getvResult();
                 if (vResult != null) {
                     if (mode == 0) {
                         anadir(vResult);

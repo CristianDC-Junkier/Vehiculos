@@ -60,10 +60,10 @@ public class Vehicle {
             String allocation, Integer kms_last_check, String last_check, String itv_rentString, String insuranceString) {
         this.numplate = numplate;
         this.vehicle = vehicle;
-        this.destination = destination;
+        this.destination = (destination == null ? "" : destination);
         this.type = VehicleType.values()[type];
         this.status = VehicleStatus.values()[status];
-        this.allocation = allocation;
+        this.allocation = (allocation == null ? "" : allocation);
         this.kms_last_check = kms_last_check;
         this.last_check = (last_check != null && !last_check.isBlank()) ? parseITV_Rent_LastCheck(last_check) : null;
         this.itv_rent = (itv_rentString != null && !itv_rentString.isBlank()) ? parseITV_Rent_LastCheck(itv_rentString) : null;
@@ -108,7 +108,7 @@ public class Vehicle {
     }
 
     public void setDestination(String destination) {
-        this.destination = destination;
+        this.destination = (destination == null ? "" : destination);
     }
 
     public VehicleStatus getStatus() {
@@ -124,7 +124,7 @@ public class Vehicle {
     }
 
     public void setAllocation(String allocation) {
-        this.allocation = allocation;
+        this.allocation = (allocation == null ? "" : allocation);
     }
 
     public Integer getKms_last_check() {

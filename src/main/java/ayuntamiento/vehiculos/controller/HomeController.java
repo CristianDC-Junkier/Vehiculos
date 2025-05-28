@@ -25,7 +25,8 @@ import javafx.scene.shape.Circle;
 import javafx.util.Duration;
 
 /**
- * SIN HACER
+ * Controlador de la vista principal, se encarga de cargar por primera vez la
+ * lista de vehículos de la base de datos y de generar las notificaciones
  *
  * @author Cristian
  * @since 2025-05-09
@@ -72,6 +73,10 @@ public class HomeController extends BaseController implements Initializable {
         ManagerUtil.moveTo("pdf");
     }
 
+    /**
+     * Genera las notificaciones y coloca el número de notifiaciones en el botón
+     * de notificaciones.
+     */
     private void setNotifications() {
         NotificationService notificationS = new NotificationService();
         notificationS.rechargeNotifications();
@@ -84,26 +89,33 @@ public class HomeController extends BaseController implements Initializable {
         }
     }
 
+    /**
+     * Recarga por primera vez los vehiculos
+     */
     private void setVehicles() {
         try {
             VehicleService vS = new VehicleService();
             if (vS.findAll() == null) {
                 vS.rechargeList();
             }
-        } catch (SQLException ex) {
-            log("Error en el controlador del home -"
-                    + " No fue posible recargar los vehículos: "
-                    + ex.getMessage());
+        } catch (SQLException sqlE) {
+            error(new Exception(sqlE.getMessage(),
+                    sqlE.getCause()));
+
         }
     }
 
+    /**
+     * Metodo que coloca una animación "Glow" circular en el número de
+     * notificaciones, para captar la atención.
+     */
     private void setupGlowAnimation() {
         glowTimeline = new Timeline(new KeyFrame(Duration.millis(100), event -> {
-            double time = System.currentTimeMillis() % 6000; // ciclo de 6 segundos
-            double progress = Math.abs(Math.sin(time / 6000.0 * Math.PI));
+            double time = System.currentTimeMillis() % 4000; 
+            double progress = Math.abs(Math.sin(time / 4000.0 * Math.PI));
 
-            // Radio animado más amplio para que se note
-            double animatedRadius = 0.4 + 0.1 * progress; // 0.4 a 0.55
+            /*Radio animado más amplio para que se note*/
+            double animatedRadius = 0.4 + 0.1 * progress; 
 
             RadialGradient gradient = new RadialGradient(
                     90,
@@ -121,7 +133,7 @@ public class HomeController extends BaseController implements Initializable {
 
             notificationsCircle.setFill(gradient);
 
-            // Animación de escala del círculo, entre 0.9 y 1.1
+            /* Animación de escala del círculo, entre 0.9 y 1.1*/
             double scale = 0.9 + 0.1 * progress;
             notificationsCircle.setScaleX(scale);
             notificationsCircle.setScaleY(scale);

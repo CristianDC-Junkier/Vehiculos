@@ -10,15 +10,15 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
 
-
 import java.io.IOException;
 import java.sql.SQLException;
+import javafx.application.Platform;
+import javafx.geometry.Rectangle2D;
+import javafx.stage.Screen;
 
 /**
- * Main de la Applicación,
- * tiene los metodos para iniciar
- * cambiar el tamaño de pantalla y
- * cambiar de pantalla
+ * Main de la Applicación, tiene los metodos para iniciar cambiar el tamaño de
+ * pantalla y cambiar de pantalla
  *
  * @author Cristian Delgado Cruz
  * @since 2025-05-05
@@ -27,22 +27,19 @@ import java.sql.SQLException;
 public class App extends Application {
 
     private static Scene scene;
-    
-    
+
     /**
-    * Metodo override de Application,
-    * se encarga de iniciar la aplicación
-    * para ello cre el log, y la base de datos
-    * si no existiera, además de inicializarla
-    * comienza con el login y en caso de un
-    * error lo indica en el Log
-    * 
-    * @since 2025-05-05
-    * @param stage el stage es estatico de toda la app, este 
-    * parametro es para poder hacer override
-    */
+     * Metodo override de Application, se encarga de iniciar la aplicación para
+     * ello cre el log, y la base de datos si no existiera, además de
+     * inicializarla comienza con el login y en caso de un error lo indica en el
+     * Log
+     *
+     * @since 2025-05-05
+     * @param stage el stage es estatico de toda la app, este parametro es para
+     * poder hacer override
+     */
     @Override
-    public void start(Stage stage){
+    public void start(Stage stage) {
 
         try {
             /*Log*/
@@ -64,16 +61,16 @@ public class App extends Application {
         } catch (IOException ioE) {
             LoggerUtil.log("Error al iniciar la aplicación - "
                     + "Error en la busqueda de los FXML, o la creación "
-                    + "de los archivos la BD: \n" + ioE.getMessage() + "\n" 
+                    + "de los archivos la BD: \n" + ioE.getMessage() + "\n"
                     + ioE.getCause());
         } catch (SQLException sqE) {
             LoggerUtil.log("Error al iniciar la aplicación - "
-                    + "Error en la inicialización de la BD: \n" + sqE.getMessage() 
+                    + "Error en la inicialización de la BD: \n" + sqE.getMessage()
                     + "\n" + sqE.getCause());
-        } catch (Exception ex){
+        } catch (Exception ex) {
             LoggerUtil.log("Error al iniciar la aplicación - "
-                    + "Error no documentado: \n" + ex.getMessage() + "\n" +
-                    ex.getCause());
+                    + "Error no documentado: \n" + ex.getMessage() + "\n"
+                    + ex.getCause());
         }
     }
 
@@ -93,7 +90,8 @@ public class App extends Application {
     }
 
     /**
-     * Introduce las nuevas dimensiones de la escena
+     * Introduce las nuevas dimensiones de la escena y la mueve al centro
+     * si hay un cambio
      *
      * @param width el ancho de la ventana
      * @param height la altura de la ventana
@@ -101,9 +99,24 @@ public class App extends Application {
      */
     public static void setDim(int width, int height) throws IOException {
         Stage stage = (Stage) scene.getWindow();
+
         if (!stage.isFullScreen() && !stage.isMaximized()) {
-            stage.setWidth(width + 16);
-            stage.setHeight(height + 40);
+            double newWidth = width + 16;
+            double newHeight = height + 40;
+
+            boolean sizeChanged = stage.getWidth() != newWidth || stage.getHeight() != newHeight;
+
+            if (sizeChanged) {
+                stage.setWidth(newWidth);
+                stage.setHeight(newHeight);
+
+                // Esperar a que se apliquen los cambios antes de centrar
+                Platform.runLater(() -> {
+                    Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+                    stage.setX((screenBounds.getWidth() - stage.getWidth()) / 2);
+                    stage.setY((screenBounds.getHeight() - stage.getHeight()) / 2);
+                });
+            }
         }
     }
 

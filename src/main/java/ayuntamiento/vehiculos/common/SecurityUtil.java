@@ -34,14 +34,14 @@ public class SecurityUtil {
     }
 
     /**
-    * Cromprueba si una contraseña es maliciosa o esta vacía
+    * Cromprueba si una cadena es maliciosa o esta vacía
     * 
-    * @param pass contraseña introducida
+    * @param s cadena introducida
     * @return la verificación de que no es segura o si
     */
-    public static boolean checkBadOrEmptyString(String pass) {
+    public static boolean checkBadOrEmptyString(String s) {
         boolean check = false;
-        if (checkBadString(pass) || pass.isBlank()) {
+        if (checkBadString(s) || s.isBlank()) {
            check = true;
         }
 
@@ -51,15 +51,15 @@ public class SecurityUtil {
     /**
     * Cromprueba si una contraseña es maliciosa
     * 
-    * @param pass contraseña introducida
+    * @param s cadena introducida
     * @return la verificación de que no es segura o si
     */
-    public static boolean checkBadString(String pass) {
+    public static boolean checkBadString(String s) {
         boolean check = false;
-        if (pass == null ) {
+        if (s == null ) {
            check = true;
         }else{
-             String lowered = pass.toLowerCase();
+             String lowered = s.toLowerCase();
 
             /* Lista de caracteres sospechosos */
             String[] dangerousPatterns = {

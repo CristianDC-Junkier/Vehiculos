@@ -5,6 +5,8 @@ import ayuntamiento.vehiculos.common.ManagerUtil;
 import ayuntamiento.vehiculos.service.NotificationService;
 import ayuntamiento.vehiculos.service.UserService;
 import ayuntamiento.vehiculos.service.VehicleService;
+import java.awt.Desktop;
+import java.io.File;
 
 import java.io.IOException;
 import java.net.URL;
@@ -71,6 +73,21 @@ public class HomeController extends BaseController implements Initializable {
     @FXML
     private void pdfspanel() throws IOException {
         ManagerUtil.moveTo("pdf");
+    }
+    
+    @FXML
+    private void openManual(){
+        File pdfFile = new File("src\\main\\resources\\ayuntamiento\\vehiculos\\manuals\\Manual_de_Usuario.pdf");
+        if (pdfFile.exists()) {
+            if (Desktop.isDesktopSupported()) {
+                try {
+                    Desktop.getDesktop().open(pdfFile);
+                } catch (Exception ex) {
+                    // HAY QUE MANDARLO HACIA ARRIBA
+                    System.out.println("FALLO 4 " + ex.getCause() + " " + ex.getMessage());
+                }
+            }
+        }
     }
 
     /**

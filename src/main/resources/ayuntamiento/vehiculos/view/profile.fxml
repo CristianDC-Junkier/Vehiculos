@@ -151,7 +151,7 @@
                                               <Insets />
                                           </HBox.margin>
                                       </ImageView>
-                                      <TextField fx:id="nameProfile" prefWidth="275.0" promptText="Nombre">
+                                      <TextField fx:id="nameProfileTF" onKeyTyped="#nameProfileChange" prefWidth="275.0" promptText="Nombre">
                                           <HBox.margin>
                                               <Insets />
                                           </HBox.margin>
@@ -176,7 +176,7 @@
                                     <Insets />
                                  </HBox.margin>
                                           </ImageView>
-                              <PasswordField fx:id="passwordProfile" prefWidth="273.0" promptText="Contraseña" />
+                              <PasswordField fx:id="passwordProfileTF" onKeyTyped="#passwordProfileChange" prefWidth="273.0" promptText="Contraseña" />
                                   </children>
                            <VBox.margin>
                               <Insets right="18.0" />

@@ -109,6 +109,11 @@ public class VehicleController extends BaseController implements Initializable {
         showActionDialog(1);
     }
 
+    /**
+     * Metodo que elimina un vehículo, controla que el vehículo exista
+     * preguntando si de verdad quieres hacerlo, colocando el field en rojo si
+     * algo falla
+     */
     @FXML
     private void delete() {
         if (vehicleTable.getSelectionModel().getSelectedItem() == null) {
@@ -116,11 +121,13 @@ public class VehicleController extends BaseController implements Initializable {
                     "VehicleController - delete"));
         } else {
             try {
-                if (vehicleS.delete(vehicleTable.getSelectionModel().getSelectedItem())) {
-                    info("El vehículo fue eliminado con éxito", false);
-                    refreshTable(vehicleTable, vehicleS.findAll());
-                }else{
-                    throw new Exception("El vehículo no pudo ser borrado");
+                if (info("¿Está seguro de que quiere eliminar este vehículo?", true) == InfoController.DialogResult.ACCEPT) {
+                    if (vehicleS.delete(vehicleTable.getSelectionModel().getSelectedItem())) {
+                        info("El vehículo fue eliminado con éxito", false);
+                        refreshTable(vehicleTable, vehicleS.findAll());
+                    } else {
+                        throw new Exception("El vehículo no pudo ser borrado");
+                    }
                 }
             } catch (Exception ex) {
                 error(ex);
@@ -128,6 +135,10 @@ public class VehicleController extends BaseController implements Initializable {
         }
     }
 
+    /**
+     * Este metodo sirve para colocar y descolocar las columnas de destination
+     * y allocation
+     */
     @FXML
     private void destinationTBChange() {
         destinationColumn.setVisible(!destinationColumn.isVisible());
@@ -142,6 +153,10 @@ public class VehicleController extends BaseController implements Initializable {
         }
     }
 
+    /**
+     * Este metodo sirve para colocar y descolocar las columnas de 
+     * last_checkColumn y km_lastCheckTF
+     */
     @FXML
     private void lastCheckTBChange() {
         last_checkColumn.setVisible(!last_checkColumn.isVisible());
@@ -216,6 +231,13 @@ public class VehicleController extends BaseController implements Initializable {
 
     }
 
+    /**
+     * Este metodo sirve para llamar a ActionVehicleController, donde mode es si
+     * se pulso el botón de añadir(0) o modificar(1), en caso de que fuera 
+     * modificar se debe haber seleccionado un vehiculo
+     * 
+     * @param mode comprueba si fue llamado desde añadir(0) o modificar(1)
+     */
     public void showActionDialog(int mode) {
         if (mode == 1 && vehicleTable.getSelectionModel().getSelectedItem() == null) {
             error(new ControledException("Debe seleccionar un vehículo de la tabla",

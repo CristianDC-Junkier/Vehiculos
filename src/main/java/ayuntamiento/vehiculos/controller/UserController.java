@@ -69,7 +69,7 @@ public class UserController extends BaseController implements Initializable {
     }
 
     /**
-     * Metodo FXML que añade un usuario Controla que no se envie un nombre o
+     * Metodo que añade un usuario Controla que no se envie un nombre o
      * clave de un tamaño superior a 16 carácteres, ni tampoco vacio, colocando
      * el field en rojo si algo falla
      */
@@ -118,7 +118,7 @@ public class UserController extends BaseController implements Initializable {
     }
 
     /**
-     * Metodo FXML que modifica un usuario Controla que no se envie un nombre o
+     * Metodo que modifica un usuario Controla que no se envie un nombre o
      * clave de un tamaño superior a 16 carácteres, ni tampoco vacio, colocando
      * el field en rojo si algo falla
      */
@@ -177,7 +177,7 @@ public class UserController extends BaseController implements Initializable {
     }
 
     /**
-     * Metodo FXML que elimina un usuario Controla que el usuario exista
+     * Metodo que elimina un usuario, controla que el usuario exista
      * preguntando si de verdad quieres hacerlo, colocando el field en rojo si
      * algo falla
      */
@@ -188,7 +188,7 @@ public class UserController extends BaseController implements Initializable {
                 delUserNameTF.setStyle(errorStyle);
                 throw new ControledException("Debe seleccionar un usuario de la tabla",
                         "UserController - delete");
-            } else if (info("¿Está seguro que quiere eliminar este usuario?", true) == InfoController.DialogResult.ACCEPT) {
+            } else if (info("¿Está seguro de que quiere eliminar este usuario?", true) == InfoController.DialogResult.ACCEPT) {
                 if (userS.delete(userTable.getSelectionModel().getSelectedItem())) {
                     info("El Usuario fue eliminado con éxito", false);
                     refreshTable(userTable, userS.findAll());
@@ -205,7 +205,7 @@ public class UserController extends BaseController implements Initializable {
     }
 
     /**
-     * Metodo FXML que controla la seleccion de una fila en la tabla, para no
+     * Metodo que controla la seleccion de una fila en la tabla, para no
      * permitir modificar el usuario administrador
      */
     @FXML

@@ -9,8 +9,12 @@ import ayuntamiento.vehiculos.model.Vehicle;
 import java.time.temporal.ChronoUnit;
 
 /**
- *
- * @author Ramón Iglesias
+ * Servicio de las notificaciones que se encarga
+ * de mostrar al usuario las notificaciones en la tabla de la vista
+ * 
+ * @author Ramón Iglesias Granados
+ * @since 2025-05-12
+ * @version 1.2
  */
 public class NotificationService {
 

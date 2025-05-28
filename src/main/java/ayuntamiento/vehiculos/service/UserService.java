@@ -43,6 +43,14 @@ public class UserService {
         UserService.userLog = usuarioLog;
     }
 
+    /**
+     * Metodo que guarda un usuario en la base de datos, 
+     * se controla con SecurityUtil la contraseña, creando un hash y guardandola
+     * 
+     * @param entity el usuario que pasa a ser guardado
+     * @return el usuario creado con el id
+     * @throws SQLException si hubo algun fallo en guardando el usuario
+     */
     public User save(User entity) throws SQLException {
         User result;
         boolean userExists = usersList.stream()
@@ -55,7 +63,15 @@ public class UserService {
         usersList.add(result);
         return result;
     }
-
+    
+    /**
+     * Metodo que modifica y guarda en la base de datos el usuario 
+     * se controla con SecurityUtil la contraseña, creando un hash y guardandola
+     * 
+     * @param entity el usuario que pasa a ser modificado
+     * @return el usuario modificado
+     * @throws SQLException si hubo algun fallo en la modificación
+     */
     public User modify(User entity) throws SQLException {
         User result;
         boolean userExists = usersList.stream()
@@ -77,6 +93,14 @@ public class UserService {
         return result;
     }
 
+    /**
+     * Metodo que modifica y guarda en la base de datos el usuario desde su perfil
+     * se controla con SecurityUtil la contraseña, creando un hash y guardandola
+     * 
+     * @param entity el usuario logeado con los datos modificados
+     * @return el usuario modificado
+     * @throws SQLException si hubo algun fallo en la modificación
+     */
     public User modifyProfile(User entity) throws SQLException {
         User result;
         boolean userExists;
@@ -102,7 +126,7 @@ public class UserService {
     }
 
     /**
-     * Funcion para recojer el usuario 
+     * Funcion para recojer el usuario  al logearse
      * 
      * @param user el nombre de usuario
      * @param password la contraseña plana

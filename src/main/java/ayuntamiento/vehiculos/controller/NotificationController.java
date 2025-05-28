@@ -18,11 +18,12 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
- * SIN HACER
+ * Controlador de las notificaciones que se encarga
+ * de mostrar al usuario las notificaciones en la tabla de la vista
  * 
  * @author Ramón Iglesias Granados
- * @since 
- * @version 
+ * @since 2025-05-12
+ * @version 1.2
  */
 public class NotificationController extends BaseController implements Initializable {
 
@@ -60,7 +61,7 @@ public class NotificationController extends BaseController implements Initializa
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();
 
-        // Configurar columnas
+        /* Configuración de las columnas */
         numplateColumn.setCellValueFactory(new PropertyValueFactory<>("numberplate"));
         vehicleColumn.setCellValueFactory(new PropertyValueFactory<>("vehicle"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
@@ -72,7 +73,7 @@ public class NotificationController extends BaseController implements Initializa
         notificationTable.setPlaceholder(new Label("No existen notificaciones"));
         amount.setText("Total de Notificaciones: " + notificationS.getNumberOfNotifications());
 
-        // Filtro de tipo
+        /* Filtro de tipo */
         typeTF.getItems().add("Todos");
         for (Vehicle.VehicleType t : Vehicle.VehicleType.values()) {
             typeTF.getItems().add(t.toString());
@@ -81,7 +82,7 @@ public class NotificationController extends BaseController implements Initializa
         
         typeTF.valueProperty().addListener((obs, oldType, newType) -> applyAllFilters());
 
-        // Filtro de tipo
+        /* Filtro de estado */
         statusTF.getItems().add("Todos");
         for (Vehicle.VehicleStatus t : Vehicle.VehicleStatus.values()) {
             statusTF.getItems().add(t.toString());
@@ -93,7 +94,6 @@ public class NotificationController extends BaseController implements Initializa
 
     @FXML
     private void applyAllFilters() {
-        // TextFields y ChoiceBoxes (o ComboBoxes) para filtros
         String plateText = numplateTF.getText() != null ? numplateTF.getText().toLowerCase().trim() : "";
         String selectedType = typeTF.getValue() != null ? typeTF.getValue().toString() : "Todos";
         String selectedStatus = statusTF.getValue() != null ? statusTF.getValue().toString() : "Todos";

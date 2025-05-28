@@ -115,12 +115,10 @@ public class UserService {
                 .findFirst()
                 .orElse(null);
         if (credential == null) {
-            LoggerUtil.log("Error en el login, el usuario no fue encontrado");
             throw new LoginException("El nombre de usuario no ha sido encontrado", 1000);
         } else {
             if (!SecurityUtil.verifyPassword(password, credential.getPassword())) {
-                LoggerUtil.log("Error en el login, la contraseña no es valida");
-                throw new LoginException("La Contraseña no es valida", 2000);
+                throw new LoginException("La contraseña no es correcta", 2000);
             } else {
                 userLog = credential;
                 if (userLog.getType().ordinal() == 0) {

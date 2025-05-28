@@ -1,6 +1,7 @@
 package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.common.LoggerUtil;
+import static ayuntamiento.vehiculos.common.LoggerUtil.log;
 import ayuntamiento.vehiculos.common.ManagerUtil;
 import ayuntamiento.vehiculos.common.PreferencesUtil;
 import ayuntamiento.vehiculos.common.SecurityUtil;
@@ -18,8 +19,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.CheckBox;
 
 /**
- * Clase que controla la creación el log de los usuarios y actua como vista
- * principal
+ * Clase que controla la creación el login de los usuarios y actua como vista
+ * inicial
  *
  * @author Cristian Delgado Cruz
  * @since 2025-05-14
@@ -38,23 +39,27 @@ public class LoginController extends BaseController implements Initializable {
     @FXML
     private CheckBox rememberCheck;
 
+     /**
+     * Intenta crear al usuario, en caso de error se coloca un mensaje
+     * en la parte inferior del login
+     */
     @FXML
     public void login() {
         try {
             usuarioS.rechargeList();
             if (SecurityUtil.checkBadOrEmptyString(userField.getText())) {
-                LoggerUtil.log("Error en el login, el usuario no fue encontrado");
+                log("Error en el login, el usuario no es válido");
                 wrongUser(1000, "El nombre no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
             } else if (SecurityUtil.checkBadOrEmptyString(passField.getText())) {
-                LoggerUtil.log("Error en el login, la contraseña no es valida");
+                log("Error en el login, la contraseña no es válida");
                 wrongUser(2000, "La contaseña no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
             } else {
                 User userlog = usuarioS.findByCredentials(userField.getText(), passField.getText());
                 rememberUser(userlog);
                 ManagerUtil.moveTo("home");
             }
-        } catch (LoginException ex) {
-            wrongUser(ex.getErrorCode(), ex.getMessage());
+        } catch (LoginException lE) {
+            wrongUser(lE.getErrorCode(), lE.getMessage());
         } catch (Exception ex){
             error(ex);
         }
@@ -81,12 +86,14 @@ public class LoginController extends BaseController implements Initializable {
             userField.setText(username);
         }
     }
-
+    
     public void wrongUser(int error, String msg) {
         if (error == 1000) {
-            userField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+            log("Error en el login, " + msg);
+            userField.setStyle(errorStyle);
         } else if (error == 2000) {
-            passField.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+            log("Error en el login, " + msg);
+            passField.setStyle(errorStyle);
         }
         userField.setText("");
         passField.setText("");
@@ -102,5 +109,4 @@ public class LoginController extends BaseController implements Initializable {
 
         PreferencesUtil.setPreferences(pref);
     }
-
 }

@@ -110,7 +110,7 @@ public class App extends Application {
                 stage.setWidth(newWidth);
                 stage.setHeight(newHeight);
 
-                // Esperar a que se apliquen los cambios antes de centrar
+                /* Esperar a que se apliquen los cambios antes de centrar */
                 Platform.runLater(() -> {
                     Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
                     stage.setX((screenBounds.getWidth() - stage.getWidth()) / 2);

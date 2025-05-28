@@ -117,7 +117,7 @@ public class VehicleController extends BaseController implements Initializable {
         } else {
             try {
                 if (vehicleS.delete(vehicleTable.getSelectionModel().getSelectedItem())) {
-                    info("El vVehículo fue eliminado con éxito", false);
+                    info("El vehículo fue eliminado con éxito", false);
                     refreshTable(vehicleTable, vehicleS.findAll());
                 }else{
                     throw new Exception("El vehículo no pudo ser borrado");

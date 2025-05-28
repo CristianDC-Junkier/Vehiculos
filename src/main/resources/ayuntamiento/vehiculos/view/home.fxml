@@ -54,7 +54,24 @@
                <font>
                   <Font name="Trebuchet MS Bold Italic" size="30.0" />
                </font></Label>
-            <Label prefWidth="550.0" textAlignment="CENTER" wrapText="true">
+            <HBox alignment="CENTER">
+               <children>
+                  <Label alignment="CENTER" text="Ante cualquier duda consulte el " textAlignment="CENTER" wrapText="true">
+                     <font>
+                        <Font name="Trebuchet MS" size="16.0" />
+                     </font>
+                  </Label>
+                  <Label text="Manual del Usuario">
+                     <font>
+                        <Font name="Trebuchet MS Bold" size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </HBox>
+            <Label alignment="CENTER" text="En caso de dudas no cubiertas por el manual o en caso de error, pongase en contacto con el departamento de informática del ayuntamiento." textAlignment="CENTER" wrapText="true">
                <font>
                   <Font name="Trebuchet MS" size="16.0" />
                </font>
@@ -284,11 +301,6 @@
                   <Font name="Trebuchet MS Bold" size="14.0" />
                </font>
             </Button>
-            <Label alignment="CENTER" layoutX="235.0" layoutY="173.0" prefHeight="83.0" prefWidth="520.0" text="Ante cualquier duda consulte el Manual del Usuario. En caso de dudas no cubiertas por el manual o en caso de error, pongase en contacto con el departamento de informática del ayuntamiento." textAlignment="CENTER" wrapText="true">
-               <font>
-                  <Font name="Trebuchet MS" size="16.0" />
-               </font>
-            </Label>
             </children>
          <BorderPane.margin>
             <Insets />

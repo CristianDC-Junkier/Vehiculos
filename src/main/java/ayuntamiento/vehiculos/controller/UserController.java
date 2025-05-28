@@ -3,6 +3,7 @@ package ayuntamiento.vehiculos.controller;
 import ayuntamiento.vehiculos.common.LoggerUtil;
 import ayuntamiento.vehiculos.common.ManagerUtil;
 import ayuntamiento.vehiculos.common.SecurityUtil;
+import ayuntamiento.vehiculos.exception.ControledException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -25,7 +26,7 @@ import ayuntamiento.vehiculos.model.User;
  *
  * @author Ramón Iglesias Granados
  * @since 2025-05-09
- * @version 1.5
+ * @version 1.6
  */
 public class UserController extends BaseController implements Initializable {
 
@@ -74,41 +75,45 @@ public class UserController extends BaseController implements Initializable {
      */
     @FXML
     private void add() {
-        if (SecurityUtil.checkBadOrEmptyString(addUserNameTF.getText())) {
-            LoggerUtil.log("Error al añadir un usuario, el nombre esta en blanco o utiliza un patrón sospechoso: " + addUserNameTF.getText());
-            error("El nombre no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
-            addUserNameTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-        } else if (SecurityUtil.checkBadOrEmptyString(addUserPassTF.getText())) {
-            LoggerUtil.log("Error al añadir un usuario, la contraseña esta en blanco o utiliza un patrón sospechoso: " + addUserPassTF.getText());
-            error("La contaseña no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
-            addUserPassTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-        } else if (addUserNameTF.getText().length() > numMaxChars) {
-            LoggerUtil.log("Error al añadir un usuario, el nombre supera los 16 carácteres");
-            error("El nombre no debe contener más de 16 carácteres");
-            addUserPassTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-        } else if (addUserPassTF.getText().length() > numMaxChars) {
-            LoggerUtil.log("Error al añadir un usuario, la contraseña supera los 16 carácteres");
-            error("La contraseña no debe contener más de 16 carácteres");
-            addUserPassTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-        } else {
-            User u = new User(0, addUserNameTF.getText(), addUserPassTF.getText());
-            if (addUserAdminCheck.isSelected()) {
-                u.setTipo(1);
-            }
-            try {
+        try {
+            if (SecurityUtil.checkBadOrEmptyString(addUserNameTF.getText())) {
+                addUserNameTF.setStyle(errorStyle);
+                throw new ControledException("El nombre no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>",
+                        "UserController - add");
+
+            } else if (SecurityUtil.checkBadOrEmptyString(addUserPassTF.getText())) {
+                addUserPassTF.setStyle(errorStyle);
+                throw new ControledException("La contaseña no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>",
+                        "UserController - add");
+            } else if (addUserNameTF.getText().length() > numMaxChars) {
+                addUserPassTF.setStyle(errorStyle);
+                throw new ControledException("El nombre no debe contener más de 16 carácteres",
+                        "UserController - add");
+            } else if (addUserPassTF.getText().length() > numMaxChars) {
+                addUserPassTF.setStyle(errorStyle);
+                throw new ControledException("La contraseña no debe contener más de 16 carácteres",
+                        "UserController - add");
+            } else {
+                User u = new User(0, addUserNameTF.getText(), addUserPassTF.getText());
+                if (addUserAdminCheck.isSelected()) {
+                    u.setTipo(1);
+                }
+
                 if (userS.save(u) == null) {
-                    LoggerUtil.log("Error al añadir un usuario, ya existe ese nombre: " + u.getUsername());
-                    error("El nombre de usuario ya existe");
-                    addUserPassTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
+                    addUserPassTF.setStyle(errorStyle);
+                    throw new ControledException("El nombre de usuario ya existe: " + u.getUsername(),
+                            "UserController - add");
                 } else {
                     LoggerUtil.log("Usuario: " + u.getUsername() + " añadido correctamente");
                     refreshTable(userTable, userS.findAll());
                     reset();
                 }
-            } catch (Exception ex) {
-                error(ex);
-                reset();
             }
+        } catch (ControledException cE) {
+            error(cE);
+        } catch (Exception ex) {
+            error(ex);
+            reset();
         }
     }
 
@@ -119,76 +124,82 @@ public class UserController extends BaseController implements Initializable {
      */
     @FXML
     private void modify() {
-        if (userTable.getSelectionModel().getSelectedItem() == null) {
-            error("Debe seleccionar un usuario de la tabla");
-        } else if (SecurityUtil.checkBadOrEmptyString(modUserNameTF.getText())) {
-            LoggerUtil.log("Error al modificar un usuario, el nombre esta en blanco o utiliza un patrón sospechoso: " + modUserNameTF.getText());
-            error("El nombre no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
-            modUserNameTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-        } else if (SecurityUtil.checkBadOrEmptyString(modUserPassTF.getText())) {
-            LoggerUtil.log("Error al modificar un usuario, la contraseña esta en blanco o utiliza un patrón sospechoso: " + modUserNameTF.getText());
-            error("La contraseña no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
-            modUserPassTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-        } else if (modUserNameTF.getText().length() > numMaxChars) {
-            LoggerUtil.log("Error al modificar un usuario, el nombre supera los 16 carácteres");
-            error("El nombre no debe contener más de 16 carácteres");
-            modUserNameTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-        } else if (modUserPassTF.getText().length() > numMaxChars) {
-            LoggerUtil.log("Error al modificar un usuario, la contraseña supera los 16 carácteres");
-            error("La contraseña no debe contener más de 16 carácteres");
-            modUserPassTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-        } else {
-            User u = new User(0, modUserNameTF.getText(), modUserPassTF.getText());
-            u.setId(userTable.getSelectionModel().getSelectedItem().getId());
-            if (modUserAdminCheck.isSelected()) {
-                u.setTipo(1);
-            }
-            try {
+        try {
+            if (userTable.getSelectionModel().getSelectedItem() == null) {
+                throw new ControledException("Debe seleccionar un usuario de la tabla",
+                        "UserController - modify");
+            } else if (SecurityUtil.checkBadOrEmptyString(modUserNameTF.getText())) {
+                modUserNameTF.setStyle(errorStyle);
+                throw new ControledException("El nombre no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>",
+                        "UserController - modify");
+            } else if (SecurityUtil.checkBadOrEmptyString(modUserPassTF.getText())) {
+                modUserPassTF.setStyle(errorStyle);
+                throw new ControledException("La contraseña no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>",
+                        "UserController - modify");
+
+            } else if (modUserNameTF.getText().length() > numMaxChars) {
+                modUserNameTF.setStyle(errorStyle);
+                throw new ControledException("El nombre no debe contener más de 16 carácteres ",
+                        "UserController - modify");
+
+            } else if (modUserPassTF.getText().length() > numMaxChars) {
+                modUserPassTF.setStyle(errorStyle);
+                throw new ControledException("La contraseña no debe contener más de 16 carácteres ",
+                        "UserController - modify");
+            } else {
+                User u = new User(0, modUserNameTF.getText(), modUserPassTF.getText());
+                u.setId(userTable.getSelectionModel().getSelectedItem().getId());
+                if (modUserAdminCheck.isSelected()) {
+                    u.setTipo(1);
+                }
+
                 User userMod = userS.modify(u);
                 if (userMod == null) {
-                    LoggerUtil.log("Error al añadir un usuario, ya existe ese nombre: " + u.getUsername());
-                    error("El nombre de usuario ya existe");
+                    modUserNameTF.setStyle(errorStyle);
+                    throw new ControledException("El nombre de usuario ya existe: " + u.getUsername(), "UserController - modify");
                 } else {
                     if (UserService.getUsuarioLog().getId() == userMod.getId()
                             && userMod.getType().ordinal() == 0) {
                         ManagerUtil.moveTo("profile");
                     } else {
                         info("Usuario, " + userMod.getUsername() + ", modificado con éxito", false);
-                        LoggerUtil.log("Usuario, " + userMod.getUsername() + ", modificado con éxito");
                         refreshTable(userTable, userS.findAll());
                         reset();
                     }
                 }
-            } catch (Exception ex) {
-                error(ex);
-                reset();
             }
+        } catch (ControledException cE) {
+            error(cE);
+        } catch (Exception ex) {
+            error(ex);
+            reset();
         }
     }
 
     /**
      * Metodo FXML que elimina un usuario Controla que el usuario exista
-     * preguntando si de verdad quieres hacerlo, colocando
-     * el field en rojo si algo falla
+     * preguntando si de verdad quieres hacerlo, colocando el field en rojo si
+     * algo falla
      */
     @FXML
     private void delete() {
-        if (userTable.getSelectionModel().getSelectedItem() == null) {
-            error("Debe seleccionar un usuario de la tabla");
-            delUserNameTF.setStyle("-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);");
-        } else if (info("¿Está seguro que quiere eliminar este usuario?", true) == InfoController.DialogResult.ACCEPT) {
-            try {
+        try {
+            if (userTable.getSelectionModel().getSelectedItem() == null) {
+                delUserNameTF.setStyle(errorStyle);
+                throw new ControledException("Debe seleccionar un usuario de la tabla",
+                        "UserController - delete");
+            } else if (info("¿Está seguro que quiere eliminar este usuario?", true) == InfoController.DialogResult.ACCEPT) {
                 if (userS.delete(userTable.getSelectionModel().getSelectedItem())) {
-                    LoggerUtil.log("Usuario: " + userTable.getSelectionModel().getSelectedItem().getUsername() + " eliminado");
                     info("El Usuario fue eliminado con éxito", false);
                     refreshTable(userTable, userS.findAll());
                 } else {
-                    LoggerUtil.log("Error al borrar un usuario");
-                    error("Ocurrió un error al intentar eliminar el usuario seleccionado");
+                    throw new Exception("El usuario no pudo ser borrado");
                 }
-            } catch (Exception ex) {
-                error(ex);
             }
+        } catch (ControledException cE) {
+            error(cE);
+        } catch (Exception ex) {
+            error(ex);
         }
         reset();
     }

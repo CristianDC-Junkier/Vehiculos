@@ -5,7 +5,7 @@ package ayuntamiento.vehiculos.exception;
  * Controlador que crea una Excepcion para el login
  * siendo 1000 fallo de usuario y 2000 fallo de contraseña
  * 
- * @author Cristian
+ * @author Cristian Delgado Cruz
  * @since 2025-05-12
  * @version 1.0
  */

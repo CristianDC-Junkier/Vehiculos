@@ -47,7 +47,7 @@
     <center>
         <VBox alignment="CENTER" spacing="20.0">
             <children>
-                <Label fx:id="welcomeLabel" text="¡ Bienvenido a la Aplicación ! " wrapText="true">
+                <Label fx:id="welcomeLabel" text="¡Bienvenido a la Aplicación! " wrapText="true">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin>
@@ -98,7 +98,7 @@
                               </ImageView>
                            </children>
                         </StackPane>
-                        <Label prefWidth="200.0" text="Panel de información sobre los diferentes vehículos del ayuntamiento" textAlignment="CENTER" wrapText="true">
+                        <Label alignment="CENTER" prefWidth="200.0" text="Panel de gestión de vehículos" textAlignment="CENTER" wrapText="true">
                            <font>
                               <Font name="Trebuchet MS" size="14.0" />
                            </font>
@@ -195,7 +195,7 @@
                               </StackPane>
                            </children>
                         </StackPane>
-                        <Label prefWidth="200.0" text="Panel de notificaciones sobre los diferentes vehículos del ayuntamiento" textAlignment="CENTER" wrapText="true">
+                        <Label alignment="CENTER" prefWidth="200.0" text="Panel de notificaciones y avisos" textAlignment="CENTER" wrapText="true">
                            <font>
                               <Font name="Trebuchet MS" size="14.0" />
                            </font>
@@ -244,7 +244,7 @@
                               </ImageView>
                            </children>
                         </StackPane>
-                        <Label prefWidth="200.0" text="Panel de estadísticas sobre los diferentes vehículos del ayuntamiento" textAlignment="CENTER" wrapText="true">
+                        <Label alignment="CENTER" prefWidth="200.0" text="Panel de estadísticas" textAlignment="CENTER" wrapText="true">
                            <font>
                               <Font name="Trebuchet MS" size="14.0" />
                            </font>
@@ -284,6 +284,11 @@
                   <Font name="Trebuchet MS Bold" size="14.0" />
                </font>
             </Button>
+            <Label alignment="CENTER" layoutX="235.0" layoutY="173.0" prefHeight="83.0" prefWidth="520.0" text="Ante cualquier duda consulte el Manual del Usuario. En caso de dudas no cubiertas por el manual o en caso de error, pongase en contacto con el departamento de informática del ayuntamiento." textAlignment="CENTER" wrapText="true">
+               <font>
+                  <Font name="Trebuchet MS" size="16.0" />
+               </font>
+            </Label>
             </children>
          <BorderPane.margin>
             <Insets />

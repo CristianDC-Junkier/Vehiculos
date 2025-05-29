@@ -2,6 +2,7 @@ package ayuntamiento.vehiculos.controller;
 
 import ayuntamiento.vehiculos.common.PropertiesUtil;
 import ayuntamiento.vehiculos.exception.ControledException;
+import ayuntamiento.vehiculos.model.Vehicle;
 import ayuntamiento.vehiculos.service.PDFService;
 
 import java.io.File;
@@ -11,6 +12,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -19,9 +21,13 @@ import javafx.scene.control.TextField;
 import javafx.stage.DirectoryChooser;
 
 /**
- * FXML Controller class
- *
- * @author Cristian
+ * Clase  que se encarga del control de la vista de creación de pdfs
+ * así como de comprobar que la carpeta donde se va a crear, y el nombre
+ * del fichero, son correctos.
+ * 
+ * @author Cristian Delgado Cruz
+ * @since 2025-05-19
+ * @version 1.1
  */
 public class PdfController extends BaseController implements Initializable {
 
@@ -43,12 +49,17 @@ public class PdfController extends BaseController implements Initializable {
     static {
         pdf = new PDFService();
     }
-
+    
+    /**
+     * Metodo que permite al usuario elegir una carpeta para colocar
+     * los pdf creados
+     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();
 
-        boxPDF.getItems().addAll("Todos", "Notificados", "Propiedad", "Alquiler");
+        boxPDF.getItems().add("Todos");
+        boxPDF.getItems().setAll(Arrays.asList(Vehicle.VehicleType.values()));
         boxPDF.getSelectionModel().selectFirst();
 
         typePDF.getItems().addAll("Notificaciones", "Listado", "Todo");
@@ -61,10 +72,14 @@ public class PdfController extends BaseController implements Initializable {
         File defaultDir = new File(userHome, "Downloads");
         dirPDF.setText(defaultDir.getAbsolutePath());
 
-        namePDF.setText("Informe-Vehiculos-"
+        namePDF.setText("Notificaciones-Vehiculos-"
                 + LocalDate.now().format(dateformatter));
     }
 
+    /**
+     * Metodo que permite al usuario elegir una carpeta para colocar
+     * los pdf creados
+     */
     @FXML
     private void choosefolderPDF() {
         DirectoryChooser chooser = new DirectoryChooser();
@@ -84,6 +99,10 @@ public class PdfController extends BaseController implements Initializable {
         }
     }
 
+    /**
+     * Metodo que imprime el pdf, o muestra el error según donde el usuario
+     * se equivocó
+     */
     @FXML
     private void printPDF() {
 
@@ -96,14 +115,20 @@ public class PdfController extends BaseController implements Initializable {
             error(new ControledException("La carpeta elegida no existe",
                     "PDFController - printPDF"));
         } else {
-            String typeSelected = (String) boxPDF.getValue();
-            switch (typeSelected) {
-                case "Todos" ->
-                    pdf.printAll(namePDF.getText(), dirPDF.getText(), (String) typePDF.getValue());
-                case "Notificados" ->
-                    pdf.printNotification(namePDF.getText(), dirPDF.getText(), (String) typePDF.getValue());
-                default ->
-                    pdf.printType(namePDF.getText(), dirPDF.getText(), typeSelected, (String) typePDF.getValue());
+            try {
+                String typeSelected = (String) boxPDF.getValue();
+                switch (typeSelected) {
+                    case "Todos" ->
+                        pdf.printAll(namePDF.getText(), dirPDF.getText(), (String) typePDF.getValue());
+                    case "Notificados" ->
+                        pdf.printNotification(namePDF.getText(), dirPDF.getText(), (String) typePDF.getValue());
+                    default ->
+                        pdf.printType(namePDF.getText(), dirPDF.getText(), typeSelected, (String) typePDF.getValue());
+                }
+            }catch (ControledException cE) {
+                error(cE);
+            } catch (Exception ex) {
+                error(ex);
             }
         }
     }
@@ -118,13 +143,16 @@ public class PdfController extends BaseController implements Initializable {
         dirPDF.setStyle("");
     }
 
+    /**
+     * Cambia el nombre del PDF automáticamente
+     */
     @FXML
     private void changePDFName() {
         if ("Todo".equals((String) typePDF.getValue())) {
             namePDF.setText("Informe-Completo-Vehiculos-"
                     + LocalDate.now().format(dateformatter));
         } else if ("Notificaciones".equals((String) typePDF.getValue())) {
-            namePDF.setText("Informe-Vehiculos-"
+            namePDF.setText("Notificaciones-Vehiculos-"
                     + LocalDate.now().format(dateformatter));
         } else {
             namePDF.setText("Listado-Vehiculos-"

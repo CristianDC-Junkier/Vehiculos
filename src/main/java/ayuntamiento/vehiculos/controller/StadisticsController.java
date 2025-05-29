@@ -34,8 +34,9 @@ import javafx.scene.control.ToggleButton;
 import javafx.scene.paint.Color;
 
 /**
- * SIN HACER
- * 
+ * Clase controladora que se encarga de la vista de estadísticas, se controla
+ * las labels, los stackedbar charts y los pie charts
+ *
  * @author Cristian Delgado Cruz
  * @since 2025-05-14
  * @version 1.3
@@ -101,15 +102,22 @@ public class StadisticsController extends BaseController implements Initializabl
         rechargeLabels();
     }
 
-    //*****************//
-    //**SEGUROS CHART**//
-    //*****************//
+    //**************************//
+    //**SEGUROS STAKEDBARCHART**//
+    //**************************//
+    /**
+     * Controla la creación de las stacked del seguro
+     *
+     * @param list Lista de vehiculos para configurar el chart de seguros
+     */
     private void insuranceConfig(List<Vehicle> list) {
         insuranceSBC.setAnimated(false);
 
+        /* Obtener función clasificadora según el filtro */
         Function<Vehicle, ?> classifier = getClassifierByFilter(filter);
-        List<String> categories = CATEGORIES;
+        
 
+        /* Map<Clave de agrupación, Map<Categoría, Cuenta>>*/
         Map<String, Map<String, Integer>> dataMap = new HashMap<>();
 
         for (Vehicle v : list) {
@@ -120,7 +128,8 @@ public class StadisticsController extends BaseController implements Initializabl
 
             String key = keyObj.toString();
 
-            String cat = categories.get(getCategoryByDate(v.getInsuranceDate()));
+            /* Aquí calculamos la categoría según fecha o cualquier criterio */
+            String cat = CATEGORIES.get(getCategoryByDate(v.getInsuranceDate()));
 
             dataMap
                     .computeIfAbsent(key, k -> new HashMap<>())
@@ -129,6 +138,7 @@ public class StadisticsController extends BaseController implements Initializabl
 
         List<XYChart.Series<String, Number>> seriesList = new ArrayList<>();
 
+        /* Para cada clave (tipo, estado, etc.) en dataMap, crear series */
         for (String key : dataMap.keySet()) {
             Map<String, Integer> counts = dataMap.getOrDefault(key, Collections.emptyMap());
 
@@ -140,7 +150,7 @@ public class StadisticsController extends BaseController implements Initializabl
             XYChart.Series<String, Number> series = new XYChart.Series<>();
             series.setName(key);
 
-            for (String cat : categories) {
+            for (String cat : CATEGORIES) {
                 int value = counts.getOrDefault(cat, 0);
                 series.getData().add(new XYChart.Data<>(cat, value));
             }
@@ -155,6 +165,9 @@ public class StadisticsController extends BaseController implements Initializabl
         insuranceColor();
     }
 
+    /**
+     * Coloca los colores de las barras
+     */
     private void insuranceColor() {
         Platform.runLater(() -> {
             int index = 0;
@@ -179,6 +192,9 @@ public class StadisticsController extends BaseController implements Initializabl
         });
     }
 
+    /**
+     * Coloca los colores de la leyenda
+     */
     private void insuranceColorLegend(String label, String rgb) {
         for (Node legend : insuranceSBC.lookupAll("Label.chart-legend-item")) {
             if (legend instanceof Label labelNode) {
@@ -192,19 +208,21 @@ public class StadisticsController extends BaseController implements Initializabl
         }
     }
 
-    //******************//
-    //**STAKEDBARCHART**//
-    //******************//
+    //*******************************//
+    //**ITC/ALQUILER STAKEDBARCHART**//
+    //*******************************//
+    /**
+     * Controla la creación de las stacked del itv/rent
+     *
+     * @param list Lista de vehiculos para configurar el chart de seguros
+     */
     private void itv_rentConfig(List<Vehicle> list) {
         ITV_RentSBC.setAnimated(false);
 
-        // Obtener función clasificadora según el filtro
+        /* Obtener función clasificadora según el filtro */
         Function<Vehicle, ?> classifier = getClassifierByFilter(filter);
 
-        // Usamos categorías genéricas (pueden venir de algún lugar, o parametrizar)
-        List<String> categories = CATEGORIES; // o pasa esto como parámetro
-
-        // Map<Clave de agrupación, Map<Categoría, Cuenta>>
+        /* Map<Clave de agrupación, Map<Categoría, Cuenta>>*/
         Map<String, Map<String, Integer>> dataMap = new HashMap<>();
 
         for (Vehicle v : list) {
@@ -215,7 +233,7 @@ public class StadisticsController extends BaseController implements Initializabl
 
             String key = keyObj.toString();
 
-            // Aquí calculamos la categoría según fecha o cualquier criterio
+            /* Aquí calculamos la categoría según fecha o cualquier criterio */
             String cat = CATEGORIES.get(getCategoryByDate(v.getItv_RentDate()));
 
             dataMap
@@ -225,7 +243,7 @@ public class StadisticsController extends BaseController implements Initializabl
 
         List<XYChart.Series<String, Number>> seriesList = new ArrayList<>();
 
-        // Para cada clave (tipo, estado, etc.) en dataMap, crear series
+        /* Para cada clave (tipo, estado, etc.) en dataMap, crear series */
         for (String key : dataMap.keySet()) {
             Map<String, Integer> counts = dataMap.getOrDefault(key, Collections.emptyMap());
 
@@ -237,7 +255,7 @@ public class StadisticsController extends BaseController implements Initializabl
             XYChart.Series<String, Number> series = new XYChart.Series<>();
             series.setName(key);
 
-            for (String cat : categories) {
+            for (String cat : CATEGORIES) {
                 int value = counts.getOrDefault(cat, 0);
                 series.getData().add(new XYChart.Data<>(cat, value));
             }
@@ -252,6 +270,9 @@ public class StadisticsController extends BaseController implements Initializabl
         itv_rentColor();
     }
 
+    /**
+     * Coloca los colores del las barras
+     */
     private void itv_rentColor() {
         Platform.runLater(() -> {
             int index = 0;
@@ -276,6 +297,9 @@ public class StadisticsController extends BaseController implements Initializabl
         });
     }
 
+    /**
+     * Coloca los colores de la leyenda
+     */
     private void itv_rentColorLegend(String label, String rgb) {
         for (Node legend : ITV_RentSBC.lookupAll("Label.chart-legend-item")) {
             if (legend instanceof Label labelNode) {
@@ -292,6 +316,12 @@ public class StadisticsController extends BaseController implements Initializabl
     //************//
     //**PIECHART**//
     //************//
+    /**
+     * Controla la configuración del piechart, añadiendo un label por cada
+     * tipo y valor de enumerado
+     *
+     * @param list Lista de vehiculos para configurar el chart de seguros
+     */
     private void pieChartConf(List<Vehicle> list) {
         Function<Vehicle, ?> classifier = getClassifierByFilter(filter);
         Map<?, Integer> counts = countBy(classifier, list);
@@ -309,6 +339,9 @@ public class StadisticsController extends BaseController implements Initializabl
         colorPieChartSlices(COLORS);
     }
 
+    /**
+     * Coloca los colores del las barras
+     */
     private void colorPieChartSlices(Color[] colors) {
         Platform.runLater(() -> {
             int index = 0;
@@ -330,6 +363,9 @@ public class StadisticsController extends BaseController implements Initializabl
         });
     }
 
+    /**
+     * Coloca los colores de la leyenda
+     */
     private void colorPieChartLegend(String label, String rgb) {
         for (Node legend : pieChart.lookupAll("Label.chart-legend-item")) {
             if (legend instanceof javafx.scene.control.Label labelNode) {
@@ -346,6 +382,14 @@ public class StadisticsController extends BaseController implements Initializabl
     //************//
     //***LABELS***//
     //************//
+    /**
+     * Controla la recargar de los labels
+     * Se calculan el total de los vehiculos por tipo elegido
+     * Se calcula la media de vehiculos por tipo elegido
+     * Se calcula la cantidad en porcentaje de coches que su ultimo chekeo
+     * fue hace 1 año o más de 1 año
+     * Se calcula la cantidad en porcentaje de vehiculos que están en uso
+     */
     private void rechargeLabels() {
         int filteredVehiclesCount = 0;
         int totalKms = 0;
@@ -383,12 +427,19 @@ public class StadisticsController extends BaseController implements Initializabl
         useVehicles.setText(percentUse + "%");
     }
 
-    @FXML
+    
     //************//
     //****UTIL****//
     //************//
+    /**
+     * Metodo que llaman los diferentes gráficos cuando se hace click en alguno 
+     * de sus nodos de datos (el tipo de nodo depende del filtro), para recalibrar 
+     * los datos por ese valor
+     * 
+     * @param valueStr el nombre nodo elegido 
+     */
     private void onFilterValueClick(String valueStr) {
-        // Si ya está seleccionado el mismo valor, se deselecciona y muestra todo
+        /* Si ya está seleccionado el mismo valor, se deselecciona y muestra todo*/
         if (selectedValue != null && valueStr.equals(selectedValue.toString())) {
             selectedValue = null;
             pieChartConf(listVehicles);
@@ -396,7 +447,7 @@ public class StadisticsController extends BaseController implements Initializabl
             itv_rentConfig(listVehicles);
             chooseVehicles.setText("Todos los Vehículos");
         } else {
-            // Cambiar el selectedValue según el filtro activo
+            /* Cambiar el selectedValue según el filtro activo*/
             switch (filter) {
                 case TYPE -> {
                     selectedValue = VehicleType.valueOf(valueStr);
@@ -417,7 +468,7 @@ public class StadisticsController extends BaseController implements Initializabl
 
             }
 
-            // Filtrar la lista según filtro activo y valor seleccionado
+            /*Filtrar la lista según filtro activo y valor seleccionado*/
             List<Vehicle> filtered = listVehicles.stream()
                     .filter(v -> {
                         return switch (filter) {
@@ -431,7 +482,7 @@ public class StadisticsController extends BaseController implements Initializabl
                     })
                     .collect(Collectors.toList());
 
-            // Actualizar gráficas con la lista filtrada
+            /* Actualizar gráficas con la lista filtrada*/
             pieChartConf(filtered);
             insuranceConfig(filtered);
             itv_rentConfig(filtered);
@@ -439,6 +490,9 @@ public class StadisticsController extends BaseController implements Initializabl
         rechargeLabels();
     }
 
+    /**
+     * Metodo que cambia el filtro por el que se busca
+     */
     @FXML
     private void filterTBChange() {
         if (filterTBC.isSelected()) {
@@ -457,6 +511,14 @@ public class StadisticsController extends BaseController implements Initializabl
         rechargeLabels();
     }
 
+    /**
+     * Metodo que calcula los dias y devuelve un valor integer para ser tratado
+     * dependiendo de la fecha
+     *
+     * @param date Fecha por la que calcular los días
+     * @return valor a tratar: null(4), Mayor a 730 dias(0), 
+     * Mayor a 365 dias(1), Mayor a 180 dias(2) y otro (3)
+     */
     private int getCategoryByDate(LocalDate date) {
         if (date == null) {
             return 4;
@@ -475,6 +537,12 @@ public class StadisticsController extends BaseController implements Initializabl
         }
     }
 
+    /**
+     * Metodo que recupera por que valor se va a clasificar los vehículos 
+     * 
+     * @param filter Indica el valor del filtro, pudiendose ser dos;
+     * @return retorna la función de clasificación
+     */
     private Function<Vehicle, ?> getClassifierByFilter(VehicleFilter filter) {
         return switch (filter) {
             case STATUS ->
@@ -484,6 +552,12 @@ public class StadisticsController extends BaseController implements Initializabl
         };
     }
 
+    /**
+     * Metodo que devuelve si el vehículo elegido cumple con las características
+     * del filtro actual
+     * @param v el vehículo a comprobar
+     * @return si hace match o no
+     */
     private boolean matchesFilter(Vehicle v) {
         if (selectedValue == null) {
             return true;
@@ -496,6 +570,15 @@ public class StadisticsController extends BaseController implements Initializabl
         };
     }
 
+    /**
+     * Metodo que respecto a un función para clasificar y una lista de vehículos
+     * devuelve el mapa con el enumerado y el recuento de los valores.
+     * 
+     * @param <T> Valor que puede ser cualquiera de los enumerados
+     * @param classifier función que extrae los valores del enumerado
+     * @param list la lista a contar
+     * @return Mapa del enumerado con recuento de sus valores
+     */
     private static <T> Map<T, Integer> countBy(Function<Vehicle, T> classifier, List<Vehicle> list) {
         Map<T, Integer> countMap = new HashMap<>();
         for (Vehicle v : list) {

@@ -1,7 +1,7 @@
 package ayuntamiento.vehiculos.controller;
 
-import static ayuntamiento.vehiculos.common.LoggerUtil.log;
 import ayuntamiento.vehiculos.common.ManagerUtil;
+import ayuntamiento.vehiculos.exception.ControledException;
 import ayuntamiento.vehiculos.service.NotificationService;
 import ayuntamiento.vehiculos.service.UserService;
 import ayuntamiento.vehiculos.service.VehicleService;
@@ -9,7 +9,11 @@ import java.awt.Desktop;
 import java.io.File;
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.net.URISyntaxException;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.sql.SQLException;
 import java.util.ResourceBundle;
 
@@ -74,19 +78,31 @@ public class HomeController extends BaseController implements Initializable {
     private void pdfspanel() throws IOException {
         ManagerUtil.moveTo("pdf");
     }
-    
+
     @FXML
-    private void openManual(){
-        File pdfFile = new File("src\\main\\resources\\ayuntamiento\\vehiculos\\manuals\\Manual_de_Usuario.pdf");
-        if (pdfFile.exists()) {
-            if (Desktop.isDesktopSupported()) {
-                try {
-                    Desktop.getDesktop().open(pdfFile);
-                } catch (Exception ex) {
-                    // HAY QUE MANDARLO HACIA ARRIBA
-                    System.out.println("FALLO 4 " + ex.getCause() + " " + ex.getMessage());
-                }
+    private void openManual() {
+        try (InputStream input = getClass().getResourceAsStream("/ayuntamiento/vehiculos/manuals/Manual_de_Usuario.pdf")) {
+
+            if (input == null) {
+                throw new Exception("El PDF no fue encontrado en los recursos internos");
             }
+
+            File tempFile = File.createTempFile("Manual_de_Usuario", ".pdf");
+            tempFile.deleteOnExit(); 
+
+            Files.copy(input, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+
+            if (Desktop.isDesktopSupported()) {
+                Desktop.getDesktop().open(tempFile);
+            } else {
+                throw new ControledException("El PDF no pudo ser abierto automáticamente. "
+                        + "Revise la carpeta de instalación", "HomeController - openManual");
+            }
+
+        } catch (ControledException cE) {
+            error(cE);
+        } catch (Exception ex) {
+            error(ex);
         }
     }
 
@@ -128,11 +144,11 @@ public class HomeController extends BaseController implements Initializable {
      */
     private void setupGlowAnimation() {
         glowTimeline = new Timeline(new KeyFrame(Duration.millis(100), event -> {
-            double time = System.currentTimeMillis() % 4000; 
+            double time = System.currentTimeMillis() % 4000;
             double progress = Math.abs(Math.sin(time / 4000.0 * Math.PI));
 
             /*Radio animado más amplio para que se note*/
-            double animatedRadius = 0.4 + 0.1 * progress; 
+            double animatedRadius = 0.4 + 0.1 * progress;
 
             RadialGradient gradient = new RadialGradient(
                     90,

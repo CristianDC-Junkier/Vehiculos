@@ -1,5 +1,6 @@
 package ayuntamiento.vehiculos.service;
 
+import ayuntamiento.vehiculos.exception.ControledException;
 import ayuntamiento.vehiculos.model.Vehicle;
 
 import com.itextpdf.io.font.constants.StandardFonts;
@@ -25,10 +26,16 @@ import java.io.OutputStream;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
+ * Clase que se encarga del comportamiento del pdf, de la escritura del mismo y
+ * la elección de los diferentes tipos
  *
- * @author Cristian
+ * @author Cristian Delgado Cruz
+ * @since 2025-05-20
+ * @version 1.1
  */
 public class PDFService {
 
@@ -41,22 +48,25 @@ public class PDFService {
     private List<Vehicle> firstPageVehicles;
     private List<Vehicle> remainingVehicles;
 
+    private final int numVehInitialPage = 22;
+    private final int numVehNextPage = 27;
+
     static {
         vehicleS = new VehicleService();
     }
 
-    public void printAll(String name, String dir, String document) {
+    public void printAll(String name, String dir, String document) throws ControledException, Exception {
         own = 0;
         rent = 0;
 
         vehiclesList = vehicleS.findAll();
-        firstPageVehicles = vehiclesList.stream().limit(22).toList();
-        remainingVehicles = vehiclesList.stream().skip(22).toList();
+        firstPageVehicles = vehiclesList.stream().limit(numVehInitialPage).toList();
+        remainingVehicles = vehiclesList.stream().skip(numVehInitialPage).toList();
 
         total = vehiclesList.size();
 
         vehiclesList.forEach(v -> {
-            if ("Propiedad".equals(v.getType().toString())) {
+            if (v.getType() == Vehicle.VehicleType.Propiedad) {
                 own++;
             } else {
                 rent++;
@@ -65,23 +75,23 @@ public class PDFService {
         print(name, dir, "Todos", document);
     }
 
-    public void printType(String name, String dir, String type, String document) {
+    public void printType(String name, String dir, String type, String document) throws ControledException, Exception {
         own = 0;
         rent = 0;
-        
-        switch(type){
-            case "Propiedad" -> 
+
+        switch (type) {
+            case "Propiedad" ->
                 vehiclesList = vehicleS.findByType(0);
-            case "Alquiler" -> 
+            case "Alquiler" ->
                 vehiclesList = vehicleS.findByType(1);
-            case "Otro" -> 
+            case "Otro" ->
                 vehiclesList = vehicleS.findByType(2);
             default -> {
             }
         }
 
-        firstPageVehicles = vehiclesList.stream().limit(22).toList();
-        remainingVehicles = vehiclesList.stream().skip(22).toList();
+        firstPageVehicles = vehiclesList.stream().limit(numVehInitialPage).toList();
+        remainingVehicles = vehiclesList.stream().skip(numVehInitialPage).toList();
 
         total = vehiclesList.size();
 
@@ -95,13 +105,13 @@ public class PDFService {
         print(name, dir, type, document);
     }
 
-    public void printNotification(String name, String dir, String document) {
+    public void printNotification(String name, String dir, String document) throws ControledException, Exception {
         own = 0;
         rent = 0;
 
         vehiclesList = vehicleS.findByWarning();
-        firstPageVehicles = vehiclesList.stream().limit(22).toList();
-        remainingVehicles = vehiclesList.stream().skip(22).toList();
+        firstPageVehicles = vehiclesList.stream().limit(numVehInitialPage).toList();
+        remainingVehicles = vehiclesList.stream().skip(numVehInitialPage).toList();
 
         total = vehiclesList.size();
 
@@ -115,122 +125,117 @@ public class PDFService {
         print(name, dir, "Notificados", document);
     }
 
-    private void print(String name, String dir, String type, String document) {
+    private void print(String name, String dir, String type, String document) throws ControledException, Exception {
 
-        File templatePDF = null;
-        InputStream inputStream = null;
+        File templatePDF;
+        InputStream inputStream;
 
-        try {
-            if("Listado".equals(document)){
-                templatePDF = copyResourceToTempFile("ayuntamiento/vehiculos/template/info_base.pdf", "plantilla");
-                inputStream = PDFService.class.getClassLoader().getResourceAsStream("ayuntamiento/vehiculos/template/info_base.pdf");
-            }
-            else{
-                templatePDF = copyResourceToTempFile("ayuntamiento/vehiculos/template/notifications_base.pdf", "plantilla");
-                inputStream = PDFService.class.getClassLoader().getResourceAsStream("ayuntamiento/vehiculos/template/notifications_base.pdf");
-                
-            }
+        if ("Listado".equals(document)) {
+            templatePDF = copyResourceToTempFile("ayuntamiento/vehiculos/template/info_base.pdf", "plantilla");
+            inputStream = PDFService.class.getClassLoader().getResourceAsStream("ayuntamiento/vehiculos/template/info_base.pdf");
+            templatePDF.deleteOnExit();
+        } else {
+            templatePDF = copyResourceToTempFile("ayuntamiento/vehiculos/template/notifications_base.pdf", "plantilla");
+            inputStream = PDFService.class.getClassLoader().getResourceAsStream("ayuntamiento/vehiculos/template/notifications_base.pdf");
+            templatePDF.deleteOnExit();
+        }
 
-            if (inputStream == null) {
-                throw new FileNotFoundException("Archivo no encontrado");
-            }
-        } catch (IOException ex) {
-            // HAY QUE MANDARLO HACIA ARRIBA
-            System.out.println("FALLO 1");
+        if (inputStream == null) {
+            throw new Exception("El PDF no fue encontrado en los recursos internos");
         }
 
         String outFolder = dir + File.separator + name + ".pdf";
 
         // Crear PdfCanvas para dibujar texto
-        try ( // Leer el PDF existente
-                PdfDocument pdfDocument = new PdfDocument(
-                        new PdfReader(templatePDF),
-                        new PdfWriter(outFolder))) {
-            PdfPage page = pdfDocument.getPage(1);
-            PdfCanvas canvas = new PdfCanvas(page);
+        PdfDocument pdfDocument = new PdfDocument(
+                new PdfReader(templatePDF),
+                new PdfWriter(outFolder));
+        PdfPage page = pdfDocument.getPage(1);
+        PdfCanvas canvas = new PdfCanvas(page);
 
-            writeDate(canvas);
-            writeLabels(canvas, type);
-            if("Todo".equals(document)){
-                writeTable(canvas, "Notificaciones");
-                addPage(type, "add", "Notificaciones", pdfDocument, canvas);
-                addPage(type, "base", "Listado", pdfDocument, canvas);
-                addPage(type, "add", "Listado", pdfDocument, canvas);
-            }
-            else{
-                writeTable(canvas, document);
-                addPage(type, "add", document, pdfDocument, canvas);
-            }
-            
-            } catch (Exception ex) {
-            // HAY QUE MANDARLO HACIA ARRIBA
-            System.out.println("FALLO 2 " + ex.getCause() + " " + ex.getMessage());
+        writeDate(canvas);
+        writeLabels(canvas, type);
+        if ("Todo".equals(document)) {
+            writeTable(canvas, "Notificaciones");
+            addPage(type, "add", "Notificaciones", pdfDocument, canvas);
+            addPage(type, "base", "Listado", pdfDocument, canvas);
+            addPage(type, "add", "Listado", pdfDocument, canvas);
+        } else {
+            writeTable(canvas, document);
+            addPage(type, "add", document, pdfDocument, canvas);
         }
 
         // Abrir el PDF generado automáticamente
         File pdfFile = new File(outFolder);
+
         if (pdfFile.exists()) {
             if (Desktop.isDesktopSupported()) {
-                try {
-                    Desktop.getDesktop().open(pdfFile);
-                } catch (Exception ex) {
-                    // HAY QUE MANDARLO HACIA ARRIBA
-                    System.out.println("FALLO 4 " + ex.getCause() + " " + ex.getMessage());
-                }
+                Desktop.getDesktop().open(pdfFile);
+            } else {
+                throw new ControledException("El PDF no pudo ser abierto automáticamente. "
+                        + "Revise la carpeta elegida", "PDFService - print");
             }
+        } else {
+            throw new ControledException("El PDF no pudo ser generado automáticamente. "
+                    + "Revise la carpeta elegida y sus permisos sobre ella", "PDFService - print");
         }
     }
 
-    private void addPage(String type, String template, String document, PdfDocument pdfDocument, PdfCanvas canvas) throws IOException{
-            File addTemplate;
+    private void addPage(String type, String template, String document, PdfDocument pdfDocument, PdfCanvas canvas) throws ControledException, Exception {
+        File addTemplate;
 
-            // Añadir las diferentes páginas 
-            if("Notificaciones".equals(document)){
+        // Añadir las diferentes páginas 
+        if ("Notificaciones".equals(document)) {
+            try {
                 addTemplate = copyResourceToTempFile("ayuntamiento/vehiculos/template/notifications_" + template + ".pdf", template);
+                addTemplate.deleteOnExit();
+            } catch (IOException ex) {
+                throw new Exception("La plantilla del PDF de notifications_" + template + "no fue encontrado en los recursos internos");
             }
-            else addTemplate = copyResourceToTempFile("ayuntamiento/vehiculos/template/info_" + template + ".pdf", template);//add.pdf", "add");
-            
-            if("add".equals(template)){
-                for (int i = 0; i < remainingVehicles.size(); i += 27) {
-                    List<Vehicle> pageVehicles = remainingVehicles.subList(
-                            i, Math.min(i + 27, remainingVehicles.size())
-                    );
-
-                    try ( // Abrimos la plantilla de página adicional
-                            PdfDocument tempAddDoc = new PdfDocument(new PdfReader(addTemplate))) {
-                        PdfPage templatePage = tempAddDoc.getPage(1).copyTo(pdfDocument);
-                        pdfDocument.addPage(templatePage);
-                    } catch (Exception ex) {
-                        // HAY QUE MANDARLO HACIA ARRIBA
-                        System.out.println("FALLO 2." + i + " " + ex.getCause() + " " + ex.getMessage());
-                    }
-
-                    // Obtenemos el canvas de la nueva página añadida
-                    PdfPage newPage = pdfDocument.getPage(pdfDocument.getNumberOfPages());
-                    canvas = new PdfCanvas(newPage);
-                    writeAddTable(canvas, pageVehicles, document);
-                }
+        } else {
+            try {
+                addTemplate = copyResourceToTempFile("ayuntamiento/vehiculos/template/info_" + template + ".pdf", template);
+                addTemplate.deleteOnExit();
+            } catch (IOException ex) {
+                throw new Exception("La plantilla del PDF de info_" + template + "no fue encontrado en los recursos internos");
             }
-            else {
-                //File secondTemplate = copyResourceToTempFile("ayuntamiento/vehiculos/template/info_base.pdf", "add2");
-                try ( // Abrimos la plantilla de página adicional
-                        PdfDocument tempAddDoc = new PdfDocument(new PdfReader(addTemplate))) {
+        }
+        if ("add".equals(template)) {
+            for (int i = 0; i < remainingVehicles.size(); i += numVehNextPage) {
+                List<Vehicle> pageVehicles = remainingVehicles.subList(
+                        i, Math.min(i + numVehNextPage, remainingVehicles.size())
+                );
+
+                // Abrimos la plantilla de página adicional
+                try (PdfDocument tempAddDoc = new PdfDocument(new PdfReader(addTemplate))) {
                     PdfPage templatePage = tempAddDoc.getPage(1).copyTo(pdfDocument);
                     pdfDocument.addPage(templatePage);
-                } catch (Exception ex) {
-                    // HAY QUE MANDARLO HACIA ARRIBA
-                    System.out.println("FALLO 2." + ex.getCause() + " " + ex.getMessage());
+                } catch (IOException ex) {
+                    throw new Exception("No se puede abrir la plantilla de página adicional");
                 }
 
                 // Obtenemos el canvas de la nueva página añadida
                 PdfPage newPage = pdfDocument.getPage(pdfDocument.getNumberOfPages());
                 canvas = new PdfCanvas(newPage);
-                writeDate(canvas);
-                writeLabels(canvas, type);
-                writeTable(canvas, document);
+                writeAddTable(canvas, pageVehicles, document);
             }
+        } else {
+            // Abrimos la plantilla de página adicional
+            try (PdfDocument tempAddDoc = new PdfDocument(new PdfReader(addTemplate))) {
+                PdfPage templatePage = tempAddDoc.getPage(1).copyTo(pdfDocument);
+                pdfDocument.addPage(templatePage);
+            } catch (IOException ex) {
+                throw new Exception("No se puede abrir la plantilla de página principal");
+            }
+
+            // Obtenemos el canvas de la nueva página añadida
+            PdfPage newPage = pdfDocument.getPage(pdfDocument.getNumberOfPages());
+            canvas = new PdfCanvas(newPage);
+            writeDate(canvas);
+            writeLabels(canvas, type);
+            writeTable(canvas, document);
+        }
     }
-        
 
     private void writeDate(PdfCanvas canvas) throws IOException {
         canvas.beginText();
@@ -278,7 +283,7 @@ public class PDFService {
                 case "Alquiler" ->
                     canvas.showText(String.valueOf("Solo vehículos alquilados."));
                 case "Otros" ->
-                    canvas.showText(String.valueOf("Solo vehículos con notificación"));
+                    canvas.showText(String.valueOf("Otros vehículos."));
                 default -> {
                 }
             }
@@ -292,26 +297,27 @@ public class PDFService {
         canvas.setFillColor(ColorConstants.BLACK);
 
         float startY = 0;
-        if("Notificaciones".equals(document)) startY = 550f;
-        else startY = 570f;
-        
+        if ("Notificaciones".equals(document)) {
+            startY = 550f;
+        } else {
+            startY = 570f;
+        }
+
         float rowHeight = 20.55f;
         float y = startY;
         int wType;
 
         // Posiciones absolutas para cada columna
         float[] columnX;
-        if("Notificaciones".equals(document)){
-             columnX = new float[]{
+        if ("Notificaciones".equals(document)) {
+            columnX = new float[]{
                 33f, 90f, 190f, 260f, 340f, 400f, 465f, 527f
             };
+        } else {
+            columnX = new float[]{
+                33f, 90f, 200f, 280f, 380f, 510f,};
         }
-        else{
-             columnX = new float[]{
-                33f, 90f, 200f, 280f, 380f, 510f,
-            };
-        }
-               
+
         for (Vehicle v : firstPageVehicles) {
             canvas.beginText();
 
@@ -323,9 +329,9 @@ public class PDFService {
 
             canvas.moveText(columnX[2] - columnX[1], 0);
             canvas.showText(v.getType().toString());
-            
-            if("Notificaciones".equals(document)){
-                wType = getWarningType(v.getItv_RentDate(), v.getInsuranceDate());
+
+            if ("Notificaciones".equals(document)) {
+                wType = getWarningType(v.getItv_RentDate(), v.getInsuranceDate(), v.getLast_CheckDate());
                 canvas.moveText(columnX[3] - columnX[2], 0);
                 canvas.showText(getWarning(wType));
 
@@ -348,19 +354,16 @@ public class PDFService {
 
                 canvas.moveText(columnX[7] - columnX[6], 0);
                 canvas.showText(v.getLast_check());
-            }
-            else{
+            } else {
                 canvas.moveText(columnX[3] - columnX[2], 0);
                 canvas.showText(v.getStatus().toString());
-                
+
                 canvas.moveText(columnX[4] - columnX[3], 0);
                 canvas.showText(v.getDestination());
-                
+
                 canvas.moveText(columnX[5] - columnX[4], 0);
                 canvas.showText(v.getAllocation());
             }
-
-            
 
             canvas.endText();
             canvas.setFillColor(ColorConstants.BLACK);
@@ -373,25 +376,26 @@ public class PDFService {
         canvas.setFontAndSize(font, 8);
         canvas.setFillColor(ColorConstants.BLACK);
 
-        float startY = 0;
-        if("Notificaciones".equals(document)) startY = 622f;
-        else startY = 642f;
-        
+        float startY;
+        if ("Notificaciones".equals(document)) {
+            startY = 622f;
+        } else {
+            startY = 642f;
+        }
+
         float rowHeight = 20.55f;
         float y = startY;
         int wType;
 
         // Posiciones absolutas para cada columna
         float[] columnX;
-        if("Notificaciones".equals(document)){
-             columnX = new float[]{
+        if ("Notificaciones".equals(document)) {
+            columnX = new float[]{
                 33f, 90f, 190f, 260f, 340f, 400f, 465f, 527f
             };
-        }
-        else{
-             columnX = new float[]{
-                33f, 90f, 200f, 280f, 380f, 510f,
-            };
+        } else {
+            columnX = new float[]{
+                33f, 90f, 200f, 280f, 380f, 510f,};
         }
 
         for (Vehicle v : pageVehicles) {
@@ -406,8 +410,8 @@ public class PDFService {
             canvas.moveText(columnX[2] - columnX[1], 0);
             canvas.showText(v.getType().toString());
 
-            if("Notificaciones".equals(document)){
-                wType = getWarningType(v.getItv_RentDate(), v.getInsuranceDate());
+            if ("Notificaciones".equals(document)) {
+                wType = getWarningType(v.getItv_RentDate(), v.getInsuranceDate(), v.getLast_CheckDate());
                 canvas.moveText(columnX[3] - columnX[2], 0);
                 canvas.showText(getWarning(wType));
 
@@ -430,14 +434,13 @@ public class PDFService {
 
                 canvas.moveText(columnX[7] - columnX[6], 0);
                 canvas.showText(v.getLast_check());
-            }
-            else{
+            } else {
                 canvas.moveText(columnX[3] - columnX[2], 0);
                 canvas.showText(v.getStatus().toString());
-                
+
                 canvas.moveText(columnX[4] - columnX[3], 0);
                 canvas.showText(v.getDestination());
-                
+
                 canvas.moveText(columnX[5] - columnX[4], 0);
                 canvas.showText(v.getAllocation());
             }
@@ -445,12 +448,14 @@ public class PDFService {
             canvas.endText();
             canvas.setFillColor(ColorConstants.BLACK);
             y -= rowHeight;
+
         }
     }
 
     // Copiar plantilla desde resources a archivo temporal
     private File copyResourceToTempFile(String resourcePath, String tempFileName) throws IOException {
-        InputStream inputStream = PDFService.class.getClassLoader().getResourceAsStream(resourcePath);
+        InputStream inputStream = PDFService.class
+                .getClassLoader().getResourceAsStream(resourcePath);
         if (inputStream == null) {
             throw new FileNotFoundException("No se encontró el recurso: " + resourcePath);
         }
@@ -470,32 +475,50 @@ public class PDFService {
     }
 
     private String getWarning(int wType) {
-        switch (wType) {
-            case 3:
-                return "   Ambos    ";
-            case 2:
-                return "ITV/Alquiler";
-            case 1:
-                return "   Seguro   ";
-            default:
-                return "            ";
-        }
+        return switch (wType) {
+            case 7 ->
+                "Todos";
+            case 6 ->
+                "ITV/Alq y Seg";
+            case 5 ->
+                "ITV/Alq y Rev";
+            case 4 ->
+                "Seg y Rev";
+            case 3 ->
+                "ITV/Alq";
+            case 2 ->
+                "Seg";
+            case 1 ->
+                "Rev";
+            default ->
+                "";  
+        };
     }
 
-    private int getWarningType(LocalDate itv, LocalDate insurance) {
+    private int getWarningType(LocalDate itv_rent, LocalDate insurance, LocalDate lastCheck) {
         LocalDate today = LocalDate.now();
 
-        boolean itvNear = itv != null && ChronoUnit.DAYS.between(today, itv) <= 186;
+        boolean itv_rentNear = itv_rent != null && ChronoUnit.DAYS.between(today, itv_rent) <= 186;
         boolean insuranceNear = insurance != null && ChronoUnit.DAYS.between(today, insurance) <= 186;
+        boolean lastCheckFar = lastCheck != null && ChronoUnit.DAYS.between(lastCheck, today) <= 365;
 
-        if (itvNear && insuranceNear) {
-            return 3;
-        } else if (itvNear) {
-            return 2;
+        if (itv_rentNear && insuranceNear && lastCheckFar) {
+            return 7; // Los tres cerca o lejos
+        } else if (itv_rentNear && insuranceNear) {
+            return 6; // ITV/alquiler y Seguro cerca
+        } else if (itv_rentNear && lastCheckFar) {
+            return 5; // ITV/alquiler cerca y ultima revisión lejos
+        } else if (insuranceNear && lastCheckFar) {
+            return 4; // Seguro cerca y ultima revisión lejos
+        } else if (itv_rentNear) {
+            return 3; // Solo ITV/alquiler cerca
         } else if (insuranceNear) {
-            return 1;
+            return 2; // Solo seguro cerca
+        } else if (lastCheckFar) {
+            return 1; // Solo última revisión lejos
         } else {
             return 0;
         }
     }
+
 }

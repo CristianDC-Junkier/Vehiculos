@@ -1,6 +1,5 @@
 package ayuntamiento.vehiculos.controller;
 
-import ayuntamiento.vehiculos.common.LoggerUtil;
 import ayuntamiento.vehiculos.common.PropertiesUtil;
 import ayuntamiento.vehiculos.common.SecurityUtil;
 import ayuntamiento.vehiculos.model.Vehicle;

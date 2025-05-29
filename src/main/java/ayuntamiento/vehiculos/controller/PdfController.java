@@ -3,6 +3,7 @@ package ayuntamiento.vehiculos.controller;
 import ayuntamiento.vehiculos.common.PropertiesUtil;
 import ayuntamiento.vehiculos.exception.ControledException;
 import ayuntamiento.vehiculos.model.Vehicle;
+import ayuntamiento.vehiculos.model.Vehicle.VehicleType;
 import ayuntamiento.vehiculos.service.PDFService;
 import ayuntamiento.vehiculos.service.VehicleService;
 
@@ -17,6 +18,7 @@ import java.util.Arrays;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextField;
 import javafx.stage.DirectoryChooser;
@@ -33,9 +35,11 @@ import javafx.stage.DirectoryChooser;
 public class PdfController extends BaseController implements Initializable {
 
     @FXML
-    private ChoiceBox boxPDF;
+    private ChoiceBox vehicleTypePDF;
     @FXML
-    private ChoiceBox typePDF;
+    private ChoiceBox documentTypePDF;
+    @FXML
+    private CheckBox onlyNotiCB;
     @FXML
     private TextField namePDF;
     @FXML
@@ -59,13 +63,13 @@ public class PdfController extends BaseController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();
 
-        boxPDF.getItems().add("Todos");
-        boxPDF.getItems().addAll(Arrays.asList(Vehicle.VehicleType.values()));
-        boxPDF.getSelectionModel().selectFirst();
+        vehicleTypePDF.getItems().add("Todos");
+        vehicleTypePDF.getItems().addAll(Arrays.asList(Vehicle.VehicleType.values()));
+        vehicleTypePDF.getSelectionModel().selectFirst();
 
-        typePDF.getItems().addAll("Notificaciones", "Listado", "Todo");
-        typePDF.getSelectionModel().selectFirst();
-        typePDF.setOnAction((event) -> {
+        documentTypePDF.getItems().addAll("Notificaciones", "Listado", "Todo");
+        documentTypePDF.getSelectionModel().selectFirst();
+        documentTypePDF.setOnAction((event) -> {
             changePDFName();
         });
 
@@ -119,13 +123,29 @@ public class PdfController extends BaseController implements Initializable {
                     "PDFController - printPDF"));
         } else {
             try {
-                String typeSelected = boxPDF.getValue().toString();
-                switch (typeSelected) {
-                    case "Todos" -> {
-                        pdf.printAll(namePDF.getText(), dirPDF.getText(), typePDF.getValue().toString());
+                if (onlyNotiCB.isSelected()) {
+                    if (vehicleS.findByWarning().isEmpty()) {
+                        info("No existen vehículos con alguna notificación", false);
+                    } else {
+                        pdf.printNotification(namePDF.getText(), dirPDF.getText(), documentTypePDF.getValue().toString());
                     }
-                    default -> {
-                        pdf.printType(namePDF.getText(), dirPDF.getText(), typeSelected, typePDF.getValue().toString());
+                } else {
+                    String typeSelected = vehicleTypePDF.getValue().toString();
+                    switch (typeSelected) {
+                        case "Todos" -> {
+                            if (vehicleS.findAll().isEmpty()) {
+                                info("No existen vehículos registrados", false);
+                            } else {
+                                pdf.printAll(namePDF.getText(), dirPDF.getText(), documentTypePDF.getValue().toString());
+                            }
+                        }
+                        default -> {
+                            if (vehicleS.findByType(VehicleType.valueOf(typeSelected).ordinal()).isEmpty()) {
+                                info("No existen vehículos registrados de tipo " + typeSelected , false);
+                            } else {
+                                pdf.printType(namePDF.getText(), dirPDF.getText(), typeSelected, documentTypePDF.getValue().toString());
+                            }
+                        }
                     }
                 }
             } catch (ControledException cE) {
@@ -146,15 +166,20 @@ public class PdfController extends BaseController implements Initializable {
         dirPDF.setStyle("");
     }
 
+    @FXML
+    private void selectNotiCB() {
+        vehicleTypePDF.setDisable(!vehicleTypePDF.isDisable());
+    }
+
     /**
      * Cambia el nombre del PDF automáticamente
      */
     @FXML
     private void changePDFName() {
-        if ("Todo".equals((String) typePDF.getValue())) {
+        if ("Todo".equals((String) documentTypePDF.getValue())) {
             namePDF.setText("Informe-Completo-Vehiculos-"
                     + LocalDate.now().format(dateformatter));
-        } else if ("Notificaciones".equals((String) typePDF.getValue())) {
+        } else if ("Notificaciones".equals((String) documentTypePDF.getValue())) {
             namePDF.setText("Notificaciones-Vehiculos-"
                     + LocalDate.now().format(dateformatter));
         } else {

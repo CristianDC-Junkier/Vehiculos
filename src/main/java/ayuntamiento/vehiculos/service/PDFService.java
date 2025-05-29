@@ -33,7 +33,7 @@ import java.time.temporal.ChronoUnit;
  *
  * @author Cristian Delgado Cruz
  * @since 2025-05-20
- * @version 1.1
+ * @version 1.2
  */
 public class PDFService {
 
@@ -53,6 +53,16 @@ public class PDFService {
         vehicleS = new VehicleService();
     }
 
+    /**
+     * Metodo que recoge todos los vehículos y cuenta los que son propiedad
+     * del ayuntamiento, y los que no lo son, mandando a generar el pdf
+     * 
+     * @param name nombre elegido para el documento
+     * @param dir directorio elegido para colocar el documento
+     * @param document tipo de documento (Notificaciones-Lisstado-Todo)
+     * @throws ControledException Excepciones que mostramos al usuario vienen de print
+     * @throws Exception Excepciones que no mostramos al usuario vienen de print
+     */
     public void printAll(String name, String dir, String document) throws ControledException, Exception {
         own = 0;
         rent = 0;
@@ -74,6 +84,16 @@ public class PDFService {
         print(name, dir, "Todos", document);
     }
 
+    /**
+     * Metodo que recoge los vehículos por tipo y manda a generar el pdf.
+     * 
+     * @param name nombre elegido para el documento
+     * @param dir directorio elegido para colocar el documento
+     * @param type titularidad del vehículo por el cual se va a filtrar
+     * @param document tipo de documento (Notificaciones-Lisstado-Todo)
+     * @throws ControledException Excepciones que mostramos al usuario vienen de print
+     * @throws Exception Excepciones que no mostramos al usuario vienen de print
+     */
     public void printType(String name, String dir, String type, String document) throws ControledException, Exception {
         own = 0;
         rent = 0;
@@ -104,6 +124,16 @@ public class PDFService {
         print(name, dir, type, document);
     }
 
+    /**
+     * Metodo que recoge todos los vehículos con notificación y manda a generar
+     * el pdf
+     * 
+     * @param name nombre elegido para el documento
+     * @param dir directorio elegido para colocar el documento
+     * @param document tipo de documento (Notificaciones-Listado-Todo)
+     * @throws ControledException Excepciones que mostramos al usuario vienen de print
+     * @throws Exception Excepciones que no mostramos al usuario vienen de print
+     */
     public void printNotification(String name, String dir, String document) throws ControledException, Exception {
         own = 0;
         rent = 0;
@@ -288,6 +318,8 @@ public class PDFService {
         PdfFont font = PdfFontFactory.createFont(StandardFonts.COURIER);
         canvas.setFontAndSize(font, 8);
         canvas.setFillColor(ColorConstants.BLACK);
+        
+        //canvas.showText(String.format("%-10s", v.getStatus()));
 
         float startY = 0;
         if ("Notificaciones".equals(document)) {

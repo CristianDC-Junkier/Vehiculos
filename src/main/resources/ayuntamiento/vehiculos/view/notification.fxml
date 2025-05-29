@@ -107,8 +107,8 @@
                         <Font name="Trebuchet MS Bold" size="14.0" />
                      </font>
                   </TextField>
-                  <ChoiceBox fx:id="typeTF" minWidth="-Infinity" prefWidth="100.0" />
-                  <ChoiceBox fx:id="statusTF" minWidth="-Infinity" prefHeight="25.0" prefWidth="115.0" />
+                  <ChoiceBox fx:id="typeCB" minWidth="-Infinity" prefWidth="100.0" />
+                  <ChoiceBox fx:id="statusCB" minWidth="-Infinity" prefHeight="25.0" prefWidth="115.0" />
                   <ImageView fitHeight="24.0" fitWidth="24.0" nodeOrientation="INHERIT" onMouseClicked="#resetAllFilters" pickOnBounds="true" preserveRatio="true" scaleX="1.5" scaleY="1.5">
                      <image>
                         <Image url="@../icons/car_clean-filters.png" />

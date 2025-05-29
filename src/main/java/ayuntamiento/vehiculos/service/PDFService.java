@@ -268,7 +268,7 @@ public class PDFService {
 
         String date = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
 
-        float x = 370f;
+        float x = 490f;
         float y = 657f;
         canvas.moveText(x, y);
         canvas.showText(date);
@@ -283,17 +283,17 @@ public class PDFService {
         canvas.setFontAndSize(font, 8);
         canvas.setFillColor(ColorConstants.BLACK);
 
-        float x = 50f;
-        float y = 610f;
+        float x = 38f;
+        float y = 600f;
 
         canvas.moveText(x, y);
         canvas.showText(String.valueOf(total));
-        canvas.moveText(52f, 0);
+        canvas.moveText(42f, 0);
         canvas.showText(String.valueOf(own));
-        canvas.moveText(57f, 0);
+        canvas.moveText(50f, 0);
         canvas.showText(String.valueOf(rent));
 
-        canvas.moveText(150f, 10f);
+        canvas.moveText(280f, 20f);
         canvas.setFillColor(ColorConstants.RED);
         canvas.setFontAndSize(font, 10);
 
@@ -323,9 +323,9 @@ public class PDFService {
 
         float startY = 0;
         if ("Notificaciones".equals(document)) {
-            startY = 550f;
+            startY = 545f;
         } else {
-            startY = 570f;
+            startY = 560f;
         }
 
         float rowHeight = 20.55f;

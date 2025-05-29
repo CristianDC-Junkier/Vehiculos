@@ -127,20 +127,11 @@ public class PDFService {
     private void print(String name, String dir, String type, String document) throws ControledException, Exception {
 
         File templatePDF;
-        InputStream inputStream;
 
         if ("Listado".equals(document)) {
-            templatePDF = copyResourceToTempFile("ayuntamiento/vehiculos/template/info_base.pdf", "plantilla");
-            inputStream = PDFService.class.getClassLoader().getResourceAsStream("ayuntamiento/vehiculos/template/info_base.pdf");
-            templatePDF.deleteOnExit();
+            templatePDF = copyResourceToTempFile("ayuntamiento/vehiculos/template/info_base.pdf", "plantilla");            
         } else {
             templatePDF = copyResourceToTempFile("ayuntamiento/vehiculos/template/notifications_base.pdf", "plantilla");
-            inputStream = PDFService.class.getClassLoader().getResourceAsStream("ayuntamiento/vehiculos/template/notifications_base.pdf");
-            templatePDF.deleteOnExit();
-        }
-
-        if (inputStream == null) {
-            throw new Exception("El PDF no fue encontrado en los recursos internos");
         }
 
         String outFolder = dir + File.separator + name + ".pdf";
@@ -164,6 +155,9 @@ public class PDFService {
             addPage(type, "add", document, pdfDocument, canvas);
         }
 
+        pdfDocument.close();
+        templatePDF.deleteOnExit();
+        
         // Abrir el PDF generado automáticamente
         File pdfFile = new File(outFolder);
 

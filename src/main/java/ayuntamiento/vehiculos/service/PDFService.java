@@ -59,7 +59,7 @@ public class PDFService {
      * 
      * @param name nombre elegido para el documento
      * @param dir directorio elegido para colocar el documento
-     * @param document tipo de documento (Notificaciones-Lisstado-Todo)
+     * @param document tipo de documento (Notificaciones-Listado-Todo)
      * @throws ControledException Excepciones que mostramos al usuario vienen de print
      * @throws Exception Excepciones que no mostramos al usuario vienen de print
      */
@@ -90,7 +90,7 @@ public class PDFService {
      * @param name nombre elegido para el documento
      * @param dir directorio elegido para colocar el documento
      * @param type titularidad del vehículo por el cual se va a filtrar
-     * @param document tipo de documento (Notificaciones-Lisstado-Todo)
+     * @param document tipo de documento (Notificaciones-Listado-Todo)
      * @throws ControledException Excepciones que mostramos al usuario vienen de print
      * @throws Exception Excepciones que no mostramos al usuario vienen de print
      */

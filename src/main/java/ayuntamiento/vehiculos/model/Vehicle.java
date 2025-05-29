@@ -13,7 +13,6 @@ import java.time.format.DateTimeFormatter;
  * @version 1.2
  */
 public class Vehicle {
-// SI LA FECHA ESTA MAL FORMATEADA DA ERROR
 
     private long id;
     private String numplate;

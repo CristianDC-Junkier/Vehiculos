@@ -256,6 +256,8 @@ public class VehicleController extends BaseController implements Initializable {
                     }
                     refreshTable(vehicleTable, vehicleS.findAll());
                 }
+            } catch (ControledException ex) {
+                error(ex);
             } catch (Exception ex) {
                 error(ex);
             }

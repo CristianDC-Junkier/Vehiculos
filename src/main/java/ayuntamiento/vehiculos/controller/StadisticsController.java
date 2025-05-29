@@ -115,7 +115,7 @@ public class StadisticsController extends BaseController implements Initializabl
 
         /* Obtener función clasificadora según el filtro */
         Function<Vehicle, ?> classifier = getClassifierByFilter(filter);
-        
+
 
         /* Map<Clave de agrupación, Map<Categoría, Cuenta>>*/
         Map<String, Map<String, Integer>> dataMap = new HashMap<>();
@@ -317,8 +317,8 @@ public class StadisticsController extends BaseController implements Initializabl
     //**PIECHART**//
     //************//
     /**
-     * Controla la configuración del piechart, añadiendo un label por cada
-     * tipo y valor de enumerado
+     * Controla la configuración del piechart, añadiendo un label por cada tipo
+     * y valor de enumerado
      *
      * @param list Lista de vehiculos para configurar el chart de seguros
      */
@@ -383,12 +383,11 @@ public class StadisticsController extends BaseController implements Initializabl
     //***LABELS***//
     //************//
     /**
-     * Controla la recargar de los labels
-     * Se calculan el total de los vehiculos por tipo elegido
-     * Se calcula la media de vehiculos por tipo elegido
-     * Se calcula la cantidad en porcentaje de coches que su ultimo chekeo
-     * fue hace 1 año o más de 1 año
-     * Se calcula la cantidad en porcentaje de vehiculos que están en uso
+     * Controla la recargar de los labels Se calculan el total de los vehiculos
+     * por tipo elegido Se calcula la media de vehiculos por tipo elegido Se
+     * calcula la cantidad en porcentaje de coches que su ultimo chekeo fue hace
+     * 1 año o más de 1 año Se calcula la cantidad en porcentaje de vehiculos
+     * que están en uso
      */
     private void rechargeLabels() {
         int filteredVehiclesCount = 0;
@@ -401,7 +400,9 @@ public class StadisticsController extends BaseController implements Initializabl
 
             if (matches) {
                 filteredVehiclesCount++;
-                totalKms += v.getKms_last_check();
+                if (v.getKms_last_check() != null) {
+                    totalKms += v.getKms_last_check();
+                }
             }
 
             if (matches) {
@@ -427,16 +428,15 @@ public class StadisticsController extends BaseController implements Initializabl
         useVehicles.setText(percentUse + "%");
     }
 
-    
     //************//
     //****UTIL****//
     //************//
     /**
-     * Metodo que llaman los diferentes gráficos cuando se hace click en alguno 
-     * de sus nodos de datos (el tipo de nodo depende del filtro), para recalibrar 
-     * los datos por ese valor
-     * 
-     * @param valueStr el nombre nodo elegido 
+     * Metodo que llaman los diferentes gráficos cuando se hace click en alguno
+     * de sus nodos de datos (el tipo de nodo depende del filtro), para
+     * recalibrar los datos por ese valor
+     *
+     * @param valueStr el nombre nodo elegido
      */
     private void onFilterValueClick(String valueStr) {
         /* Si ya está seleccionado el mismo valor, se deselecciona y muestra todo*/
@@ -516,8 +516,8 @@ public class StadisticsController extends BaseController implements Initializabl
      * dependiendo de la fecha
      *
      * @param date Fecha por la que calcular los días
-     * @return valor a tratar: null(4), Mayor a 730 dias(0), 
-     * Mayor a 365 dias(1), Mayor a 180 dias(2) y otro (3)
+     * @return valor a tratar: null(4), Mayor a 730 dias(0), Mayor a 365
+     * dias(1), Mayor a 180 dias(2) y otro (3)
      */
     private int getCategoryByDate(LocalDate date) {
         if (date == null) {
@@ -538,8 +538,8 @@ public class StadisticsController extends BaseController implements Initializabl
     }
 
     /**
-     * Metodo que recupera por que valor se va a clasificar los vehículos 
-     * 
+     * Metodo que recupera por que valor se va a clasificar los vehículos
+     *
      * @param filter Indica el valor del filtro, pudiendose ser dos;
      * @return retorna la función de clasificación
      */
@@ -555,6 +555,7 @@ public class StadisticsController extends BaseController implements Initializabl
     /**
      * Metodo que devuelve si el vehículo elegido cumple con las características
      * del filtro actual
+     *
      * @param v el vehículo a comprobar
      * @return si hace match o no
      */
@@ -573,7 +574,7 @@ public class StadisticsController extends BaseController implements Initializabl
     /**
      * Metodo que respecto a un función para clasificar y una lista de vehículos
      * devuelve el mapa con el enumerado y el recuento de los valores.
-     * 
+     *
      * @param <T> Valor que puede ser cualquiera de los enumerados
      * @param classifier función que extrae los valores del enumerado
      * @param list la lista a contar

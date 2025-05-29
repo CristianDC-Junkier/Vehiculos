@@ -26,8 +26,6 @@ import java.io.OutputStream;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 /**
  * Clase que se encarga del comportamiento del pdf, de la escritura del mismo y
@@ -72,6 +70,7 @@ public class PDFService {
                 rent++;
             }
         });
+
         print(name, dir, "Todos", document);
     }
 
@@ -350,8 +349,11 @@ public class PDFService {
                 canvas.showText(v.getInsurance());
 
                 canvas.moveText(columnX[6] - columnX[5], 0);
-                canvas.showText(v.getKms_last_check().toString() + " Km");
-
+                if (v.getKms_last_check() != null) {
+                    canvas.showText(v.getKms_last_check().toString() + " Km");
+                } else {
+                    canvas.showText("");
+                }
                 canvas.moveText(columnX[7] - columnX[6], 0);
                 canvas.showText(v.getLast_check());
             } else {
@@ -430,7 +432,11 @@ public class PDFService {
                 canvas.showText(v.getInsurance());
 
                 canvas.moveText(columnX[6] - columnX[5], 0);
-                canvas.showText(v.getKms_last_check().toString() + " Km");
+                if (v.getKms_last_check() != null) {
+                    canvas.showText(v.getKms_last_check().toString() + " Km");
+                } else {
+                    canvas.showText("");
+                }
 
                 canvas.moveText(columnX[7] - columnX[6], 0);
                 canvas.showText(v.getLast_check());
@@ -491,7 +497,7 @@ public class PDFService {
             case 1 ->
                 "Rev";
             default ->
-                "";  
+                "";
         };
     }
 

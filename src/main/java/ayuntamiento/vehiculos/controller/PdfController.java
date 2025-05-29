@@ -4,6 +4,7 @@ import ayuntamiento.vehiculos.common.PropertiesUtil;
 import ayuntamiento.vehiculos.exception.ControledException;
 import ayuntamiento.vehiculos.model.Vehicle;
 import ayuntamiento.vehiculos.service.PDFService;
+import ayuntamiento.vehiculos.service.VehicleService;
 
 import java.io.File;
 import java.net.URL;
@@ -21,10 +22,10 @@ import javafx.scene.control.TextField;
 import javafx.stage.DirectoryChooser;
 
 /**
- * Clase  que se encarga del control de la vista de creación de pdfs
- * así como de comprobar que la carpeta donde se va a crear, y el nombre
- * del fichero, son correctos.
- * 
+ * Clase que se encarga del control de la vista de creación de pdfs así como de
+ * comprobar que la carpeta donde se va a crear, y el nombre del fichero, son
+ * correctos.
+ *
  * @author Cristian Delgado Cruz
  * @since 2025-05-19
  * @version 1.1
@@ -49,17 +50,17 @@ public class PdfController extends BaseController implements Initializable {
     static {
         pdf = new PDFService();
     }
-    
+
     /**
-     * Metodo que permite al usuario elegir una carpeta para colocar
-     * los pdf creados
+     * Metodo que permite al usuario elegir una carpeta para colocar los pdf
+     * creados
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();
 
         boxPDF.getItems().add("Todos");
-        boxPDF.getItems().setAll(Arrays.asList(Vehicle.VehicleType.values()));
+        boxPDF.getItems().addAll(Arrays.asList(Vehicle.VehicleType.values()));
         boxPDF.getSelectionModel().selectFirst();
 
         typePDF.getItems().addAll("Notificaciones", "Listado", "Todo");
@@ -77,8 +78,8 @@ public class PdfController extends BaseController implements Initializable {
     }
 
     /**
-     * Metodo que permite al usuario elegir una carpeta para colocar
-     * los pdf creados
+     * Metodo que permite al usuario elegir una carpeta para colocar los pdf
+     * creados
      */
     @FXML
     private void choosefolderPDF() {
@@ -100,11 +101,13 @@ public class PdfController extends BaseController implements Initializable {
     }
 
     /**
-     * Metodo que imprime el pdf, o muestra el error según donde el usuario
-     * se equivocó
+     * Metodo que imprime el pdf, o muestra el error según donde el usuario se
+     * equivocó
      */
     @FXML
     private void printPDF() {
+
+        VehicleService vehicleS = new VehicleService();
 
         if (isNotValidFileName()) {
             namePDF.setStyle(errorStyle);
@@ -116,16 +119,16 @@ public class PdfController extends BaseController implements Initializable {
                     "PDFController - printPDF"));
         } else {
             try {
-                String typeSelected = (String) boxPDF.getValue();
+                String typeSelected = boxPDF.getValue().toString();
                 switch (typeSelected) {
-                    case "Todos" ->
-                        pdf.printAll(namePDF.getText(), dirPDF.getText(), (String) typePDF.getValue());
-                    case "Notificados" ->
-                        pdf.printNotification(namePDF.getText(), dirPDF.getText(), (String) typePDF.getValue());
-                    default ->
-                        pdf.printType(namePDF.getText(), dirPDF.getText(), typeSelected, (String) typePDF.getValue());
+                    case "Todos" -> {
+                        pdf.printAll(namePDF.getText(), dirPDF.getText(), typePDF.getValue().toString());
+                    }
+                    default -> {
+                        pdf.printType(namePDF.getText(), dirPDF.getText(), typeSelected, typePDF.getValue().toString());
+                    }
                 }
-            }catch (ControledException cE) {
+            } catch (ControledException cE) {
                 error(cE);
             } catch (Exception ex) {
                 error(ex);

@@ -55,7 +55,7 @@
                </HBox.margin>
             </Label>
             <Pane HBox.hgrow="ALWAYS" />
-            <Label fx:id="users" style="-fx-cursor: hand;" styleClass="privacity" stylesheets="@../styles/global.css" textAlignment="CENTER">
+            <Label fx:id="users" onMouseClicked="#userspanel" style="-fx-cursor: hand;" styleClass="privacity" stylesheets="@../styles/global.css" textAlignment="CENTER">
                <font>
                   <Font name="Trebuchet MS Bold" size="12.0" />
                </font>
@@ -109,9 +109,9 @@
                   </TextField>
                   <ChoiceBox fx:id="typeTF" minWidth="-Infinity" prefWidth="100.0" />
                   <ChoiceBox fx:id="statusTF" minWidth="-Infinity" prefHeight="25.0" prefWidth="115.0" />
-                  <ImageView fitHeight="24.0" fitWidth="24.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="24.0" fitWidth="24.0" nodeOrientation="INHERIT" onMouseClicked="#resetAllFilters" pickOnBounds="true" preserveRatio="true" scaleX="1.5" scaleY="1.5">
                      <image>
-                        <Image url="@../icons/notification_search.png" />
+                        <Image url="@../icons/car_clean-filters.png" />
                      </image>
                   </ImageView>
                </children>

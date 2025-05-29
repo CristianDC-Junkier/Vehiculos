@@ -136,8 +136,8 @@ public class VehicleController extends BaseController implements Initializable {
     }
 
     /**
-     * Este metodo sirve para colocar y descolocar las columnas de destination
-     * y allocation
+     * Este metodo sirve para colocar y descolocar las columnas de destination y
+     * allocation
      */
     @FXML
     private void destinationTBChange() {
@@ -154,7 +154,7 @@ public class VehicleController extends BaseController implements Initializable {
     }
 
     /**
-     * Este metodo sirve para colocar y descolocar las columnas de 
+     * Este metodo sirve para colocar y descolocar las columnas de
      * last_checkColumn y km_lastCheckTF
      */
     @FXML
@@ -233,9 +233,9 @@ public class VehicleController extends BaseController implements Initializable {
 
     /**
      * Este metodo sirve para llamar a ActionVehicleController, donde mode es si
-     * se pulso el botón de añadir(0) o modificar(1), en caso de que fuera 
+     * se pulso el botón de añadir(0) o modificar(1), en caso de que fuera
      * modificar se debe haber seleccionado un vehiculo
-     * 
+     *
      * @param mode comprueba si fue llamado desde añadir(0) o modificar(1)
      */
     public void showActionDialog(int mode) {
@@ -310,6 +310,24 @@ public class VehicleController extends BaseController implements Initializable {
                 .collect(Collectors.toList());
 
         refreshTable(vehicleTable, filtered);
+    }
+
+    @FXML
+    private void resetAllFilters() {
+        vehicleTF.setText("");
+        numplateTF.setText("");
+        destinationTF.setText("");
+        km_lastCheckTF.setText("");
+
+        typeCB.setValue(typeCB.getItems().get(0));
+        statusCB.setValue(statusCB.getItems().get(0));
+        
+        lastCheckDP.setValue(null);
+        itv_rentDP.setValue(null);
+        insuranceDP.setValue(null);
+        
+        applyAllFilters();
+
     }
 
 }

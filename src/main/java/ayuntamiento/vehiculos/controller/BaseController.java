@@ -57,7 +57,7 @@ public abstract class BaseController {
         ErrorController.showErrorDialog(parentStage,
                 "Ocurrio un error inesperado, "
                 + "intentelo de nuevo más tarde, "
-                + "o pongase en contacto con los ténicos");
+                + "o pongase en contacto con los técnicos");
         log("Error No Controlado - " + getPage() + ": \n" + ex.getMessage());
     }
 

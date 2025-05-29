@@ -48,9 +48,9 @@ public class NotificationController extends BaseController implements Initializa
     @FXML
     private TextField numplateTF;
     @FXML
-    private ChoiceBox typeTF;
+    private ChoiceBox typeCB;
     @FXML
-    private ChoiceBox statusTF;
+    private ChoiceBox statusCB;
 
     public NotificationController() {
         notificationS = new NotificationService();
@@ -74,29 +74,29 @@ public class NotificationController extends BaseController implements Initializa
         amount.setText("Total de Notificaciones: " + notificationS.getNumberOfNotifications());
 
         /* Filtro de tipo */
-        typeTF.getItems().add("Todos");
+        typeCB.getItems().add("Todos");
         for (Vehicle.VehicleType t : Vehicle.VehicleType.values()) {
-            typeTF.getItems().add(t.toString());
+            typeCB.getItems().add(t.toString());
         }
-        typeTF.getSelectionModel().selectFirst();
+        typeCB.getSelectionModel().selectFirst();
         
-        typeTF.valueProperty().addListener((obs, oldType, newType) -> applyAllFilters());
+        typeCB.valueProperty().addListener((obs, oldType, newType) -> applyAllFilters());
 
         /* Filtro de estado */
-        statusTF.getItems().add("Todos");
+        statusCB.getItems().add("Todos");
         for (Vehicle.VehicleStatus t : Vehicle.VehicleStatus.values()) {
-            statusTF.getItems().add(t.toString());
+            statusCB.getItems().add(t.toString());
         }
-        statusTF.getSelectionModel().selectFirst();
+        statusCB.getSelectionModel().selectFirst();
 
-        statusTF.valueProperty().addListener((obs, oldType, newType) -> applyAllFilters());
+        statusCB.valueProperty().addListener((obs, oldType, newType) -> applyAllFilters());
     }
 
     @FXML
     private void applyAllFilters() {
         String plateText = numplateTF.getText() != null ? numplateTF.getText().toLowerCase().trim() : "";
-        String selectedType = typeTF.getValue() != null ? typeTF.getValue().toString() : "Todos";
-        String selectedStatus = statusTF.getValue() != null ? statusTF.getValue().toString() : "Todos";
+        String selectedType = typeCB.getValue() != null ? typeCB.getValue().toString() : "Todos";
+        String selectedStatus = statusCB.getValue() != null ? statusCB.getValue().toString() : "Todos";
 
         List<Notification> filtered = notifications.stream()
                 .filter(n -> plateText.isEmpty()
@@ -108,6 +108,14 @@ public class NotificationController extends BaseController implements Initializa
                 .collect(Collectors.toList());
 
         refreshTable(notificationTable, filtered);
+    }
+    
+    @FXML
+    private void resetAllFilters() {
+        numplateTF.setText("");
+        
+        typeCB.setValue(typeCB.getItems().get(0));
+        statusCB.setValue(typeCB.getItems().get(0));
     }
 
 }

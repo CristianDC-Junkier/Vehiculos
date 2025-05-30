@@ -26,6 +26,8 @@ import java.io.OutputStream;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Clase que se encarga del comportamiento del pdf, de la escritura del mismo y
@@ -40,6 +42,7 @@ public class PDFService {
     private int total;
     private int own;
     private int rent;
+    private Map<Vehicle.VehicleStatus, Integer> statusVehicle;
 
     private final static VehicleService vehicleS;
     private List<Vehicle> vehiclesList;
@@ -54,16 +57,18 @@ public class PDFService {
     }
 
     /**
-     * Metodo que recoge todos los vehículos y cuenta los que son propiedad
-     * del ayuntamiento, y los que no lo son, mandando a generar el pdf
-     * 
+     * Metodo que recoge todos los vehículos y cuenta los que son propiedad del
+     * ayuntamiento, y los que no lo son, mandando a generar el pdf
+     *
      * @param name nombre elegido para el documento
      * @param dir directorio elegido para colocar el documento
-     * @param document tipo de documento (Notificaciones-Lisstado-Todo)
-     * @throws ControledException Excepciones que mostramos al usuario vienen de print
+     * @param document tipo de documento (Notificaciones-Listado-Todo)
+     * @throws ControledException Excepciones que mostramos al usuario vienen de
+     * print
      * @throws Exception Excepciones que no mostramos al usuario vienen de print
      */
     public void printAll(String name, String dir, String document) throws ControledException, Exception {
+        statusVehicle = new HashMap<>();
         own = 0;
         rent = 0;
 
@@ -79,6 +84,7 @@ public class PDFService {
             } else {
                 rent++;
             }
+            statusVehicle.put(v.getStatus(), statusVehicle.getOrDefault(v.getStatus(), 0) + 1);
         });
 
         print(name, dir, "Todos", document);
@@ -86,15 +92,17 @@ public class PDFService {
 
     /**
      * Metodo que recoge los vehículos por tipo y manda a generar el pdf.
-     * 
+     *
      * @param name nombre elegido para el documento
      * @param dir directorio elegido para colocar el documento
      * @param type titularidad del vehículo por el cual se va a filtrar
-     * @param document tipo de documento (Notificaciones-Lisstado-Todo)
-     * @throws ControledException Excepciones que mostramos al usuario vienen de print
+     * @param document tipo de documento (Notificaciones-Listado-Todo)
+     * @throws ControledException Excepciones que mostramos al usuario vienen de
+     * print
      * @throws Exception Excepciones que no mostramos al usuario vienen de print
      */
     public void printType(String name, String dir, String type, String document) throws ControledException, Exception {
+        statusVehicle = new HashMap<>();
         own = 0;
         rent = 0;
 
@@ -120,6 +128,7 @@ public class PDFService {
             } else {
                 rent++;
             }
+            statusVehicle.put(v.getStatus(), statusVehicle.getOrDefault(v.getStatus(), 0) + 1);
         });
         print(name, dir, type, document);
     }
@@ -127,14 +136,16 @@ public class PDFService {
     /**
      * Metodo que recoge todos los vehículos con notificación y manda a generar
      * el pdf
-     * 
+     *
      * @param name nombre elegido para el documento
      * @param dir directorio elegido para colocar el documento
      * @param document tipo de documento (Notificaciones-Listado-Todo)
-     * @throws ControledException Excepciones que mostramos al usuario vienen de print
+     * @throws ControledException Excepciones que mostramos al usuario vienen de
+     * print
      * @throws Exception Excepciones que no mostramos al usuario vienen de print
      */
     public void printNotification(String name, String dir, String document) throws ControledException, Exception {
+        statusVehicle = new HashMap<>();
         own = 0;
         rent = 0;
 
@@ -150,6 +161,7 @@ public class PDFService {
             } else {
                 rent++;
             }
+            statusVehicle.put(v.getStatus(), statusVehicle.getOrDefault(v.getStatus(), 0) + 1);
         });
         print(name, dir, "Notificados", document);
     }
@@ -159,7 +171,7 @@ public class PDFService {
         File templatePDF;
 
         if ("Listado".equals(document)) {
-            templatePDF = copyResourceToTempFile("ayuntamiento/vehiculos/template/info_base.pdf", "plantilla");            
+            templatePDF = copyResourceToTempFile("ayuntamiento/vehiculos/template/info_base.pdf", "plantilla");
         } else {
             templatePDF = copyResourceToTempFile("ayuntamiento/vehiculos/template/notifications_base.pdf", "plantilla");
         }
@@ -187,7 +199,7 @@ public class PDFService {
 
         pdfDocument.close();
         templatePDF.deleteOnExit();
-        
+
         // Abrir el PDF generado automáticamente
         File pdfFile = new File(outFolder);
 
@@ -283,15 +295,30 @@ public class PDFService {
         canvas.setFontAndSize(font, 8);
         canvas.setFillColor(ColorConstants.BLACK);
 
-        float x = 38f;
         float y = 600f;
+        
+        // ESTO PRIMERO
+        //canvas.showText(String.format("%-10s", v.getStatus()));
+        
+        float[] columnX = new float[]{
+            38f, 42f, 50f, 40f, 40f, 40f, 40f, 40f};
 
-        canvas.moveText(x, y);
+        canvas.moveText(columnX[0], y);
         canvas.showText(String.valueOf(total));
-        canvas.moveText(42f, 0);
+        canvas.moveText(columnX[1], 0);
         canvas.showText(String.valueOf(own));
-        canvas.moveText(50f, 0);
+        canvas.moveText(columnX[2], 0);
         canvas.showText(String.valueOf(rent));
+        canvas.moveText(columnX[3], 0);
+        canvas.showText(String.valueOf(statusVehicle.getOrDefault(Vehicle.VehicleStatus.Buen_Estado, 0)));
+        canvas.moveText(columnX[4], 0);
+        canvas.showText(String.valueOf(statusVehicle.getOrDefault(Vehicle.VehicleStatus.Mal_Estado, 0)));
+        canvas.moveText(columnX[5], 0);
+        canvas.showText(String.valueOf(statusVehicle.getOrDefault(Vehicle.VehicleStatus.Averiado, 0)));
+        canvas.moveText(columnX[6], 0);
+        canvas.showText(String.valueOf(statusVehicle.getOrDefault(Vehicle.VehicleStatus.Reparado, 0)));
+        canvas.moveText(columnX[7], 0);
+        canvas.showText(String.valueOf(statusVehicle.getOrDefault(Vehicle.VehicleStatus.Fuera_de_Servicio, 0)));
 
         canvas.moveText(280f, 20f);
         canvas.setFillColor(ColorConstants.RED);
@@ -318,10 +345,9 @@ public class PDFService {
         PdfFont font = PdfFontFactory.createFont(StandardFonts.COURIER);
         canvas.setFontAndSize(font, 8);
         canvas.setFillColor(ColorConstants.BLACK);
-        
-        //canvas.showText(String.format("%-10s", v.getStatus()));
 
-        float startY = 0;
+        
+        float startY;
         if ("Notificaciones".equals(document)) {
             startY = 545f;
         } else {

@@ -116,6 +116,8 @@ public class NotificationController extends BaseController implements Initializa
         
         typeCB.setValue(typeCB.getItems().get(0));
         statusCB.setValue(typeCB.getItems().get(0));
+        
+        applyAllFilters();
     }
 
 }

@@ -4,7 +4,9 @@ import ayuntamiento.vehiculos.exception.ControledException;
 import ayuntamiento.vehiculos.model.Vehicle;
 
 import com.itextpdf.io.font.constants.StandardFonts;
+import com.itextpdf.kernel.colors.Color;
 import com.itextpdf.kernel.colors.ColorConstants;
+import com.itextpdf.kernel.colors.DeviceRgb;
 import com.itextpdf.kernel.font.PdfFont;
 import com.itextpdf.kernel.font.PdfFontFactory;
 import com.itextpdf.kernel.pdf.PdfDocument;
@@ -48,6 +50,13 @@ public class PDFService {
     private List<Vehicle> vehiclesList;
     private List<Vehicle> firstPageVehicles;
     private List<Vehicle> remainingVehicles;
+
+    private final Color[] COLORS = new Color[]{
+        ColorConstants.BLACK,
+        ColorConstants.WHITE,
+        ColorConstants.RED,
+        new DeviceRgb(0, 100, 0) 
+    };
 
     private final int numVehInitialPage = 22;
     private final int numVehNextPage = 27;
@@ -276,7 +285,7 @@ public class PDFService {
         canvas.beginText();
         PdfFont font = PdfFontFactory.createFont(StandardFonts.HELVETICA_BOLD);
         canvas.setFontAndSize(font, 12);
-        canvas.setFillColor(ColorConstants.WHITE);
+        canvas.setFillColor(COLORS[1]);
 
         String date = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
 
@@ -293,7 +302,7 @@ public class PDFService {
 
         PdfFont font = PdfFontFactory.createFont(StandardFonts.HELVETICA_BOLD);
         canvas.setFontAndSize(font, 10);
-        canvas.setFillColor(ColorConstants.BLACK);
+        canvas.setFillColor(COLORS[0]);
 
         float y = 602f;
 
@@ -318,7 +327,7 @@ public class PDFService {
         canvas.showText(String.valueOf(statusVehicle.getOrDefault(Vehicle.VehicleStatus.Fuera_de_Servicio, 0)));
 
         canvas.moveText(columnX[8] - columnX[7], 16f);
-        canvas.setFillColor(ColorConstants.RED);
+        canvas.setFillColor(COLORS[2]);
 
         switch (type) {
             case "Propiedad" ->
@@ -338,7 +347,7 @@ public class PDFService {
     private void writeTable(PdfCanvas canvas, String document) throws IOException {
         PdfFont font = PdfFontFactory.createFont(StandardFonts.COURIER);
         canvas.setFontAndSize(font, 8);
-        canvas.setFillColor(ColorConstants.BLACK);
+        canvas.setFillColor(COLORS[0]);
 
         float startY;
         if ("Notificaciones".equals(document)) {
@@ -380,20 +389,20 @@ public class PDFService {
                 canvas.showText(getWarning(wType));
 
                 if (wType == 7 || wType == 6 || wType == 5 || wType == 3) {
-                    canvas.setFillColor(ColorConstants.RED);
+                    canvas.setFillColor(COLORS[0]);
                 }
                 canvas.moveText(columnX[4] - columnX[3], 0);
                 canvas.showText(v.getItv_rent());
 
                 if (wType == 7 || wType == 6 || wType == 4 || wType == 2) {
-                    canvas.setFillColor(ColorConstants.RED);
+                    canvas.setFillColor(COLORS[2]);
                 } else {
-                    canvas.setFillColor(ColorConstants.BLACK);
+                    canvas.setFillColor(COLORS[0]);
                 }
                 canvas.moveText(columnX[5] - columnX[4], 0);
                 canvas.showText(v.getInsurance());
 
-                canvas.setFillColor(ColorConstants.BLACK);
+                canvas.setFillColor(COLORS[0]);
                 canvas.moveText(columnX[6] - columnX[5], 0);
                 if (v.getKms_last_check() != null) {
                     canvas.showText(v.getKms_last_check().toString() + " Km");
@@ -401,13 +410,13 @@ public class PDFService {
                     canvas.showText("");
                 }
                 if (wType == 7 || wType == 5 || wType == 4 || wType == 1) {
-                    canvas.setFillColor(ColorConstants.RED);
+                    canvas.setFillColor(COLORS[2]);
                 } else if (v.getLast_CheckDate() != null
                         && ChronoUnit.DAYS.between(LocalDate.now(),
                                 v.getLast_CheckDate()) > 0) {
-                    canvas.setFillColor(ColorConstants.GREEN);
+                    canvas.setFillColor(COLORS[3]);
                 } else {
-                    canvas.setFillColor(ColorConstants.BLACK);
+                    canvas.setFillColor(COLORS[0]);
                 }
                 canvas.moveText(columnX[7] - columnX[6], 0);
                 canvas.showText(v.getLast_check());
@@ -423,7 +432,7 @@ public class PDFService {
             }
 
             canvas.endText();
-            canvas.setFillColor(ColorConstants.BLACK);
+            canvas.setFillColor(COLORS[0]);
             y -= rowHeight;
         }
     }
@@ -431,7 +440,7 @@ public class PDFService {
     private void writeAddTable(PdfCanvas canvas, List<Vehicle> pageVehicles, String document) throws IOException {
         PdfFont font = PdfFontFactory.createFont(StandardFonts.COURIER);
         canvas.setFontAndSize(font, 8);
-        canvas.setFillColor(ColorConstants.BLACK);
+        canvas.setFillColor(COLORS[0]);
 
         float startY;
         if ("Notificaciones".equals(document)) {
@@ -473,20 +482,20 @@ public class PDFService {
                 canvas.showText(getWarning(wType));
 
                 if (wType == 7 || wType == 6 || wType == 5 || wType == 3) {
-                    canvas.setFillColor(ColorConstants.RED);
+                    canvas.setFillColor(COLORS[2]);
                 }
                 canvas.moveText(columnX[4] - columnX[3], 0);
                 canvas.showText(v.getItv_rent());
 
                 if (wType == 7 || wType == 6 || wType == 4 || wType == 2) {
-                    canvas.setFillColor(ColorConstants.RED);
+                    canvas.setFillColor(COLORS[2]);
                 } else {
-                    canvas.setFillColor(ColorConstants.BLACK);
+                    canvas.setFillColor(COLORS[0]);
                 }
                 canvas.moveText(columnX[5] - columnX[4], 0);
                 canvas.showText(v.getInsurance());
 
-                canvas.setFillColor(ColorConstants.BLACK);
+                canvas.setFillColor(COLORS[0]);
                 canvas.moveText(columnX[6] - columnX[5], 0);
                 if (v.getKms_last_check() != null) {
                     canvas.showText(v.getKms_last_check().toString() + " Km");
@@ -494,13 +503,13 @@ public class PDFService {
                     canvas.showText("");
                 }
                 if (wType == 7 || wType == 5 || wType == 4 || wType == 1) {
-                    canvas.setFillColor(ColorConstants.RED);
+                    canvas.setFillColor(COLORS[2]);
                 } else if (v.getLast_CheckDate() != null
                         && ChronoUnit.DAYS.between(LocalDate.now(),
                                 v.getLast_CheckDate()) > 0) {
-                    canvas.setFillColor(ColorConstants.GREEN);
+                    canvas.setFillColor(COLORS[3]);
                 } else {
-                    canvas.setFillColor(ColorConstants.BLACK);
+                    canvas.setFillColor(COLORS[0]);
                 }
                 canvas.moveText(columnX[7] - columnX[6], 0);
                 canvas.showText(v.getLast_check());
@@ -516,7 +525,7 @@ public class PDFService {
             }
 
             canvas.endText();
-            canvas.setFillColor(ColorConstants.BLACK);
+            canvas.setFillColor(COLORS[0]);
             y -= rowHeight;
         }
     }

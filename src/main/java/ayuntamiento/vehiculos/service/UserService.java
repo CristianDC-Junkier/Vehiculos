@@ -120,6 +120,9 @@ public class UserService {
         boolean deleted;
         deleted = userDAO.delete(entity);
         if (deleted) {
+            if(userLog.getId() == entity.getId()){
+                userLog = null;
+            }
             usersList.remove(entity);
         }
         return deleted;

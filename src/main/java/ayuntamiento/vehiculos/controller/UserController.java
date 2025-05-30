@@ -191,7 +191,7 @@ public class UserController extends BaseController implements Initializable {
                 if (userS.delete(userTable.getSelectionModel().getSelectedItem())) {
                     info("El Usuario fue eliminado con éxito", false);
                     refreshTable(userTable, userS.findAll());
-                    if (UserService.getUsuarioLog().getId() == userTable.getSelectionModel().getSelectedItem().getId()) {
+                    if (UserService.getUsuarioLog() == null) {
                         ManagerUtil.reload();
                     }
                 } else {

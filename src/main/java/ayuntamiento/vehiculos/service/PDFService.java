@@ -55,7 +55,7 @@ public class PDFService {
         ColorConstants.BLACK,
         ColorConstants.WHITE,
         ColorConstants.RED,
-        new DeviceRgb(0, 100, 0) 
+        new DeviceRgb(0, 150, 80)
     };
 
     private final int numVehInitialPage = 22;
@@ -175,6 +175,17 @@ public class PDFService {
         print(name, dir, "Notificados", document);
     }
 
+    /**
+     * Función principal que se encarga de controlar los valores que le llegan
+     * para llamar a las demás funciones y contruir el documento
+     * 
+     * @param name Nombre del PDF
+     * @param dir Dirección de la carpeta
+     * @param type Tipo de los vehiculos (Propiedad/Alquilado/Otro) para el label
+     * @param document Tipo del documento (Todo/Listado/Notificaciones) para elegir la plantilla
+     * @throws ControledException Error Controlado que pasamos hacia arriba
+     * @throws Exception Error No controlado que pasamos hacia arriba
+     */
     private void print(String name, String dir, String type, String document) throws ControledException, Exception {
 
         File templatePDF;
@@ -187,7 +198,7 @@ public class PDFService {
 
         String outFolder = dir + File.separator + name + ".pdf";
 
-        // Crear PdfCanvas para dibujar texto
+        /*Crear PdfCanvas para dibujar texto*/
         PdfDocument pdfDocument = new PdfDocument(
                 new PdfReader(templatePDF),
                 new PdfWriter(outFolder));
@@ -209,7 +220,7 @@ public class PDFService {
         pdfDocument.close();
         templatePDF.deleteOnExit();
 
-        // Abrir el PDF generado automáticamente
+        /*Abrir el PDF generado automáticamente*/
         File pdfFile = new File(outFolder);
 
         if (pdfFile.exists()) {
@@ -225,54 +236,67 @@ public class PDFService {
         }
     }
 
+    /**
+     * Función que añade la página principal y luego llama a las funciones para
+     * escribir en ella en orden.
+     * 
+     * @param type Tipo de los vehiculos (Propiedad/Alquilado/Otro) para el label
+     * @param template Tipo de template que utiliza (add/base)
+     * @param document Tipo de documento que utiliza (Listado/Notificaciones)
+     * @param pdfDocument Documento PDF original, por el cual se añaden páginas
+     * @param canvas PDF donde se escribe
+     * @throws ControledException Error que mostramos al usuario y pasamos hacia arriba
+     * @throws Exception Error que no mostramos al usuario y pasamos hacia arriba
+     */
     private void addPage(String type, String template, String document, PdfDocument pdfDocument, PdfCanvas canvas) throws ControledException, Exception {
         File addTemplate;
 
-        // Añadir las diferentes páginas 
+        /*Añadir las diferentes páginas*/ 
         if ("Notificaciones".equals(document)) {
             try {
                 addTemplate = copyResourceToTempFile("ayuntamiento/vehiculos/template/notifications_" + template + ".pdf", template);
                 addTemplate.deleteOnExit();
-            } catch (IOException ex) {
-                throw new Exception("La plantilla del PDF de notifications_" + template + "no fue encontrado en los recursos internos");
+            } catch (IOException ioE) {
+                throw new Exception("La plantilla del PDF de notifications_" + template + "no fue encontrado en los recursos internos", ioE);
             }
         } else {
             try {
                 addTemplate = copyResourceToTempFile("ayuntamiento/vehiculos/template/info_" + template + ".pdf", template);
                 addTemplate.deleteOnExit();
-            } catch (IOException ex) {
-                throw new Exception("La plantilla del PDF de info_" + template + "no fue encontrado en los recursos internos");
+            } catch (IOException ioE) {
+                throw new Exception("La plantilla del PDF de info_" + template + "no fue encontrado en los recursos internos", ioE);
             }
         }
+        
         if ("add".equals(template)) {
             for (int i = 0; i < remainingVehicles.size(); i += numVehNextPage) {
                 List<Vehicle> pageVehicles = remainingVehicles.subList(
                         i, Math.min(i + numVehNextPage, remainingVehicles.size())
                 );
 
-                // Abrimos la plantilla de página adicional
+                /*Abrimos la plantilla de página adicional*/
                 try (PdfDocument tempAddDoc = new PdfDocument(new PdfReader(addTemplate))) {
                     PdfPage templatePage = tempAddDoc.getPage(1).copyTo(pdfDocument);
                     pdfDocument.addPage(templatePage);
-                } catch (IOException ex) {
-                    throw new Exception("No se puede abrir la plantilla de página adicional");
+                } catch (IOException ioE) {
+                    throw new Exception("No se puede abrir la plantilla de página adicional", ioE);
                 }
 
-                // Obtenemos el canvas de la nueva página añadida
+                /*Obtenemos el canvas de la nueva página añadida*/
                 PdfPage newPage = pdfDocument.getPage(pdfDocument.getNumberOfPages());
                 canvas = new PdfCanvas(newPage);
                 writeAddTable(canvas, pageVehicles, document);
             }
         } else {
-            // Abrimos la plantilla de página adicional
+            /*Abrimos la plantilla de página adicional*/
             try (PdfDocument tempAddDoc = new PdfDocument(new PdfReader(addTemplate))) {
                 PdfPage templatePage = tempAddDoc.getPage(1).copyTo(pdfDocument);
                 pdfDocument.addPage(templatePage);
-            } catch (IOException ex) {
-                throw new Exception("No se puede abrir la plantilla de página principal");
+            } catch (IOException ioE) {
+                throw new Exception("No se puede abrir la plantilla de página principal", ioE);
             }
 
-            // Obtenemos el canvas de la nueva página añadida
+            /*Obtenemos el canvas de la nueva página añadida*/
             PdfPage newPage = pdfDocument.getPage(pdfDocument.getNumberOfPages());
             canvas = new PdfCanvas(newPage);
             writeDate(canvas);
@@ -280,7 +304,13 @@ public class PDFService {
             writeTable(canvas, document);
         }
     }
-
+    
+    /**
+     * Método que escribe la fecha en el pdf
+     * 
+     * @param canvas Pdf sobre el que se escribe
+     * @throws IOException Error al escribir
+     */
     private void writeDate(PdfCanvas canvas) throws IOException {
         canvas.beginText();
         PdfFont font = PdfFontFactory.createFont(StandardFonts.HELVETICA_BOLD);
@@ -297,6 +327,13 @@ public class PDFService {
         canvas.endText();
     }
 
+    /**
+     * Método que escribe la linea inicial de las páginas principales
+     *
+     * @param canvas Página pdf sobre la que se escribirá
+     * @param type Tipo de los vehiculos (Propiedad/Alquilado/Otro)
+     * @throws IOException Error de escritura
+     */
     private void writeLabels(PdfCanvas canvas, String type) throws IOException {
         canvas.beginText();
 
@@ -344,6 +381,13 @@ public class PDFService {
         canvas.endText();
     }
 
+    /**
+     * Método que escribe la tabla principal
+     *
+     * @param canvas Página pdf sobre la que se escribirá
+     * @param document Tipo del documento (Todo/Listado/Notificaciones)
+     * @throws IOException Error de escritura
+     */
     private void writeTable(PdfCanvas canvas, String document) throws IOException {
         PdfFont font = PdfFontFactory.createFont(StandardFonts.COURIER);
         canvas.setFontAndSize(font, 8);
@@ -360,7 +404,7 @@ public class PDFService {
         float y = startY;
         int wType;
 
-        // Posiciones absolutas para cada columna
+        /*Posiciones absolutas para cada columna*/
         float[] columnX;
         if ("Notificaciones".equals(document)) {
             columnX = new float[]{
@@ -437,6 +481,14 @@ public class PDFService {
         }
     }
 
+    /**
+     * Metodo que escribe la tabla de las siguientes páginas a la principal
+     *
+     * @param canvas Página pdf sobre la que se escribirá
+     * @param document Tipo del documento (Todo/Listado/Notificaciones)
+     * @param pageVehicles Lista de Vehículos para escribir
+     * @throws IOException Error de escritura
+     */
     private void writeAddTable(PdfCanvas canvas, List<Vehicle> pageVehicles, String document) throws IOException {
         PdfFont font = PdfFontFactory.createFont(StandardFonts.COURIER);
         canvas.setFontAndSize(font, 8);
@@ -453,7 +505,7 @@ public class PDFService {
         float y = startY;
         int wType;
 
-        // Posiciones absolutas para cada columna
+        /*Posiciones absolutas para cada columna*/
         float[] columnX;
         if ("Notificaciones".equals(document)) {
             columnX = new float[]{
@@ -530,8 +582,17 @@ public class PDFService {
         }
     }
 
-    // Copiar plantilla desde resources a archivo temporal
-    private File copyResourceToTempFile(String resourcePath, String tempFileName) throws IOException {
+    /**
+     * Método que copia plantilla desde resources a archivo temporal para poder 
+     * trabajar con ella
+     * 
+     * @param resourcePath La ruta al archivo de la plantilla
+     * @param tempFileName Nombre temporal del archivo (generado automáticamente)
+     * @return El Fichero temporal
+     * @throws Exception Error de no poder leer el archivo de la ruta especificada 
+     * o derivados
+     */
+    private File copyResourceToTempFile(String resourcePath, String tempFileName) throws Exception {
         InputStream inputStream = PDFService.class
                 .getClassLoader().getResourceAsStream(resourcePath);
         if (inputStream == null) {
@@ -547,11 +608,18 @@ public class PDFService {
             while ((bytesRead = inputStream.read(buffer)) != -1) {
                 out.write(buffer, 0, bytesRead);
             }
+        }catch(Exception ex){
+            throw new Exception("Error al intentar leer los bytes del fichero", ex);
         }
 
         return tempFile;
     }
-
+    /**
+     * Método que evuelve el String del warning asociado
+     * 
+     * @param wType Valor del warning
+     * @return String del warning
+     */
     private String getWarning(int wType) {
         return switch (wType) {
             case 7 ->
@@ -572,7 +640,14 @@ public class PDFService {
                 "";
         };
     }
-
+    /**
+     * Método que calcula los warnings para comunicarlo en la ficha
+     * 
+     * @param itv_rent Fecha del vehículo de la itv o alquiler
+     * @param insurance Fecha del vehículo del seguro
+     * @param lastCheck Fecha del vehículo de la última revisión
+     * @return Valor del filtro
+     */
     private int getWarningType(LocalDate itv_rent, LocalDate insurance, LocalDate lastCheck) {
         LocalDate today = LocalDate.now();
 

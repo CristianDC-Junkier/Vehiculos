@@ -69,9 +69,9 @@ public class UserController extends BaseController implements Initializable {
     }
 
     /**
-     * Metodo que añade un usuario Controla que no se envie un nombre o
-     * clave de un tamaño superior a 16 carácteres, ni tampoco vacio, colocando
-     * el field en rojo si algo falla
+     * Metodo que añade un usuario Controla que no se envie un nombre o clave de
+     * un tamaño superior a 16 carácteres, ni tampoco vacio, colocando el field
+     * en rojo si algo falla
      */
     @FXML
     private void add() {
@@ -118,9 +118,9 @@ public class UserController extends BaseController implements Initializable {
     }
 
     /**
-     * Metodo que modifica un usuario Controla que no se envie un nombre o
-     * clave de un tamaño superior a 16 carácteres, ni tampoco vacio, colocando
-     * el field en rojo si algo falla
+     * Metodo que modifica un usuario Controla que no se envie un nombre o clave
+     * de un tamaño superior a 16 carácteres, ni tampoco vacio, colocando el
+     * field en rojo si algo falla
      */
     @FXML
     private void modify() {
@@ -160,7 +160,7 @@ public class UserController extends BaseController implements Initializable {
                 } else {
                     if (UserService.getUsuarioLog().getId() == userMod.getId()
                             && userMod.getType().ordinal() == 0) {
-                        ManagerUtil.moveTo("profile");
+                        ManagerUtil.reload();
                     } else {
                         info("Usuario, " + userMod.getUsername() + ", modificado con éxito", false);
                         refreshTable(userTable, userS.findAll());
@@ -177,9 +177,8 @@ public class UserController extends BaseController implements Initializable {
     }
 
     /**
-     * Metodo que elimina un usuario, controla que el usuario exista
-     * preguntando si de verdad quieres hacerlo, colocando el field en rojo si
-     * algo falla
+     * Metodo que elimina un usuario, controla que el usuario exista preguntando
+     * si de verdad quieres hacerlo, colocando el field en rojo si algo falla
      */
     @FXML
     private void delete() {
@@ -192,6 +191,9 @@ public class UserController extends BaseController implements Initializable {
                 if (userS.delete(userTable.getSelectionModel().getSelectedItem())) {
                     info("El Usuario fue eliminado con éxito", false);
                     refreshTable(userTable, userS.findAll());
+                    if (UserService.getUsuarioLog().getId() == userTable.getSelectionModel().getSelectedItem().getId()) {
+                        ManagerUtil.reload();
+                    }
                 } else {
                     throw new Exception("El usuario no pudo ser borrado");
                 }

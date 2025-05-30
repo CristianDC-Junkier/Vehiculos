@@ -50,7 +50,7 @@
 }
 
 .switch {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #d46a6a, #a61616);
+    -fx-background-color: linear-gradient(from 0.0% 0.0% to 100.0% 100.0%, #b31217 0.0%, #b31217 0.6729%, #ff0000 50.7402%, #b21419 100.0%);
     -fx-background-radius: 20;
     -fx-padding: 4 20 4 4;
     -fx-text-fill: white;
@@ -67,8 +67,9 @@
 }
 
 .switch:selected {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #b31217, #600000); /* Derecha - rojo oscuro */
+    -fx-background-color: linear-gradient(from 100.0% 100.0% to 0.0% 0.0%, #b31217 0.0%, #b31217 0.6729%, #ff0000 50.7402%, #b21419 100.0%);
     -fx-padding: 4 4 4 20;
     -fx-alignment: center-right;
     -fx-text-fill: white;
 }
+

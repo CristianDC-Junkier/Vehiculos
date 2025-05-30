@@ -4,7 +4,6 @@ import ayuntamiento.vehiculos.common.ManagerUtil;
 import ayuntamiento.vehiculos.exception.ControledException;
 import ayuntamiento.vehiculos.service.NotificationService;
 import ayuntamiento.vehiculos.service.UserService;
-import ayuntamiento.vehiculos.service.VehicleService;
 import java.awt.Desktop;
 import java.io.File;
 
@@ -13,7 +12,6 @@ import java.io.InputStream;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
-import java.sql.SQLException;
 import java.util.ResourceBundle;
 
 import javafx.animation.KeyFrame;
@@ -53,7 +51,6 @@ public class HomeController extends BaseController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();
-        setVehicles();
         setNotifications();
         welcomeLabel.setText("¡ Bienvenido a la aplicación, " + UserService.getUsuarioLog().getUsername() + " !");
     }
@@ -87,7 +84,7 @@ public class HomeController extends BaseController implements Initializable {
             }
 
             File tempFile = File.createTempFile("Manual_de_Usuario", ".pdf");
-            tempFile.deleteOnExit(); 
+            tempFile.deleteOnExit();
 
             Files.copy(input, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
 
@@ -121,21 +118,6 @@ public class HomeController extends BaseController implements Initializable {
         }
     }
 
-    /**
-     * Recarga por primera vez los vehiculos
-     */
-    private void setVehicles() {
-        try {
-            VehicleService vS = new VehicleService();
-            if (vS.findAll() == null) {
-                vS.rechargeList();
-            }
-        } catch (SQLException sqlE) {
-            error(new Exception(sqlE.getMessage(),
-                    sqlE.getCause()));
-
-        }
-    }
 
     /**
      * Metodo que coloca una animación "Glow" circular en el número de

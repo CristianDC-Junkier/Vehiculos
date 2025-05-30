@@ -55,10 +55,7 @@ public class PdfController extends BaseController implements Initializable {
         pdf = new PDFService();
     }
 
-    /**
-     * Metodo que permite al usuario elegir una carpeta para colocar los pdf
-     * creados
-     */
+ 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         showUserOption();

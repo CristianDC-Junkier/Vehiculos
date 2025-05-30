@@ -1,6 +1,5 @@
 package ayuntamiento.vehiculos.controller;
 
-import ayuntamiento.vehiculos.common.LoggerUtil;
 import static ayuntamiento.vehiculos.common.LoggerUtil.log;
 import ayuntamiento.vehiculos.common.ManagerUtil;
 import ayuntamiento.vehiculos.common.PreferencesUtil;
@@ -9,7 +8,9 @@ import ayuntamiento.vehiculos.exception.LoginException;
 import ayuntamiento.vehiculos.model.Preferences;
 import ayuntamiento.vehiculos.model.User;
 import ayuntamiento.vehiculos.service.UserService;
+import ayuntamiento.vehiculos.service.VehicleService;
 import java.net.URL;
+import java.sql.SQLException;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -39,9 +40,9 @@ public class LoginController extends BaseController implements Initializable {
     @FXML
     private CheckBox rememberCheck;
 
-     /**
-     * Intenta crear al usuario, en caso de error se coloca un mensaje
-     * en la parte inferior del login
+    /**
+     * Intenta crear al usuario, en caso de error se coloca un mensaje en la
+     * parte inferior del login
      */
     @FXML
     public void login() {
@@ -54,13 +55,19 @@ public class LoginController extends BaseController implements Initializable {
                 log("Error en el login, la contraseña no es válida");
                 wrongUser(2000, "La contaseña no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
             } else {
-                User userlog = usuarioS.findByCredentials(userField.getText(), passField.getText());
-                rememberUser(userlog);
-                ManagerUtil.moveTo("home");
+                try {
+                    User userlog = usuarioS.findByCredentials(userField.getText(), passField.getText());
+                    rememberUser(userlog);
+                    setVehicles();
+                    ManagerUtil.moveTo("home");
+                } catch (SQLException sqlE) {
+                    error(new Exception(sqlE));
+                }
+
             }
         } catch (LoginException lE) {
             wrongUser(lE.getErrorCode(), lE.getMessage());
-        } catch (Exception ex){
+        } catch (Exception ex) {
             error(ex);
         }
 
@@ -86,7 +93,18 @@ public class LoginController extends BaseController implements Initializable {
             userField.setText(username);
         }
     }
-    
+
+    /**
+     * Recarga por primera vez los vehiculos
+     */
+    private void setVehicles() throws SQLException {
+        VehicleService vS = new VehicleService();
+        if (vS.findAll() == null) {
+            vS.rechargeList();
+        }
+
+    }
+
     public void wrongUser(int error, String msg) {
         if (error == 1000) {
             log("Error en el login, " + msg);

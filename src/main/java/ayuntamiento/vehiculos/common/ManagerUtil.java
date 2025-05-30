@@ -89,13 +89,33 @@ public class ManagerUtil {
 
             if (RESET_TO_HOME.contains(temp)) {
                 PREVIOUS = "home";
-            } else{
+            } else {
                 PREVIOUS = temp;
             }
         } catch (IOException ioE) {
             log("Error al volver a atras - Desde " + CURRENT + " a "
                     + PREVIOUS
                     + ": \n" + ioE.getMessage() + "\n"
+                    + ioE.getCause());
+        }
+    }
+
+    /**
+     * Funcion para volver al principio
+     */
+    public static void reload() {
+        try {
+
+            CURRENT = "login";
+            PREVIOUS = "login";
+
+            Map<String, Object> page = PAGE_INFO.get(CURRENT);
+            App.setRoot(PREVIOUS, (String) page.get("title"));
+            App.setDim((int) page.get("width"), (int) page.get("height"));
+
+        } catch (IOException ioE) {
+            log("Error al resetear: \n" 
+                    + ioE.getMessage() + "\n"
                     + ioE.getCause());
         }
     }

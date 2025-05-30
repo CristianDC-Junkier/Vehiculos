@@ -46,10 +46,8 @@ public class Vehicle {
         }
     }
 
-    private static final String ITV_RENT_DATE_FORMAT = PropertiesUtil.getProperty("ITV_RENT_DATE_FORMAT");
-    private static final DateTimeFormatter formatter_ITV_Rent_LastCheck = DateTimeFormatter.ofPattern(ITV_RENT_DATE_FORMAT);
-    private static final String INSURANCE_DATE_FORMAT = PropertiesUtil.getProperty("INSURANCE_DATE_FORMAT");
-    private static final DateTimeFormatter formatter_INSURANCE = DateTimeFormatter.ofPattern(INSURANCE_DATE_FORMAT);
+    private static final String SHOW_DATE_FORMAT = PropertiesUtil.getProperty("SHOW_DATE_FORMAT");
+    private static final DateTimeFormatter formatter_Show_Date = DateTimeFormatter.ofPattern(SHOW_DATE_FORMAT);
 
     // Constructores
     public Vehicle() {
@@ -135,7 +133,7 @@ public class Vehicle {
     }
 
     public String getLast_check() {
-        return last_check != null ? last_check.format(formatter_ITV_Rent_LastCheck) : null;
+        return last_check != null ? last_check.format(formatter_Show_Date) : null;
     }
 
     public void setLast_check(String last_checkString) {
@@ -159,7 +157,7 @@ public class Vehicle {
     }
 
     public String getItv_rent() {
-        return itv_rent != null ? itv_rent.format(formatter_ITV_Rent_LastCheck) : null;
+        return itv_rent != null ? itv_rent.format(formatter_Show_Date) : null;
     }
 
     public void setItv_rent(String itvString) {
@@ -175,7 +173,7 @@ public class Vehicle {
     }
 
     public String getInsurance() {
-        return insurance != null ? insurance.format(formatter_INSURANCE) : null;
+        return insurance != null ? insurance.format(formatter_Show_Date) : null;
     }
 
     public void setInsurance(String dateString) {
@@ -186,7 +184,7 @@ public class Vehicle {
         if (dateString == null || dateString.isBlank()) {
             return null;
         }
-        YearMonth ym = YearMonth.parse(dateString, formatter_ITV_Rent_LastCheck);
+        YearMonth ym = YearMonth.parse(dateString, formatter_Show_Date);
         return ym.atEndOfMonth();
     }
 
@@ -194,7 +192,7 @@ public class Vehicle {
         if (dateString == null || dateString.isBlank()) {
             return null;
         }
-        return LocalDate.parse(dateString, formatter_INSURANCE);
+        return LocalDate.parse(dateString, formatter_Show_Date);
     }
 
 }

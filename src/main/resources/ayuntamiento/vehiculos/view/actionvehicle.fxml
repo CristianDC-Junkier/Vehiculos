@@ -191,7 +191,7 @@
                                     <Insets left="10.0" />
                                  </HBox.margin>
                               </ImageView>
-                              <DatePicker fx:id="itvrentDP" editable="false" onAction="#itvrentChange" prefWidth="170.0" promptText="Itv/Alquiler" />
+                              <DatePicker fx:id="itvrentDP" onAction="#itvrentChange" prefWidth="170.0" promptText="Itv/Alquiler" showWeekNumbers="true" />
                            </children>
                         </HBox>
                         <HBox alignment="CENTER_LEFT" prefHeight="50.0" spacing="15.0">
@@ -204,7 +204,7 @@
                                     <Insets left="10.0" />
                                  </HBox.margin>
                               </ImageView>
-                              <DatePicker fx:id="insuranceDP" editable="false" onAction="#insuranceChange" prefWidth="170.0" promptText="Seguro" />
+                              <DatePicker fx:id="insuranceDP" onAction="#insuranceChange" prefWidth="170.0" promptText="Seguro" showWeekNumbers="true" />
                            </children>
                         </HBox>
                      </children>
@@ -243,7 +243,7 @@
                               <Insets left="10.0" />
                            </HBox.margin>
                         </ImageView>
-                        <DatePicker fx:id="lastCheckDP" editable="false" onAction="#lastCheckChange" prefHeight="25.0" prefWidth="170.0" promptText="Fecha última revisión" />
+                        <DatePicker fx:id="lastCheckDP" onAction="#lastCheckChange" prefHeight="25.0" prefWidth="170.0" promptText="Fecha última revisión" showWeekNumbers="true" />
                      </children>
                   </HBox>
                </children>

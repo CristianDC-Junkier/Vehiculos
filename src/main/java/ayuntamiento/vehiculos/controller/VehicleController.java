@@ -42,10 +42,9 @@ public class VehicleController extends BaseController implements Initializable {
 
     private final VehicleService vehicleS;
 
-    private static final String ITV_RENT_DATE_FORMAT = PropertiesUtil.getProperty("ITV_RENT_DATE_FORMAT");
-    private static final DateTimeFormatter dateformatterITV_Rent_LastCheck = DateTimeFormatter.ofPattern(ITV_RENT_DATE_FORMAT);
-    private static final String INSURANCE_DATE_FORMAT = PropertiesUtil.getProperty("INSURANCE_DATE_FORMAT");
-    private static final DateTimeFormatter dateformatterInsurance = DateTimeFormatter.ofPattern(INSURANCE_DATE_FORMAT);
+    private static final String SHOW_DATE_FORMAT = PropertiesUtil.getProperty("SHOW_DATE_FORMAT");
+    private static final DateTimeFormatter formatter_Show_Date = DateTimeFormatter.ofPattern(SHOW_DATE_FORMAT);
+
 
     public VehicleController() {
         vehicleS = new VehicleService();
@@ -208,13 +207,13 @@ public class VehicleController extends BaseController implements Initializable {
 
         // Filtro de DatePicker
         itv_rentDP.setShowWeekNumbers(false);
-        itv_rentDP.setConverter(new LocalDateStringConverter(dateformatterITV_Rent_LastCheck, null));
+        itv_rentDP.setConverter(new LocalDateStringConverter(formatter_Show_Date, null));
 
         insuranceDP.setShowWeekNumbers(false);
-        insuranceDP.setConverter(new LocalDateStringConverter(dateformatterInsurance, null));
+        insuranceDP.setConverter(new LocalDateStringConverter(formatter_Show_Date, null));
 
         lastCheckDP.setShowWeekNumbers(false);
-        lastCheckDP.setConverter(new LocalDateStringConverter(dateformatterITV_Rent_LastCheck, null));
+        lastCheckDP.setConverter(new LocalDateStringConverter(formatter_Show_Date, null));
 
         km_lastCheckTF.setTextFormatter(new TextFormatter<>(change -> {
             String newText = change.getControlNewText();

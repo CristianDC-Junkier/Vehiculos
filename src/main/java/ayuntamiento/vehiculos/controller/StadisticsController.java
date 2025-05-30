@@ -505,6 +505,7 @@ public class StadisticsController extends BaseController implements Initializabl
             filterTBC.setText("Estado");
             pieChart.setTitle("Distribución por Estado");
         }
+        chooseVehicles.setText("Todos los Vehículos");
         pieChartConf(listVehicles);
         insuranceConfig(listVehicles);
         itv_rentConfig(listVehicles);

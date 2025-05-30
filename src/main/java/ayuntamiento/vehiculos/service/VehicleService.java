@@ -86,7 +86,7 @@ public class VehicleService {
                 .filter(v -> {
                     LocalDate itv_rentDate = v.getItv_RentDate();
                     LocalDate insuranceDate = v.getInsuranceDate();
-                    LocalDate lastcheckDate = v.getInsuranceDate();
+                    LocalDate lastcheckDate = v.getLast_CheckDate();
 
                     boolean itv_rentWarning = itv_rentDate != null && 
                             ChronoUnit.DAYS.between(today, itv_rentDate) <= 186;

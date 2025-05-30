@@ -64,10 +64,8 @@ public class ActionVehicleController implements Initializable {
 
     private static int typeAction;
 
-    private static final String ITV_RENT_DATE_FORMAT = PropertiesUtil.getProperty("ITV_RENT_DATE_FORMAT");
-    private static final DateTimeFormatter dateformatterITV_Rent_LastCheck = DateTimeFormatter.ofPattern(ITV_RENT_DATE_FORMAT);
-    private static final String INSURANCE_DATE_FORMAT = PropertiesUtil.getProperty("INSURANCE_DATE_FORMAT");
-    private static final DateTimeFormatter dateformatterInsurance = DateTimeFormatter.ofPattern(INSURANCE_DATE_FORMAT);
+    private static final String SHOW_DATE_FORMAT = PropertiesUtil.getProperty("SHOW_DATE_FORMAT");
+    private static final DateTimeFormatter formatter_Show_Date = DateTimeFormatter.ofPattern(SHOW_DATE_FORMAT);
 
     @FXML
     private void numplateChange() {
@@ -107,7 +105,7 @@ public class ActionVehicleController implements Initializable {
     @FXML
     private void extractVehicle() {
 
-        if (!checkFields() && !checkDates()) {
+        if (!checkFields() || !checkDates()) {
             return;
         }
 
@@ -267,13 +265,13 @@ public class ActionVehicleController implements Initializable {
         boolean correct = true;
         String errorStyle = "-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #e52d27, #b31217);";
 
-        if (!isValidDateFormat(itvrentDP, dateformatterITV_Rent_LastCheck, errorStyle)) {
+        if (!isValidDateFormat(itvrentDP, formatter_Show_Date, errorStyle)) {
             correct = false;
         }
-        if (!isValidDateFormat(insuranceDP, dateformatterInsurance, errorStyle)) {
+        if (!isValidDateFormat(insuranceDP, formatter_Show_Date, errorStyle)) {
             correct = false;
         }
-        if (!isValidDateFormat(lastCheckDP, dateformatterITV_Rent_LastCheck, errorStyle)) {
+        if (!isValidDateFormat(lastCheckDP, formatter_Show_Date, errorStyle)) {
             correct = false;
         }
 

@@ -109,10 +109,13 @@
                   </TextField>
                   <ChoiceBox fx:id="typeCB" minWidth="-Infinity" prefWidth="100.0" />
                   <ChoiceBox fx:id="statusCB" minWidth="-Infinity" prefHeight="25.0" prefWidth="115.0" />
-                  <ImageView fitHeight="24.0" fitWidth="24.0" nodeOrientation="INHERIT" onMouseClicked="#resetAllFilters" pickOnBounds="true" preserveRatio="true" scaleX="1.5" scaleY="1.5">
+                  <ImageView fitHeight="24.0" fitWidth="24.0" nodeOrientation="INHERIT" onMouseClicked="#resetAllFilters" pickOnBounds="true" preserveRatio="true" scaleX="1.5" scaleY="1.5" styleClass="glow">
                      <image>
                         <Image url="@../icons/car_clean-filters.png" />
                      </image>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
                   </ImageView>
                </children>
                <VBox.margin>

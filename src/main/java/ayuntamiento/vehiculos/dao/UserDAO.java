@@ -13,7 +13,7 @@ import java.util.List;
  * Clase que se encarga de hacer la conexión con la base de datos para el manejo
  * de los datos de los usarios
  *
- * @author Cristian
+ * @author Cristian Delgado Cruz
  * @since 2025-05-09
  * @version 1.2
  */

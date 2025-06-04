@@ -40,7 +40,7 @@ public abstract class BaseController {
      *
      * @param cE La excepción que ocurrió
      */
-    public void error(ControledException cE) {
+    protected void error(ControledException cE) {
         Stage parentStage = (Stage) father.getScene().getWindow();
         ErrorController.showErrorDialog(parentStage, cE.getMessage());
         log("Error - " + cE.getWhere() + ": \n" + cE.getMessage());
@@ -52,7 +52,7 @@ public abstract class BaseController {
      *
      * @param ex La excepción que ocurrió
      */
-    public void error(Exception ex) {
+    protected void error(Exception ex) {
         Stage parentStage = (Stage) father.getScene().getWindow();
         ErrorController.showErrorDialog(parentStage,
                 "Ocurrio un error inesperado, "
@@ -69,7 +69,7 @@ public abstract class BaseController {
      *
      * @return la confirmación, el rechazo, o indicando que no se necesitaba.
      */
-    public DialogResult info(String info, boolean needConfirmation) {
+    protected DialogResult info(String info, boolean needConfirmation) {
         Stage parentStage = (Stage) father.getScene().getWindow();
         if (needConfirmation == false) {
             log("Info - " + info);
@@ -80,7 +80,7 @@ public abstract class BaseController {
     /**
      * Cambiar el texto del menú de usuarios/perfil segun el usuario
      */
-    public void showUserOption() {
+    protected void showUserOption() {
         if (UserService.getUsuarioLog().getType().ordinal() == 1) {
             users.setText("Administración de Usuarios");
         } else {
@@ -118,7 +118,7 @@ public abstract class BaseController {
     }
 
     @FXML
-    public static <T> void refreshTable(final TableView<T> table, final List<T> tableList) {
+    protected static <T> void refreshTable(final TableView<T> table, final List<T> tableList) {
         table.setItems(null);
         table.layout();
         table.setItems(FXCollections.observableList(tableList));

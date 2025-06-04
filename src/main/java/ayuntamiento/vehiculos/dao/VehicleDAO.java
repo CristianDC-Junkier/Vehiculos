@@ -22,24 +22,24 @@ import java.util.List;
 public class VehicleDAO implements IDao<Vehicle> {
 
     @Override
-    public Vehicle save(Vehicle vehiculo) throws SQLException {
+    public Vehicle save(Vehicle entity) throws SQLException {
         String sql = "INSERT INTO vehiculos (numplate, vehicle, destination, type, "
                 + "status, allocation, kms_last_check, last_check, itv_rent, insurance) "
                 + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection conn = SQLiteDataBase.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            stmt.setString(1, vehiculo.getNumplate());
-            stmt.setString(2, vehiculo.getVehicle());
-            stmt.setString(3, vehiculo.getDestination());
-            stmt.setInt(4, vehiculo.getType().ordinal());
-            stmt.setInt(5, vehiculo.getStatus().ordinal());
-            stmt.setString(6, vehiculo.getAllocation());
+            stmt.setString(1, entity.getNumplate());
+            stmt.setString(2, entity.getVehicle());
+            stmt.setString(3, entity.getDestination());
+            stmt.setInt(4, entity.getType().ordinal());
+            stmt.setInt(5, entity.getStatus().ordinal());
+            stmt.setString(6, entity.getAllocation());
             /*Object porque si no, no se come el nulo*/
-            stmt.setObject(7, vehiculo.getKms_last_check());
-            stmt.setString(8, vehiculo.getLast_check());
-            stmt.setString(9, vehiculo.getItv_rent());
-            stmt.setString(10, vehiculo.getInsurance());
+            stmt.setObject(7, entity.getKms_last_check());
+            stmt.setString(8, entity.getLast_check());
+            stmt.setString(9, entity.getItv_rent());
+            stmt.setString(10, entity.getInsurance());
             int affectedRows = stmt.executeUpdate();
 
             if (affectedRows == 0) {
@@ -48,7 +48,7 @@ public class VehicleDAO implements IDao<Vehicle> {
 
             try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
                 if (generatedKeys.next()) {
-                    vehiculo.setId(generatedKeys.getLong(1));
+                    entity.setId(generatedKeys.getLong(1));
                 } else {
                     throw new SQLException("No se pudo obtener el ID del vehículo insertado.");
                 }
@@ -56,27 +56,27 @@ public class VehicleDAO implements IDao<Vehicle> {
         } catch (Exception ex) {
             throw new SQLException(ex.getMessage());
         }
-        return vehiculo;
+        return entity;
     }
 
     @Override
-    public Vehicle modify(Vehicle vehiculo) throws SQLException {
+    public Vehicle modify(Vehicle entity) throws SQLException {
         String sql = "UPDATE vehiculos SET numplate = ?, vehicle = ?, destination = ?, "
                 + "type = ?, status = ?, allocation = ?, kms_last_check = ?, last_check = ?, "
                 + "itv_rent = ?, insurance = ? WHERE id = ?";
         try (Connection conn = SQLiteDataBase.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            stmt.setString(1, vehiculo.getNumplate());
-            stmt.setString(2, vehiculo.getVehicle());
-            stmt.setString(3, vehiculo.getDestination());
-            stmt.setInt(4, vehiculo.getType().ordinal());
-            stmt.setInt(5, vehiculo.getStatus().ordinal());
-            stmt.setString(6, vehiculo.getAllocation());
-            stmt.setObject(7, vehiculo.getKms_last_check());
-            stmt.setString(8, vehiculo.getLast_check());
-            stmt.setString(9, vehiculo.getItv_rent());
-            stmt.setString(10, vehiculo.getInsurance());
-            stmt.setLong(11, vehiculo.getId());
+            stmt.setString(1, entity.getNumplate());
+            stmt.setString(2, entity.getVehicle());
+            stmt.setString(3, entity.getDestination());
+            stmt.setInt(4, entity.getType().ordinal());
+            stmt.setInt(5, entity.getStatus().ordinal());
+            stmt.setString(6, entity.getAllocation());
+            stmt.setObject(7, entity.getKms_last_check());
+            stmt.setString(8, entity.getLast_check());
+            stmt.setString(9, entity.getItv_rent());
+            stmt.setString(10, entity.getInsurance());
+            stmt.setLong(11, entity.getId());
 
             int affectedRows = stmt.executeUpdate();
             if (affectedRows == 0) {
@@ -86,7 +86,7 @@ public class VehicleDAO implements IDao<Vehicle> {
         } catch (Exception ex) {
             throw new SQLException(ex.getMessage());
         }
-        return vehiculo;
+        return entity;
     }
 
     @Override

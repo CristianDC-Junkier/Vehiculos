@@ -16,7 +16,7 @@ import javafx.stage.Stage;
  * mostrandole al usuario la información o pidiendole
  * confirmación sobre algo.
  * 
- * @author Cristian
+ * @author Cristian Delgado Cruz
  * @since 2025-05-20
  * @version 1.0
  */

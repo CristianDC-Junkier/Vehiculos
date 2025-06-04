@@ -29,7 +29,7 @@ import javafx.scene.control.CheckBox;
  */
 public class LoginController extends BaseController implements Initializable {
 
-    UserService usuarioS;
+    UserService userS;
 
     @FXML
     private TextField userField;
@@ -45,9 +45,9 @@ public class LoginController extends BaseController implements Initializable {
      * parte inferior del login
      */
     @FXML
-    public void login() {
+    private void login() {
         try {
-            usuarioS.rechargeList();
+            userS.rechargeList();
             if (SecurityUtil.checkBadOrEmptyString(userField.getText())) {
                 log("Error en el login, el usuario no es válido");
                 wrongUser(1000, "El nombre no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
@@ -56,7 +56,7 @@ public class LoginController extends BaseController implements Initializable {
                 wrongUser(2000, "La contaseña no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
             } else {
                 try {
-                    User userlog = usuarioS.findByCredentials(userField.getText(), passField.getText());
+                    User userlog = userS.findByCredentials(userField.getText(), passField.getText());
                     rememberUser(userlog);
                     setVehicles();
                     ManagerUtil.moveTo("home");
@@ -74,18 +74,18 @@ public class LoginController extends BaseController implements Initializable {
     }
 
     @FXML
-    public void userPressed() {
+    private void userPressed() {
         userField.setStyle("");
     }
 
     @FXML
-    public void passPressed() {
+    private void passPressed() {
         passField.setStyle("");
     }
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        usuarioS = new UserService();
+        userS = new UserService();
         String username = PreferencesUtil.getPreferences().getRemember();
 
         if (username != null) {
@@ -118,7 +118,7 @@ public class LoginController extends BaseController implements Initializable {
         errorlabel.setText(msg);
     }
 
-    public void rememberUser(User userlog) {
+    private void rememberUser(User userlog) {
         Preferences pref = new Preferences();
 
         if (rememberCheck.isSelected()) {

@@ -28,7 +28,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 public class NotificationController extends BaseController implements Initializable {
 
     private final NotificationService notificationS;
-    private final List<Notification> notifications;
+    private final List<Notification> notificationsList;
 
     @FXML
     private TableView notificationTable;
@@ -54,7 +54,7 @@ public class NotificationController extends BaseController implements Initializa
 
     public NotificationController() {
         notificationS = new NotificationService();
-        notifications = notificationS.getNotificationsList();
+        notificationsList = notificationS.getNotificationsList();
     }
 
     @Override
@@ -68,7 +68,7 @@ public class NotificationController extends BaseController implements Initializa
         typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
         warningColumn.setCellValueFactory(new PropertyValueFactory<>("warning"));
 
-        notificationTable.setItems(FXCollections.observableList(notifications));
+        notificationTable.setItems(FXCollections.observableList(notificationsList));
 
         notificationTable.setPlaceholder(new Label("No existen notificaciones"));
         amount.setText("Total de Notificaciones: " + notificationS.getNumberOfNotifications());
@@ -98,7 +98,7 @@ public class NotificationController extends BaseController implements Initializa
         String selectedType = typeCB.getValue() != null ? typeCB.getValue().toString() : "Todos";
         String selectedStatus = statusCB.getValue() != null ? statusCB.getValue().toString() : "Todos";
 
-        List<Notification> filtered = notifications.stream()
+        List<Notification> filtered = notificationsList.stream()
                 .filter(n -> plateText.isEmpty()
                 || (n.getNumberplate() != null && n.getNumberplate().toLowerCase().contains(plateText)))
                 .filter(n -> selectedType.equalsIgnoreCase("Todos")

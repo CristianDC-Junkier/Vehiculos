@@ -18,7 +18,7 @@ import java.sql.Statement;
 /**
  * Controlador que controla el acceso a la base de datos SQLite y su creación
  *
- * @author Cristian
+ * @author Cristian Delgado Cruz
  * @since 2025-05-08
  * @version 1.2
  */

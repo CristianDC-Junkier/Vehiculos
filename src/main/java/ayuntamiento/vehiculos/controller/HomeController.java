@@ -31,7 +31,7 @@ import javafx.util.Duration;
  * Controlador de la vista principal, se encarga de cargar por primera vez la
  * lista de vehículos de la base de datos y de generar las notificaciones
  *
- * @author Cristian
+ * @author Cristian Delgado Cruz
  * @since 2025-05-09
  * @version 1.1
  */

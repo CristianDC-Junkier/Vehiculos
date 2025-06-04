@@ -14,7 +14,7 @@ import javafx.stage.Stage;
  * Controlador que controla el dialog de errores, 
  * mostrandole al usuario su error.
  * 
- * @author Cristian
+ * @author Cristian Delgado Cruz
  * @since 2025-05-12
  * @version 1.1
  */

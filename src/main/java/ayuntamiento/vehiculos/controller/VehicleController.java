@@ -32,8 +32,9 @@ import javafx.scene.control.TextFormatter;
 import javafx.util.converter.LocalDateStringConverter;
 
 /**
- * FXML Controller class
- *
+ * Clase controladora que se encarga del funcionamiento de la pestaña de
+ * administración de los vehículos.
+ * 
  * @author Ramón Iglesias Granados
  * @since 2025-05-09
  * @version 1.7
@@ -43,7 +44,7 @@ public class VehicleController extends BaseController implements Initializable {
     private final VehicleService vehicleS;
 
     private static final String SHOW_DATE_FORMAT = PropertiesUtil.getProperty("SHOW_DATE_FORMAT");
-    private static final DateTimeFormatter formatter_Show_Date = DateTimeFormatter.ofPattern(SHOW_DATE_FORMAT);
+    private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern(SHOW_DATE_FORMAT);
 
 
     public VehicleController() {
@@ -207,13 +208,13 @@ public class VehicleController extends BaseController implements Initializable {
 
         // Filtro de DatePicker
         itv_rentDP.setShowWeekNumbers(false);
-        itv_rentDP.setConverter(new LocalDateStringConverter(formatter_Show_Date, null));
+        itv_rentDP.setConverter(new LocalDateStringConverter(formatter, null));
 
         insuranceDP.setShowWeekNumbers(false);
-        insuranceDP.setConverter(new LocalDateStringConverter(formatter_Show_Date, null));
+        insuranceDP.setConverter(new LocalDateStringConverter(formatter, null));
 
         lastCheckDP.setShowWeekNumbers(false);
-        lastCheckDP.setConverter(new LocalDateStringConverter(formatter_Show_Date, null));
+        lastCheckDP.setConverter(new LocalDateStringConverter(formatter, null));
 
         km_lastCheckTF.setTextFormatter(new TextFormatter<>(change -> {
             String newText = change.getControlNewText();
@@ -237,7 +238,7 @@ public class VehicleController extends BaseController implements Initializable {
      *
      * @param mode comprueba si fue llamado desde añadir(0) o modificar(1)
      */
-    public void showActionDialog(int mode) {
+    private void showActionDialog(int mode) {
         if (mode == 1 && vehicleTable.getSelectionModel().getSelectedItem() == null) {
             error(new ControledException("Debe seleccionar un vehículo de la tabla",
                     "VehicleController - showActionDialog"));

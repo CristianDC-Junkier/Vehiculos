@@ -8,7 +8,7 @@ import java.time.format.DateTimeFormatter;
 /**
  * Clase entidad que se utiliza para guardar los datos de los vehiculos
  *
- * @author Ramón Iglesias
+ * @author Ramón Iglesias Granados
  * @since 2025-05-09
  * @version 1.2
  */
@@ -49,7 +49,6 @@ public class Vehicle {
     private static final String SHOW_DATE_FORMAT = PropertiesUtil.getProperty("SHOW_DATE_FORMAT");
     private static final DateTimeFormatter formatter_Show_Date = DateTimeFormatter.ofPattern(SHOW_DATE_FORMAT);
 
-    // Constructores
     public Vehicle() {
     }
 

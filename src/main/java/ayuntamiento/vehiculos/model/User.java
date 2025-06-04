@@ -22,9 +22,9 @@ public class User {
     public User() {
     }
 
-    public User(int tipo, String usuario, String contrasena) {
+    public User(int tipo, String username, String contrasena) {
         this.type = UserType.values()[tipo];
-        this.username = usuario;
+        this.username = username;
         this.password = contrasena;
     }
 

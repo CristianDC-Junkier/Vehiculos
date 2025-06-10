@@ -18,6 +18,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.control.CheckBox;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
 
 /**
  * Clase que controla la creación el login de los usuarios y actua como vista
@@ -32,6 +34,8 @@ public class LoginController extends BaseController implements Initializable {
     UserService userS;
 
     @FXML
+    private StackPane father;
+    @FXML
     private TextField userField;
     @FXML
     private PasswordField passField;
@@ -39,6 +43,8 @@ public class LoginController extends BaseController implements Initializable {
     private Label errorlabel;
     @FXML
     private CheckBox rememberCheck;
+    @FXML
+    private ImageView backgroundIV;
 
     /**
      * Intenta crear al usuario, en caso de error se coloca un mensaje en la
@@ -85,6 +91,9 @@ public class LoginController extends BaseController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        backgroundIV.fitWidthProperty().bind(father.widthProperty());
+        backgroundIV.fitHeightProperty().bind(father.heightProperty());
+
         userS = new UserService();
         String username = PreferencesUtil.getPreferences().getRemember();
 

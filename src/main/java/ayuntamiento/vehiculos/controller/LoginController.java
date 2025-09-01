@@ -19,6 +19,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.control.CheckBox;
 import javafx.scene.image.ImageView;
+import static javafx.scene.input.KeyCode.ENTER;
 import javafx.scene.layout.StackPane;
 
 /**
@@ -53,7 +54,7 @@ public class LoginController extends BaseController implements Initializable {
     @FXML
     private void login() {
         try {
-            userS.rechargeList();
+            UserService.rechargeList();
             if (SecurityUtil.checkBadOrEmptyString(userField.getText())) {
                 log("Error en el login, el usuario no es válido");
                 wrongUser(1000, "El nombre no debe estar vacía ni contener los siguientes carácteres: <--> , <;>, <'>, <\">, </*>, <*/>");
@@ -101,6 +102,13 @@ public class LoginController extends BaseController implements Initializable {
             rememberCheck.setSelected(true);
             userField.setText(username);
         }
+        
+        father.setOnKeyPressed(event -> {
+            switch (event.getCode()) {
+                case ENTER ->
+                    login();
+            }
+        });
     }
 
     /**

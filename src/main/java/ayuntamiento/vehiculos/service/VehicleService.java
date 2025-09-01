@@ -100,7 +100,7 @@ public class VehicleService {
                 .collect(Collectors.toList());
     }
 
-    public void rechargeList() throws SQLException {
+    public static void rechargeList() throws SQLException {
         vehicleList = vehicleDAO.findAll();
 
     }

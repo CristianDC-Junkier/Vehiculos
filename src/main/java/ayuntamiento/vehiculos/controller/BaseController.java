@@ -8,6 +8,7 @@ import ayuntamiento.vehiculos.exception.ControledException;
 import ayuntamiento.vehiculos.service.UserService;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -89,8 +90,9 @@ public abstract class BaseController {
     }
 
     @FXML
-    private void userspanel() throws IOException {
+    private void userspanel() throws IOException, SQLException {
         if (UserService.getUsuarioLog().getType().ordinal() == 1) {
+            UserService.rechargeList();
             ManagerUtil.moveTo("user");
 
         } else {

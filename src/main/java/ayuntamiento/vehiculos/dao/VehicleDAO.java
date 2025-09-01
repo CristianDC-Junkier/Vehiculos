@@ -21,40 +21,62 @@ import java.util.List;
  */
 public class VehicleDAO implements IDao<Vehicle> {
 
+    Connection conn = null;
+    PreparedStatement ps = null;
+    ResultSet rs = null;
+    Statement stmt = null;
+
     @Override
     public Vehicle save(Vehicle entity) throws SQLException {
         String sql = "INSERT INTO vehiculos (numplate, vehicle, destination, type, "
                 + "status, allocation, kms_last_check, last_check, itv_rent, insurance) "
                 + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-        try (Connection conn = SQLiteDataBase.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-
-            stmt.setString(1, entity.getNumplate());
-            stmt.setString(2, entity.getVehicle());
-            stmt.setString(3, entity.getDestination());
-            stmt.setInt(4, entity.getType().ordinal());
-            stmt.setInt(5, entity.getStatus().ordinal());
-            stmt.setString(6, entity.getAllocation());
+        try {
+            conn = SQLiteDataBase.getConnection();
+            ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            ps.setString(1, entity.getNumplate());
+            ps.setString(2, entity.getVehicle());
+            ps.setString(3, entity.getDestination());
+            ps.setInt(4, entity.getType().ordinal());
+            ps.setInt(5, entity.getStatus().ordinal());
+            ps.setString(6, entity.getAllocation());
             /*Object porque si no, no se come el nulo*/
-            stmt.setObject(7, entity.getKms_last_check());
-            stmt.setString(8, entity.getLast_check());
-            stmt.setString(9, entity.getItv_rent());
-            stmt.setString(10, entity.getInsurance());
-            int affectedRows = stmt.executeUpdate();
+            ps.setObject(7, entity.getKms_last_check());
+            ps.setString(8, entity.getLast_check());
+            ps.setString(9, entity.getItv_rent());
+            ps.setString(10, entity.getInsurance());
+            int affectedRows = ps.executeUpdate();
 
             if (affectedRows == 0) {
                 throw new SQLException("No se pudo insertar el vehículo, ninguna fila afectada.");
             }
 
-            try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
-                if (generatedKeys.next()) {
-                    entity.setId(generatedKeys.getLong(1));
+            try {
+                rs = ps.getGeneratedKeys();
+                if (rs.next()) {
+                    entity.setId(rs.getLong(1));
                 } else {
                     throw new SQLException("No se pudo obtener el ID del vehículo insertado.");
                 }
+            } catch (SQLException ex) {
+                throw new SQLException(ex.getMessage());
             }
         } catch (Exception ex) {
             throw new SQLException(ex.getMessage());
+        } finally {
+            try {
+                rs.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                ps.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                conn.close();
+            } catch (Exception e) {
+                /* Ignored */ }
         }
         return entity;
     }
@@ -64,27 +86,42 @@ public class VehicleDAO implements IDao<Vehicle> {
         String sql = "UPDATE vehiculos SET numplate = ?, vehicle = ?, destination = ?, "
                 + "type = ?, status = ?, allocation = ?, kms_last_check = ?, last_check = ?, "
                 + "itv_rent = ?, insurance = ? WHERE id = ?";
-        try (Connection conn = SQLiteDataBase.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            conn = SQLiteDataBase.getConnection();
+            ps = conn.prepareStatement(sql);
 
-            stmt.setString(1, entity.getNumplate());
-            stmt.setString(2, entity.getVehicle());
-            stmt.setString(3, entity.getDestination());
-            stmt.setInt(4, entity.getType().ordinal());
-            stmt.setInt(5, entity.getStatus().ordinal());
-            stmt.setString(6, entity.getAllocation());
-            stmt.setObject(7, entity.getKms_last_check());
-            stmt.setString(8, entity.getLast_check());
-            stmt.setString(9, entity.getItv_rent());
-            stmt.setString(10, entity.getInsurance());
-            stmt.setLong(11, entity.getId());
+            ps.setString(1, entity.getNumplate());
+            ps.setString(2, entity.getVehicle());
+            ps.setString(3, entity.getDestination());
+            ps.setInt(4, entity.getType().ordinal());
+            ps.setInt(5, entity.getStatus().ordinal());
+            ps.setString(6, entity.getAllocation());
+            ps.setObject(7, entity.getKms_last_check());
+            ps.setString(8, entity.getLast_check());
+            ps.setString(9, entity.getItv_rent());
+            ps.setString(10, entity.getInsurance());
+            ps.setLong(11, entity.getId());
 
-            int affectedRows = stmt.executeUpdate();
+            int affectedRows = ps.executeUpdate();
             if (affectedRows == 0) {
                 throw new SQLException("No se pudo actualizar el vehículo,"
                         + " ninguna fila afectada.");
             }
         } catch (Exception ex) {
             throw new SQLException(ex.getMessage());
+        } finally {
+            try {
+                rs.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                ps.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                conn.close();
+            } catch (Exception e) {
+                /* Ignored */ }
         }
         return entity;
     }
@@ -92,15 +129,30 @@ public class VehicleDAO implements IDao<Vehicle> {
     @Override
     public boolean delete(Vehicle entity) throws SQLException {
         String sql = "DELETE FROM vehiculos WHERE id = ?";
-        try (Connection conn = SQLiteDataBase.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try {
+            conn = SQLiteDataBase.getConnection();
+            ps = conn.prepareStatement(sql);
 
-            stmt.setLong(1, entity.getId());
-            int affectedRows = stmt.executeUpdate();
+            ps.setLong(1, entity.getId());
+            int affectedRows = ps.executeUpdate();
 
             return affectedRows > 0;
 
         } catch (Exception ex) {
             throw new SQLException("No se pudo eliminar el vehiculo " + entity.getNumplate());
+        } finally {
+            try {
+                rs.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                ps.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                conn.close();
+            } catch (Exception e) {
+                /* Ignored */ }
         }
     }
 
@@ -109,7 +161,10 @@ public class VehicleDAO implements IDao<Vehicle> {
         List<Vehicle> listV = new ArrayList<>();
         String sql = "SELECT * FROM vehiculos";
 
-        try (Connection conn = SQLiteDataBase.getConnection(); Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
+        try {
+            conn = SQLiteDataBase.getConnection();
+            stmt = conn.createStatement();
+            rs = stmt.executeQuery(sql);
 
             while (rs.next()) {
                 Vehicle v = new Vehicle();
@@ -133,6 +188,19 @@ public class VehicleDAO implements IDao<Vehicle> {
             }
         } catch (Exception ex) {
             throw new SQLException("No se pudo recoger la lista de vehiculos.");
+        } finally {
+            try {
+                rs.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                stmt.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                conn.close();
+            } catch (Exception e) {
+                /* Ignored */ }
         }
 
         return listV;

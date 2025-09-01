@@ -24,9 +24,13 @@ import java.sql.Statement;
  */
 public class SQLiteDataBase {
 
-    private static final String DB_PATH = System.getenv("APPDATA") 
+    private static Connection conn = null;
+    private static PreparedStatement ps = null;
+    private static Statement stmt = null;
+
+    private static final String DB_PATH = System.getenv("APPDATA")
             + File.separator + PropertiesUtil.getProperty("DB_URL");
-    private static final String DB_URL = "jdbc:sqlite:" + DB_PATH 
+    private static final String DB_URL = "jdbc:sqlite:" + DB_PATH
             + File.separator + "data.db";
 
     public static void create() {
@@ -47,7 +51,9 @@ public class SQLiteDataBase {
      * el usuario administador por defecto
      */
     public static void initialize() {
-        try (Connection conn = getConnection(); Statement stmt = conn.createStatement()) {
+        try {
+            conn = getConnection();
+            stmt = conn.createStatement();
             String sql = """
                 CREATE TABLE IF NOT EXISTS vehiculos (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -78,23 +84,43 @@ public class SQLiteDataBase {
         } catch (SQLException sqlE) {
             log("Error inicializando la base de datos, no se pudieron crear las tablas: \n" + sqlE.getMessage() + "\n"
                     + sqlE.getCause());
+        } finally {
+            try {
+                stmt.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                conn.close();
+            } catch (Exception e) {
+                /* Ignored */ }
         }
 
         /* Usuario Administrador */
         String sql = "INSERT OR IGNORE INTO usuarios (tipo, usuario, contrasena) VALUES (?, ?, ?)";
 
-        try (Connection conn = SQLiteDataBase.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try {
+            conn = SQLiteDataBase.getConnection();
+            ps = conn.prepareStatement(sql);
 
-            pstmt.setInt(1, 1);
-            pstmt.setString(2, "admin");
-            pstmt.setString(3, SecurityUtil.hashPassword("Almonte@admin"));
+            ps.setInt(1, 1);
+            ps.setString(2, "admin");
+            ps.setString(3, SecurityUtil.hashPassword("Almonte@admin"));
 
-            pstmt.executeUpdate();
+            ps.executeUpdate();
 
         } catch (SQLException sqlE) {
             log("Error iniciando la base de datos, no se pudo añadir el administrador principal: \n" + sqlE.getMessage() + "\n"
                     + sqlE.getCause());
 
+        } finally {
+            try {
+                ps.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                conn.close();
+            } catch (Exception e) {
+                /* Ignored */ }
         }
 
     }

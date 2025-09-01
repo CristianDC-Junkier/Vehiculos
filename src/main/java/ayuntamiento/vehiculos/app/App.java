@@ -47,7 +47,7 @@ public class App extends Application {
 
             /*Base de datos*/
             SQLiteDataBase.create();
-            SQLiteDataBase.getConnection();
+            //SQLiteDataBase.getConnection();
             SQLiteDataBase.initialize();
 
             /*FXML inicial*/
@@ -63,11 +63,11 @@ public class App extends Application {
                     + "Error en la busqueda de los FXML, o la creación "
                     + "de los archivos la BD: \n" + ioE.getMessage() + "\n"
                     + ioE.getCause());
-        } catch (SQLException sqE) {
+        }/* catch (SQLException sqE) {
             LoggerUtil.log("Error al iniciar la aplicación - "
                     + "Error en la inicialización de la BD: \n" + sqE.getMessage()
                     + "\n" + sqE.getCause());
-        } catch (Exception ex) {
+        } */catch (Exception ex) {
             LoggerUtil.log("Error al iniciar la aplicación - "
                     + "Error no documentado: \n" + ex.getMessage() + "\n"
                     + ex.getCause());

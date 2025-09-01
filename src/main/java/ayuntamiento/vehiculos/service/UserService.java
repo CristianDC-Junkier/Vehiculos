@@ -168,7 +168,7 @@ public class UserService {
         return usersList;
     }
 
-    public void rechargeList() throws SQLException {
+    public static void rechargeList() throws SQLException {
         usersList = userDAO.findAll();
 
     }

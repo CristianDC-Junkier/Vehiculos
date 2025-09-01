@@ -18,34 +18,55 @@ import java.util.List;
  * @version 1.2
  */
 public class UserDAO implements IDao<User> {
+    Connection conn = null;
+    PreparedStatement ps = null;
+    ResultSet rs = null;
+    Statement stmt = null;
 
     @Override
     public User save(User entity) throws SQLException{
         String sql = "INSERT INTO usuarios (tipo, usuario, contrasena) VALUES (?, ?, ?)";
 
-        try (Connection conn = SQLiteDataBase.getConnection(); 
-                PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try {
+            conn = SQLiteDataBase.getConnection(); 
+                ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 
-            pstmt.setInt(1, entity.getType().ordinal());
-            pstmt.setString(2, entity.getUsername());
-            pstmt.setString(3, entity.getPassword());
+            ps.setInt(1, entity.getType().ordinal());
+            ps.setString(2, entity.getUsername());
+            ps.setString(3, entity.getPassword());
 
-            int affectedRows = pstmt.executeUpdate();
+            int affectedRows = ps.executeUpdate();
 
             if (affectedRows == 0) {
                 throw new SQLException("No se pudo insertar el usuario, ninguna fila afectada.");
             }
 
-            try (ResultSet generatedKeys = pstmt.getGeneratedKeys()) {
-                if (generatedKeys.next()) {
-                    entity.setId(generatedKeys.getLong(1));
+            try {
+                rs = ps.getGeneratedKeys();
+                if (rs.next()) {
+                    entity.setId(rs.getLong(1));
                 } else {
                     throw new SQLException("No se pudo obtener el ID del usuario insertado.");
                 }
-            }
+            }catch (Exception ex) {
+            throw new SQLException(ex.getMessage());
+        }
 
         } catch (Exception ex) {
             throw new SQLException(ex.getMessage());
+        } finally {
+            try {
+                rs.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                ps.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                conn.close();
+            } catch (Exception e) {
+                /* Ignored */ }
         }
 
         return entity;
@@ -55,15 +76,16 @@ public class UserDAO implements IDao<User> {
     public User modify(User entity) throws SQLException{
         String sql = "UPDATE usuarios SET tipo = ?, usuario = ?, contrasena = ? WHERE id = ?";
 
-        try (Connection conn = SQLiteDataBase.getConnection(); 
-                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try {
+            conn = SQLiteDataBase.getConnection(); 
+                PreparedStatement ps = conn.prepareStatement(sql);
 
-            pstmt.setInt(1, entity.getType().ordinal());
-            pstmt.setString(2, entity.getUsername());
-            pstmt.setString(3, entity.getPassword());
-            pstmt.setLong(4, entity.getId());
+            ps.setInt(1, entity.getType().ordinal());
+            ps.setString(2, entity.getUsername());
+            ps.setString(3, entity.getPassword());
+            ps.setLong(4, entity.getId());
 
-            int affectedRows = pstmt.executeUpdate();
+            int affectedRows = ps.executeUpdate();
 
             if (affectedRows == 0) {
                 throw new SQLException("No se pudo actualizar el usuario, ninguna fila afectada.");
@@ -71,6 +93,19 @@ public class UserDAO implements IDao<User> {
 
         } catch (Exception ex) {
             throw new SQLException(ex.getMessage());
+        } finally {
+            try {
+                rs.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                ps.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                conn.close();
+            } catch (Exception e) {
+                /* Ignored */ }
         }
 
         return entity;
@@ -80,16 +115,30 @@ public class UserDAO implements IDao<User> {
     public boolean delete(User entity) throws SQLException{
         String sql = "DELETE FROM usuarios WHERE id = ?";
 
-        try (Connection conn = SQLiteDataBase.getConnection(); 
-                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try {
+            conn = SQLiteDataBase.getConnection(); 
+                ps = conn.prepareStatement(sql);
 
-            pstmt.setLong(1, entity.getId());
-            int affectedRows = pstmt.executeUpdate();
+            ps.setLong(1, entity.getId());
+            int affectedRows = ps.executeUpdate();
 
             return affectedRows > 0;
 
         } catch (SQLException sqlE) {
             throw new SQLException("No se pudo eliminar el usuario " + entity.getUsername());
+        } finally {
+            try {
+                rs.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                ps.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                conn.close();
+            } catch (Exception e) {
+                /* Ignored */ }
         }
     }
 
@@ -98,8 +147,9 @@ public class UserDAO implements IDao<User> {
         List<User> listU = new ArrayList<>();
         String sql = "SELECT * FROM usuarios";
 
-        try (Connection conn = SQLiteDataBase.getConnection(); 
-                Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
+        try {
+            conn = SQLiteDataBase.getConnection(); 
+                stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql);
 
             while (rs.next()) {
                 User u = new User(rs.getInt("tipo"),
@@ -110,6 +160,19 @@ public class UserDAO implements IDao<User> {
             }
         } catch (Exception ex) {
             throw new SQLException("No se pudo recoger la lista de usuarios.");
+        } finally {
+            try {
+                rs.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                stmt.close();
+            } catch (Exception e) {
+                /* Ignored */ }
+            try {
+                conn.close();
+            } catch (Exception e) {
+                /* Ignored */ }
         }
 
         return listU;

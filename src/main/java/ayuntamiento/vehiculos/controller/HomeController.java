@@ -4,6 +4,7 @@ import ayuntamiento.vehiculos.common.ManagerUtil;
 import ayuntamiento.vehiculos.exception.ControledException;
 import ayuntamiento.vehiculos.service.NotificationService;
 import ayuntamiento.vehiculos.service.UserService;
+import ayuntamiento.vehiculos.service.VehicleService;
 import java.awt.Desktop;
 import java.io.File;
 
@@ -12,6 +13,7 @@ import java.io.InputStream;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import java.sql.SQLException;
 import java.util.ResourceBundle;
 
 import javafx.animation.KeyFrame;
@@ -56,7 +58,8 @@ public class HomeController extends BaseController implements Initializable {
     }
 
     @FXML
-    private void vehiclespanel() throws IOException {
+    private void vehiclespanel() throws IOException, SQLException {
+        VehicleService.rechargeList();
         ManagerUtil.moveTo("vehicle");
     }
 
@@ -73,6 +76,11 @@ public class HomeController extends BaseController implements Initializable {
     @FXML
     private void pdfspanel() throws IOException {
         ManagerUtil.moveTo("pdf");
+    }
+    
+    @FXML
+    private void dbpanel() throws IOException {
+        ManagerUtil.moveTo("db");
     }
 
     @FXML

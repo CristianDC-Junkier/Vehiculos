@@ -30,6 +30,7 @@ public class ManagerUtil {
             put("stadistics", Map.of("title", "Estadísticas", "width", 1000, "height", 800));
             put("vehicle", Map.of("title", "Gestión de Vehículos", "width", 1250, "height", 800));
             put("pdf", Map.of("title", "Generador de PDFs", "width", 1000, "height", 800));
+            put("db", Map.of("title", "Importar/Exportar Base de Datos", "width", 1000, "height", 800));
             put("notification", Map.of("title", "Gestión de Notificaciones", "width", 1200, "height", 800));
             put("user", Map.of("title", "Gestión de Usuarios", "width", 1000, "height", 800));
             put("profile", Map.of("title", "Mi Perfil", "width", 1000, "height", 800));
@@ -114,7 +115,7 @@ public class ManagerUtil {
             App.setDim((int) page.get("width"), (int) page.get("height"));
 
         } catch (IOException ioE) {
-            log("Error al resetear: \n" 
+            log("Error al resetear: \n"
                     + ioE.getMessage() + "\n"
                     + ioE.getCause());
         }

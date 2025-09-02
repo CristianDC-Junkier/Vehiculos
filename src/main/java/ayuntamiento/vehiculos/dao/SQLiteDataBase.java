@@ -1,5 +1,6 @@
 package ayuntamiento.vehiculos.dao;
 
+import ayuntamiento.vehiculos.common.CipherUtil;
 import static ayuntamiento.vehiculos.common.LoggerUtil.log;
 import ayuntamiento.vehiculos.common.PropertiesUtil;
 import ayuntamiento.vehiculos.common.SecurityUtil;
@@ -20,108 +21,90 @@ import java.sql.Statement;
  *
  * @author Cristian Delgado Cruz
  * @since 2025-05-08
- * @version 1.2
+ * @version 2.1
  */
 public class SQLiteDataBase {
 
     private static Connection conn = null;
-    private static PreparedStatement ps = null;
-    private static Statement stmt = null;
-
     private static final String DB_PATH = System.getenv("APPDATA")
             + File.separator + PropertiesUtil.getProperty("DB_URL");
     private static final String DB_URL = "jdbc:sqlite:" + DB_PATH
             + File.separator + "data.db";
 
-    public static void create() {
+    public static void create() throws SQLException {
         try {
             Files.createDirectories(Paths.get(DB_PATH));
-        } catch (IOException ioE) {
-            log("Error al crear la Base de datos: \n" + ioE.getMessage() + "\n"
-                    + ioE.getCause());
+            open();
+        } catch (IOException e) {
+            log("Error al crear la carpeta de la Base de datos: " + e.getMessage());
         }
+    }
+
+    public static void open() throws SQLException {
+        if (conn == null || conn.isClosed()) {
+            conn = DriverManager.getConnection(DB_URL);
+        }
+    }
+
+    public static void close() throws SQLException {
+        if (conn != null && !conn.isClosed()) {
+            conn.close();
+        }    
     }
 
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(DB_URL);
+        return conn;
     }
 
     /**
-     * Inicializa la Base de datos, creando las tablas si no existen y añadiendo
-     * el usuario administador por defecto
+     * Iniciar la base de datos
      */
-    public static void initialize() {
-        try {
-            conn = getConnection();
-            stmt = conn.createStatement();
+    public static void initialize() throws SQLException {
+        
+        create();
+        
+        try (Statement stmt = getConnection().createStatement()) {
+
             String sql = """
-                CREATE TABLE IF NOT EXISTS vehiculos (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    numplate TEXT NOT NULL UNIQUE,
-                    vehicle TEXT NOT NULL,
-                    destination TEXT,
-                    type TEXT NOT NULL,
-                    status TEXT NOT NULL,
-                    allocation TEXT,
-                    kms_last_check INTEGER,
-                    last_check TEXT,
-                    itv_rent TEXT,
-                    insurance TEXT
-                );
-            """;
+                    CREATE TABLE IF NOT EXISTS vehiculos (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        numplate TEXT NOT NULL UNIQUE,
+                        vehicle TEXT NOT NULL,
+                        destination TEXT,
+                        type TEXT NOT NULL,
+                        status TEXT NOT NULL,
+                        allocation TEXT,
+                        kms_last_check INTEGER,
+                        last_check TEXT,
+                        itv_rent TEXT,
+                        insurance TEXT
+                    );
+                    """;
             stmt.execute(sql);
 
             sql = """
-                CREATE TABLE IF NOT EXISTS usuarios (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    tipo INTEGER NOT NULL,
-                    usuario TEXT NOT NULL UNIQUE,
-                    contrasena TEXT NOT NULL
-                );
-            """;
+                    CREATE TABLE IF NOT EXISTS usuarios (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        tipo INTEGER NOT NULL,
+                        usuario TEXT NOT NULL UNIQUE,
+                        contrasena TEXT NOT NULL
+                    );
+                    """;
             stmt.execute(sql);
 
-        } catch (SQLException sqlE) {
-            log("Error inicializando la base de datos, no se pudieron crear las tablas: \n" + sqlE.getMessage() + "\n"
-                    + sqlE.getCause());
-        } finally {
-            try {
-                stmt.close();
-            } catch (Exception e) {
-                /* Ignored */ }
-            try {
-                conn.close();
-            } catch (Exception e) {
-                /* Ignored */ }
+        } catch (SQLException e) {
+            log("Error inicializando la base de datos: " + e.getMessage());
         }
 
-        /* Usuario Administrador */
+        // Usuario admin por defecto
         String sql = "INSERT OR IGNORE INTO usuarios (tipo, usuario, contrasena) VALUES (?, ?, ?)";
-
-        try {
-            conn = SQLiteDataBase.getConnection();
-            ps = conn.prepareStatement(sql);
-
+        try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
             ps.setInt(1, 1);
-            ps.setString(2, "admin");
+            ps.setString(2, CipherUtil.encrypt("admin"));
             ps.setString(3, SecurityUtil.hashPassword("Almonte@admin"));
-
             ps.executeUpdate();
-
-        } catch (SQLException sqlE) {
-            log("Error iniciando la base de datos, no se pudo añadir el administrador principal: \n" + sqlE.getMessage() + "\n"
-                    + sqlE.getCause());
-
-        } finally {
-            try {
-                ps.close();
-            } catch (Exception e) {
-                /* Ignored */ }
-            try {
-                conn.close();
-            } catch (Exception e) {
-                /* Ignored */ }
+        } catch (SQLException e) {
+            log("Error insertando admin: " + e.getMessage());
         }
-
     }
 }

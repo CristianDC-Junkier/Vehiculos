@@ -1,80 +1,107 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package ayuntamiento.vehiculos.controller;
 
+import static ayuntamiento.vehiculos.common.LoggerUtil.log;
 import ayuntamiento.vehiculos.common.ManagerUtil;
-import ayuntamiento.vehiculos.common.PropertiesUtil;
-import ayuntamiento.vehiculos.model.User;
+import ayuntamiento.vehiculos.service.DBService;
 import ayuntamiento.vehiculos.service.UserService;
-import ayuntamiento.vehiculos.service.VehicleService;
+
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.sql.SQLException;
 import java.util.ResourceBundle;
+
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javax.swing.JFileChooser;
-import javax.swing.filechooser.FileNameExtensionFilter;
+import javafx.stage.DirectoryChooser;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 
 /**
- * FXML Controller class
+ * Clase estatica que controla la pestaña de importar y exportar la Base de
+ * datos
  *
- * @author Ramón Iglesias
+ * @author Ramón Iglesias Granados
+ * @since 2025-09-02
+ * @version 1.0
  */
 public class DbController extends BaseController implements Initializable {
 
-    private static final String DB_PATH = System.getenv("APPDATA")
-            + File.separator + PropertiesUtil.getProperty("DB_URL")
-            + File.separator + "data.db";
-    private static final String DB_NAME = "data.db";
-
+    private final DBService dbS;
     private final UserService userS;
+    private static final String DB_NAME = "data.db";
 
     public DbController() {
         userS = new UserService();
+        dbS = new DBService();
+    }
+
+ 
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {}
+
+    /**
+     * Metodo que genera un dialog para elegir el archivo .db
+     *
+     * @param stage padre del dialog
+     * @return elemento elegido
+     */
+    private File chooseDBFileToImport() {
+        Stage parentStage = (Stage) father.getScene().getWindow();
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Seleccionar archivo de base de datos");
+
+        FileChooser.ExtensionFilter filter
+                = new FileChooser.ExtensionFilter("Archivo de Base de Datos (.db)", "*.db");
+        fileChooser.getExtensionFilters().add(filter);
+
+        fileChooser.setInitialDirectory(
+                new File(System.getProperty("user.home") + File.separator + "Desktop")
+        );
+
+        File selectedFile = fileChooser.showOpenDialog(parentStage);
+
+        return selectedFile;
     }
 
     /**
-     * Initializes the controller class.
+     * Metodo para elegir el directorio donde exportar la base de datos
+     * 
+     * @return el directorio seleccionado
      */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+    private File chooseDirectoryToExport() {
+        Stage parentStage = (Stage) father.getScene().getWindow();
+
+        DirectoryChooser directoryChooser = new DirectoryChooser();
+        directoryChooser.setTitle("Seleccionar directorio de exportación");
+
+        directoryChooser.setInitialDirectory(
+                new File(System.getProperty("user.home") + File.separator + "Desktop")
+        );
+
+        File selectedDirectory = directoryChooser.showDialog(parentStage);
+
+        return selectedDirectory; 
     }
 
     @FXML
-    private void importDB() throws IOException, SQLException {
-        JFileChooser chooser = new JFileChooser();
-        FileNameExtensionFilter filter = new FileNameExtensionFilter(
-                "Archivo de Base de Datos (.db)", "db");
-
-        chooser.setFileFilter(filter);
-        chooser.setMultiSelectionEnabled(false);
-        chooser.setCurrentDirectory(new File(System.getProperty("user.home") + File.separator + "Desktop"));
-
-        int returnVal = chooser.showOpenDialog(null);
-        if (returnVal == JFileChooser.APPROVE_OPTION) {
-            Files.copy(chooser.getSelectedFile().toPath(),
-                    Path.of(DB_PATH),
-                    StandardCopyOption.REPLACE_EXISTING);
-
-            info("Importación realizada correctamente", false);
-            UserService.rechargeList();
-            VehicleService.rechargeList();
-            Boolean exist = false;
-            for(User u : userS.findAll() ){
-                if (u.getUsername().equals(UserService.getUsuarioLog().getUsername())){
-                   exist = true; 
-                   break;
-                }
+    private void importDB() {
+        File selectedFile = chooseDBFileToImport();
+        if (selectedFile != null) {
+            try {
+                dbS.importDatabase(selectedFile.toPath());
+            } catch (IOException ioE) {
+                log("Error al importar la Base de Datos: \n" + ioE.getMessage() + "\n"
+                        + ioE.getCause());
+            } catch (SQLException sqlE) {
+                log("Importando la DB - " +sqlE.getMessage() + "\n" + sqlE.getCause());
             }
-            if(!exist){
+            info("Importación realizada correctamente", false);
+
+            boolean exist = userS.findAll().stream()
+                    .anyMatch(u -> u.getUsername().equals(UserService.getUsuarioLog().getUsername()));
+            if (!exist) {
                 UserService.setUsuarioLog(null);
                 ManagerUtil.moveTo("login");
             }
@@ -82,24 +109,19 @@ public class DbController extends BaseController implements Initializable {
     }
 
     @FXML
-    private void exportDB() throws IOException {
-        JFileChooser chooser = new JFileChooser();
-        FileNameExtensionFilter filter = new FileNameExtensionFilter(
-                "Archivo de Base de Datos (.db)", "db");
-
-        chooser.setFileFilter(filter);
-        chooser.setMultiSelectionEnabled(false);
-        chooser.setCurrentDirectory(new File(System.getProperty("user.home") + File.separator + "Desktop"));
-        chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
-        chooser.setAcceptAllFileFilterUsed(false);
-
-        int returnVal = chooser.showOpenDialog(null);
-        if (returnVal == JFileChooser.APPROVE_OPTION) {
-            Files.copy(Path.of(DB_PATH),
-                    Path.of(chooser.getSelectedFile() + File.separator + DB_NAME),
-                    StandardCopyOption.REPLACE_EXISTING);
-
+    private void exportDB() {
+        File directory = chooseDirectoryToExport();
+        if (directory != null) {
+            try {
+                dbS.exportDatabase(Path.of(directory.getAbsolutePath(), DB_NAME));
+            } catch (IOException ioE) {
+                log("Error al exportar la Base de Datos: \n" + ioE.getMessage() + "\n"
+                        + ioE.getCause());
+            } catch (SQLException sqlE) {
+                log("Exportando la DB - " + sqlE.getMessage() + "\n" + sqlE.getCause());
+            }
             info("Exportación realizada correctamente", false);
         }
     }
+
 }

@@ -14,7 +14,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="father" prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ayuntamiento.vehiculos.controller.DbController">
+<BorderPane fx:id="father" prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ayuntamiento.vehiculos.controller.DbController">
    <top>
       <HBox alignment="CENTER">
          <children>
@@ -120,7 +120,7 @@
                         <Insets bottom="15.0" top="10.0" />
                      </VBox.margin>
                   </Line>
-                  <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#importDB" prefHeight="30.0" prefWidth="160.0" text="Importar" textAlignment="CENTER">
+                  <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#importDB" prefHeight="30.0" prefWidth="160.0" text="Importar" textAlignment="CENTER" textFill="WHITE">
                      <padding>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </padding>
@@ -160,7 +160,7 @@
                         <Insets bottom="15.0" top="10.0" />
                      </VBox.margin>
                   </Line>
-                  <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#exportDB" prefHeight="30.0" prefWidth="160.0" text="Exportar" textAlignment="CENTER">
+                  <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#exportDB" prefHeight="30.0" prefWidth="160.0" text="Exportar" textAlignment="CENTER" textFill="WHITE">
                      <padding>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </padding>

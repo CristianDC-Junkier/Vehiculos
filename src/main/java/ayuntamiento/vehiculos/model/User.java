@@ -16,7 +16,8 @@ public class User {
 
     public enum UserType {
         TRABAJADOR,
-        ADMINISTRADOR
+        ADMINISTRADOR,
+        SUPERADMIN
     }
 
     public User() {

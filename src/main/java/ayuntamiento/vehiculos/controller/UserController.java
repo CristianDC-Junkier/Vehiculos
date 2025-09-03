@@ -212,7 +212,7 @@ public class UserController extends BaseController implements Initializable {
      */
     @FXML
     private void selected() {
-        if (userTable.getSelectionModel().getSelectedItem().getId() == 1) {
+        if (userTable.getSelectionModel().getSelectedItem().getType() == User.UserType.SUPERADMIN) {
             modUserNameTF.setDisable(true);
             modUserPassTF.setDisable(true);
             modUserAdminCheck.setDisable(true);

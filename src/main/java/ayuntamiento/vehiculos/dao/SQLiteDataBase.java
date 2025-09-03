@@ -99,7 +99,7 @@ public class SQLiteDataBase {
         // Usuario admin por defecto
         String sql = "INSERT OR IGNORE INTO usuarios (tipo, usuario, contrasena) VALUES (?, ?, ?)";
         try (PreparedStatement ps = getConnection().prepareStatement(sql)) {
-            ps.setInt(1, 1);
+            ps.setInt(1, 2);
             ps.setString(2, CipherUtil.encrypt("admin"));
             ps.setString(3, SecurityUtil.hashPassword("Almonte@admin"));
             ps.executeUpdate();

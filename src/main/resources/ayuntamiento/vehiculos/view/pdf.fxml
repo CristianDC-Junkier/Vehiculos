@@ -252,11 +252,6 @@
                               <Insets right="27.0" />
                            </VBox.margin>
                               </HBox>
-                        <Label contentDisplay="CENTER" nodeOrientation="LEFT_TO_RIGHT" prefHeight="22.0" prefWidth="242.0" text="Documento" textFill="#ef0101">
-                           <font>
-                              <Font name="Trebuchet MS Bold" size="18.0" />
-                           </font>
-                        </Label>
                      </children>
                      <VBox.margin>
                         <Insets bottom="10.0" />

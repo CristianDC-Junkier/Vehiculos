@@ -82,7 +82,7 @@ public abstract class BaseController {
      * Cambiar el texto del menú de usuarios/perfil segun el usuario
      */
     protected void showUserOption() {
-        if (UserService.getUsuarioLog().getType().ordinal() == 1) {
+        if (UserService.getUsuarioLog().getType().ordinal() != 0) {
             users.setText("Administración de Usuarios");
         } else {
             users.setText("Mi perfil");
@@ -91,7 +91,7 @@ public abstract class BaseController {
 
     @FXML
     private void userspanel() throws IOException, SQLException {
-        if (UserService.getUsuarioLog().getType().ordinal() == 1) {
+        if (UserService.getUsuarioLog().getType().ordinal() != 0) {
             UserService.rechargeList();
             ManagerUtil.moveTo("user");
 

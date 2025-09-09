@@ -73,6 +73,7 @@ public class ProfileController extends BaseController implements Initializable {
                     u.setId(UserService.getUsuarioLog().getId());
 
                     if (userS.modifyProfile(u) == null) {
+                        nameProfileTF.setStyle(errorStyle);
                         throw new ControledException("El nombre de usuario ya existe", "ProfileController - modify");
                     } else {
                         reset();

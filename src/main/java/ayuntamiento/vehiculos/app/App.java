@@ -42,7 +42,7 @@ public class App extends Application {
     public void start(Stage stage) {
 
         try {
-            /*Log*/
+            /*Inicio del Log*/
             LoggerUtil.iniLog();
 
             SQLiteDataBase.initialize();

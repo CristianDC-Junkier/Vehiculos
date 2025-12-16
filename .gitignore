@@ -1,2 +1,4 @@
 /target/
 /deployment/dist
+/deployment/launcher/*.jar	
+src/main/resources/ayuntamiento/vehiculos/config/app.properties

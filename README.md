@@ -1,16 +1,14 @@
-# Viajes Doñana - Aplicación de Escritorio
+# Aplicación de Control de Vehículos - Ayuntamiento de Almonte
 
-Aplicación de escritorio desarrollada con **JavaFX** para el **Ayuntamiento de Almonte**, como parte del proyecto **Viajes Doñana**. La aplicación permite la **gestión y consulta de viajes y viajeros**, conectándose a la **API RESTful Viajes Doñana** para el acceso centralizado a los datos.
-
-Además, la aplicación ofrece funcionalidades avanzadas como la **generación de informes** y la **visualización de estadísticas**, facilitando el análisis y control de la información registrada.
+Aplicación **local** desarrollada con **JavaFX** para el **control y gestión de vehículos** del Ayuntamiento de Almonte. La aplicación permite registrar y consultar la información relacionada con los vehículos y sus desplazamientos, así como generar **informes** y visualizar **estadísticas** de uso.
 
 ## Características
 
-- Aplicación de escritorio desarrollada con **JavaFX**.  
-- Conexión con la **API RESTful Viajes Doñana**.  
-- Gestión y consulta de **viajes y viajeros**.  
-- Registro, edición y visualización de datos.  
-- **Generación de informes** exportables.  
-- **Visualización de estadísticas** sobre viajes y viajeros.  
-- Interfaz gráfica intuitiva y orientada al uso administrativo.  
+- Aplicación local desarrollada con **JavaFX**.  
+- Gestión y control de **vehículos municipales**.  
+- Registro y consulta de datos relacionados con los desplazamientos.  
+- Generación de **informes** detallados.  
+- Visualización de **estadísticas** para el análisis de uso de los vehículos.  
+- Funcionamiento completamente **local**, sin conexión a servicios externos.  
 - Optimizada para uso interno del **Ayuntamiento de Almonte**.
+
